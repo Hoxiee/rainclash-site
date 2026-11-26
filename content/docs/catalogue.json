@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/ReClash",
-    "commit": "04418b7963cef0356cca6da0aa79eb857030cf36"
+    "commit": "b9293f478c59d86350b77607d4c74d7c7c12a7cd"
   },
   "languages": [
     "ru",
@@ -191,8 +191,8 @@
         "zh-CN": "提供商清单是一个静态 YAML 文件，由提供商为所有用户统一托管一份，并通过 reclash-config 响应头指向它。它承载 ReClash 在标准响应头之外展示或应用的全部内容：提供商面板、提醒、设置、策略、Android 应用、传输、支持、外观、卡片和路由。订阅正文仍是纯 mihomo 配置。"
       },
       "minutes": {
-        "ru": 25,
-        "en": 28,
+        "ru": 27,
+        "en": 30,
         "zh-CN": 15
       }
     },
@@ -231,8 +231,8 @@
         "zh-CN": "ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如何处理重定向、状态码和备用主机。"
       },
       "minutes": {
-        "ru": 5,
-        "en": 5,
+        "ru": 6,
+        "en": 7,
         "zh-CN": 3
       }
     },
@@ -326,12 +326,12 @@
         "zh-CN": "自动路由"
       },
       "descriptions": {
-        "ru": "RCX — движок выбора серверов ReClash: умные группы сами выбирают сервер по профилю, а сценарий управляет всем подключением.",
-        "en": "RCX is the ReClash server-selection engine: smart groups pick their own server by profile, and a scenario steers the whole connection.",
-        "zh-CN": "RCX 是 ReClash 的服务器选择引擎：智能组按配置自行选择服务器，场景则引导整个连接。"
+        "ru": "RCX — движок выбора серверов ReClash: скриптуемые группы выбирают сервер по поведению, а сценарий управляет всем подключением.",
+        "en": "RCX is the ReClash server-selection engine: scripted groups pick their own server by profile, and a scenario steers the whole connection.",
+        "zh-CN": "RCX 是 ReClash 的服务器选择引擎：脚本组按行为自行选择服务器，场景则引导整个连接。"
       },
       "minutes": {
-        "ru": 4,
+        "ru": 5,
         "en": 5,
         "zh-CN": 3
       }
