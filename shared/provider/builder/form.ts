@@ -60,6 +60,9 @@ export const formSections: FormSection[] = [
     e('settings.capture-logs', 'Собирать логи', 'Capture logs', ['Выключение скрывает раздел логов.', 'Off hides the logs entry.']),
     e('settings.close-connections', 'Закрывать соединения', 'Close connections', ['При смене прокси.', 'When the proxy changes.']),
   ] },
+  { key: 'updates', title: { ru: 'Обновления', en: 'Updates' }, summary: { ru: 'Порядок источников обновлений', en: 'Update source order' }, entries: [
+    e('updates.prefer-mirror', 'Зеркало провайдера первым', 'Prefer the provider mirror', ['Проверяет reclash-update перед официальными источниками.', 'Checks reclash-update before the official sources.']),
+  ] },
   { key: 'policy', title: { ru: 'Политика', en: 'Policy' }, summary: { ru: 'Ограничения, которые пользователь не снимет', en: 'Limits the user cannot lift' }, entries: [
     e('policy.global', 'Глобальный режим', 'Global mode', ['listed пускает GLOBAL только через узлы группы GLOBAL из тела подписки; off убирает режим. По умолчанию any.', 'listed limits Global to the nodes of the body\'s GLOBAL group; off removes the mode. Default any.']),
     e('policy.apps', 'Исключения приложений', 'App exclusions', ['required делает tun.exclude-package обязательным на Android. По умолчанию recommended.', 'required makes tun.exclude-package mandatory on Android. Default recommended.']),
