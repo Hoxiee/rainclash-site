@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/ReClash",
-    "commit": "b9293f478c59d86350b77607d4c74d7c7c12a7cd"
+    "commit": "d65be4d2744a199c2aeacf9493442e9322da35c8"
   },
   "languages": [
     "ru",
@@ -231,9 +231,9 @@
         "zh-CN": "ReClash 获取订阅时发送的内容、如何选择客户端身份，以及如何处理重定向、状态码和备用主机。"
       },
       "minutes": {
-        "ru": 6,
-        "en": 7,
-        "zh-CN": 3
+        "ru": 7,
+        "en": 8,
+        "zh-CN": 4
       }
     },
     {
