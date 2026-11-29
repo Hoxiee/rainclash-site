@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/ReClash",
-    "commit": "9aa2ac7b887147183e9ea926b20746c401ec030d"
+    "commit": "242cf4d7ac9a38e114abe24afc2e7022e13f8b12"
   },
   "languages": [
     "ru",
@@ -332,7 +332,7 @@
       },
       "minutes": {
         "ru": 5,
-        "en": 5,
+        "en": 6,
         "zh-CN": 3
       }
     },
@@ -466,14 +466,14 @@
         "zh-CN": "站点锁定"
       },
       "descriptions": {
-        "ru": "Привязка сайтов закрепляет выбранные сайты за выбранными выходными серверами: их трафик уходит только через один из этих серверов или не уходит вовсе, какими бы ни были режим, правила и выбранный прокси. Остальной тра…",
-        "en": "Site lock pins chosen sites to the exit servers you pick: their traffic leaves only through one of those servers or not at all, whatever the mode, rules or selected proxy. Everything else keeps its usual route.",
-        "zh-CN": "站点锁定会把选定的站点固定到你指定的出口服务器：无论模式、规则或所选代理如何，这些站点的流量只会从其中一台服务器离开，否则就不走网络。其余流量仍按原有路由处理。"
+        "ru": "Привязка сайтов задаёт, через какие серверы или прокси-группы можно открыть сайт. Она срабатывает раньше правил и режима маршрутизации профиля.",
+        "en": "Site lock lets you choose which servers or proxy groups a site may use. It applies before the profile’s rules and routing mode.",
+        "zh-CN": "站点锁定指定站点可使用的服务器或代理组，优先于配置中的规则和路由模式。"
       },
       "minutes": {
-        "ru": 11,
-        "en": 13,
-        "zh-CN": 4
+        "ru": 12,
+        "en": 14,
+        "zh-CN": 5
       }
     },
     {
