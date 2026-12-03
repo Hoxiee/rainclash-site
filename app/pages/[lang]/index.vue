@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { pagePath } from '~~/shared/site/routes'
-import { docPage, docPath } from '~~/shared/docs/catalogue'
+import { docPath } from '~~/shared/docs/catalogue'
 usePageMeta('index')
 const { language, t } = useText()
 const manifesto = computed(() => [
-  t('Совместимость с Xray.', 'Xray compatibility.', 'Xray 兼容性。'),
-  t('Маршрутизация Clash. Проверки на реальных серверах.', 'Clash routing. Tested with real servers.', 'Clash 路由，真实服务器验证。'),
+  t('Ваша подписка и серверы —', 'Your subscription and servers,', '你的订阅与服务器，'),
+  t('в одном приложении.', 'in one app.', '集中在一个应用中。'),
   t('Бесплатно, открыто, без рекламы.', 'Free, open, ad-free.', '免费、开源、无广告。'),
 ].join(' ').split(' '))
 </script>
@@ -44,13 +44,13 @@ const manifesto = computed(() => [
           <span class="tag">Windows · macOS · Linux · Android</span>
         </div>
         <h1 class="hero-h1" id="hero-title">
-          <span class="sr-only">{{ t("RainClash — прокси-клиент с VLESS REALITY и XHTTP.", "RainClash — a VLESS REALITY and XHTTP proxy client.", "RainClash — VLESS REALITY 与 XHTTP 代理客户端。") }}</span>
+          <span class="sr-only">{{ t("RainClash — подключение по вашей подписке.", "RainClash — connect with your subscription.", "RainClash — 使用你的订阅连接。") }}</span>
           <span aria-hidden="true">
             <span class="hl"><span class="t">RainClash</span></span>
-            <span class="hl"><span class="slot" :data-words="t('Xray + Clash|с rain-core', 'Xray + Clash|with rain-core', 'Xray + Clash|搭载 rain-core')"><span class="slot-in">{{ t("Xray + Clash", "Xray + Clash", "Xray + Clash") }}</span></span><span class="hero-dot">.</span></span>
+            <span class="hl"><span class="slot" :data-words="t('на связи|под рукой', 'in touch|at hand', '保持连接|随手可用')"><span class="slot-in">{{ t("на связи", "in touch", "保持连接") }}</span></span><span class="hero-dot">.</span></span>
           </span>
         </h1>
-        <p class="hero-sub">{{ t("Бесплатный прокси-клиент на rain-core — пропатченном mihomo с VLESS REALITY, XHTTP и импортом Xray. Для Android, Windows, macOS и Linux. Совместимость проверяем на реальных серверах в собственной лаборатории.", "A free proxy client powered by rain-core: patched mihomo with VLESS REALITY, XHTTP and Xray import. For Android, Windows, macOS and Linux. Compatibility checked against real servers in our own laboratory.", "免费的 rain-core 代理客户端：mihomo 补丁内核，支持 VLESS REALITY、XHTTP 和 Xray 导入。适用于 Android、Windows、macOS 和 Linux，兼容性由自有实验室使用真实服务器验证。") }}</p>
+        <p class="hero-sub">{{ t("Добавьте свою подписку, выберите сервер и подключайтесь. Состояние соединения, остаток трафика и срок подписки — в одном приложении. Бесплатно, без рекламы и регистрации, на телефоне и компьютере.", "Add your subscription, choose a server and connect. See your connection status, remaining data and subscription expiry in one app. Free, ad-free and without registration, on your phone and computer.", "添加自己的订阅，选择服务器，即可连接。在一个应用中查看连接状态、剩余流量和订阅到期时间。手机与电脑均可使用，免费、无广告，无需注册。") }}</p>
         <div class="hero-cta">
           <SiteLink class="btn btn-primary" :to="pagePath(language, 'download')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -68,28 +68,6 @@ const manifesto = computed(() => [
     </div>
 
     <div class="hero-cue" aria-hidden="true"><i></i>{{ t("Листайте", "Scroll", "向下滚动") }}</div>
-  </div>
-</section>
-
-<section class="sec" id="compatibility" aria-labelledby="compat-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="compat-title" data-words>{{ t('Совместимость, которую можно проверить.', 'Compatibility you can verify.', '可以验证的兼容性。') }}</h2>
-      <p class="lede">{{ t('rain-core добавляет клиентские возможности Xray к маршрутизации mihomo. Лаборатория проверяет путь от импорта до передачи данных с обычными серверами Xray и sing-box.', 'rain-core adds Xray client features to mihomo routing. The laboratory tests the path from import to data transfer against stock Xray and sing-box servers.', 'rain-core 为 mihomo 路由增加 Xray 客户端功能。实验室使用原版 Xray 和 sing-box 服务器，验证从导入到数据传输的完整路径。') }}</p>
-    </div>
-    <ul class="plats">
-      <li class="plat"><h3>VLESS REALITY · XHTTP</h3><p>{{ t('REALITY, Vision, ML-DSA-65, XHTTP и ECH входят в записанные проверки. Mux.Cool и XUDP проверяются отдельным тестом совместимости ядра с Xray.', 'Recorded checks cover REALITY, Vision, ML-DSA-65, XHTTP and ECH. A separate core interop suite checks Mux.Cool and XUDP against Xray.', '已记录测试覆盖 REALITY、Vision、ML-DSA-65、XHTTP 和 ECH。独立内核互操作测试验证 Mux.Cool 与 XUDP。') }}</p></li>
-      <li class="plat"><h3>{{ t('Импорт без догадок', 'Import with clear limits', '有明确边界的导入') }}</h3><p>{{ t('Ссылки узлов, Xray JSON и sing-box JSON преобразуются в конфигурацию rain-core. Неподдерживаемые и опасные узлы могут пропускаться с отчётом.', 'Share links, Xray JSON and sing-box JSON are converted into rain-core configuration. Unsupported or unsafe nodes can be skipped with a report.', '节点链接、Xray JSON 和 sing-box JSON 会转换为 rain-core 配置。不支持或不安全的节点可能被跳过并报告。') }}</p></li>
-      <li class="plat"><h3>TCP + UDP</h3><p>{{ t('Узел проходит проверку только с ожидаемым телом HTTP и UDP-эхо. Одного ответа на тест задержки недостаточно.', 'A node passes only with the expected HTTP body and UDP echo. A successful latency probe alone is not enough.', '节点必须返回预期 HTTP 响应体与 UDP 回显才算通过，仅延迟探测成功并不足够。') }}</p></li>
-      <li class="plat"><h3>{{ t('Воспроизводимая лаборатория', 'A reproducible laboratory', '可复现实验室') }}</h3><p>{{ t('В отчёте от 1 декабря 2026 года: 26 рабочих узлов, 5 отклонённых опасных ссылок и проверки форматов на Linux, Xray 26.11.9 и sing-box 1.13.', 'The December 1, 2026 report records 26 live nodes, 5 rejected adversarial links and format assertions on Linux with Xray 26.11.9 and sing-box 1.13.', '2026 年 12 月 1 日报告记录：Linux 上使用 Xray 26.11.9 和 sing-box 1.13，验证 26 个在线节点、5 条被拒绝的恶意链接及格式断言。') }}</p></li>
-    </ul>
-    <p class="muted plats-foot">{{ t('Это совместимость на базе mihomo, а не полное ядро Xray. Отчёты относятся к указанным версиям и конфигурациям; они не гарантируют работу каждого параметра Xray или доступность в любой сети.', 'This is mihomo-based compatibility, not the complete Xray engine. Reports cover the stated versions and configurations; they do not guarantee every Xray setting or reachability on every network.', '这是基于 mihomo 的兼容实现，并非完整 Xray 引擎。报告仅针对指定版本与配置，不保证所有 Xray 设置或每种网络下的连通性。') }}</p>
-    <div class="help-row">
-      <SiteLink class="btn btn-primary" to="https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md">{{ t('Матрица и результаты', 'Matrix and results', '矩阵与结果') }}</SiteLink>
-      <SiteLink class="btn btn-ghost" to="https://github.com/Hoxiee/RainClash/tree/dev/tool/rain_lab">{{ t('Повторить проверки', 'Reproduce the checks', '复现测试') }}</SiteLink>
-      <SiteLink class="tlink" to="https://github.com/Hoxiee/rain-core">{{ t('Патчи и происхождение ядра', 'Core patches and provenance', '内核补丁与来源') }}</SiteLink>
-      <SiteLink v-if="docPage('compatibility')" class="tlink" :to="docPath(language, 'compatibility')">{{ t('Совместимость и ограничения', 'Compatibility and limits', '兼容性与限制') }}</SiteLink>
-    </div>
   </div>
 </section>
 
