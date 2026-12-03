@@ -559,7 +559,6 @@ a.tag:hover { color: var(--fg); }
 .foot ul a { text-decoration: none; color: var(--fg-2); font-size: 0.97rem; transition: color 0.2s; }
 .foot ul a:hover { color: var(--fg); }
 .foot-social { display: flex; flex-wrap: wrap; gap: 8px; }
-.foot h4.foot-built { margin-top: 28px; }
 .wordmark { display: flex; justify-content: space-between; margin: 64px 0 20px; font: 800 clamp(4rem, 17.5vw, 15rem)/0.8 var(--display);
   letter-spacing: -0.05em; color: var(--bg-3); user-select: none; }
 .wordmark-text { display: contents; }

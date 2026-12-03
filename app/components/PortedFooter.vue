@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { community } from '~~/shared/site/community'
 import { pagePath } from '~~/shared/site/routes'
 import { docPath } from '~~/shared/docs/catalogue'
 const { language, t } = useText()
@@ -13,11 +12,12 @@ const { language, t } = useText()
         <SiteLink class="logo" :to="pagePath(language, 'index')"><BrandMark class="logo-mark" />RainClash</SiteLink>
         <p>{{ t("Открытый клиент для mihomo с маршрутизацией RCX. Не продаёт доступ и не выдаёт подписки.", "An open-source mihomo client with RCX routing. It does not sell access or provide subscriptions.", "RainClash 是支持 RCX 路由的开源 mihomo 客户端，不出售访问权限，也不提供订阅。") }}</p>
         <div class="foot-social">
-          <SiteLink class="btn btn-ghost btn-s" :to="community.chat">{{ t("Чат помощи", "Help chat", "帮助群聊") }}</SiteLink>
-          <SiteLink class="btn btn-ghost btn-s" :to="community.channel">{{ t("Новости", "News", "动态") }}</SiteLink>
+          <SiteLink class="btn btn-ghost btn-s" to="https://github.com/Hoxiee/RainClash">GitHub Star</SiteLink>
+          <SiteLink class="btn btn-ghost btn-s" to="https://t.me/RainClashApp">Telegram</SiteLink>
         </div>
       </div>
       <div><h4>{{ t("Сайт", "Site", "站点") }}</h4><ul>
+        <li><SiteLink :to="pagePath(language, 'index') + '#community'">{{ t("Помощь и поддержка", "Help & support", "帮助与支持") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'index')">{{ t("Клиент", "Client", "客户端") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'download')">{{ t("Загрузки", "Downloads", "下载") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'start')">{{ t("Быстрый старт и FAQ", "Quick start and FAQ", "快速入门与常见问题") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'docs')">{{ t("Документация", "Documentation", "文档") }}</SiteLink></li>
         <li><SiteLink :to="docPath(language, 'rcx')">{{ t("Автомаршрутизация RCX", "RCX auto routing", "RCX 自动路由") }}</SiteLink></li>
@@ -27,10 +27,7 @@ const { language, t } = useText()
         <li><SiteLink to="https://github.com/Hoxiee/RainClash">GitHub</SiteLink></li><li><SiteLink to="https://github.com/Hoxiee/RainClash/releases">{{ t("Релизы", "Releases", "发行版") }}</SiteLink></li>
         <li><SiteLink to="https://github.com/Hoxiee/RainClash/issues">{{ t("Баг-трекер", "Issue tracker", "问题跟踪") }}</SiteLink></li><li><SiteLink to="https://github.com/Hoxiee/RainClash/blob/dev/LICENSE">GPL-3.0</SiteLink></li>
       </ul></div>
-      <div><h4>{{ t("Поддержать проект", "Support the project", "支持项目") }}</h4><ul>
-        <li><SiteLink :to="community.donate">{{ t("Поддержать донатом", "Donate", "捐赠支持") }}</SiteLink></li>
-        <li><SiteLink :to="community.repository">{{ t("Звезда на GitHub", "Star on GitHub", "在 GitHub 上点星") }}</SiteLink></li>
-      </ul><h4 class="foot-built">{{ t("Стоит на плечах", "Built on", "基于") }}</h4><ul>
+      <div><h4>{{ t("Стоит на плечах", "Built on", "基于") }}</h4><ul>
         <li><SiteLink to="https://github.com/chen08209/FlClash">FlClash</SiteLink></li><li><SiteLink to="https://github.com/MetaCubeX/mihomo">mihomo</SiteLink></li>
       </ul></div>
     </div>

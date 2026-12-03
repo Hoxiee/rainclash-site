@@ -86,8 +86,8 @@ const manifesto = computed(() => [
             <path class="b x" d="M28 28l8 8M36 28l-8 8"/>
             <circle class="f" cx="12" cy="48" r="4"/><circle cx="52" cy="16" r="4" fill="var(--fg)"/>
           </svg>
-        <h3>{{ t("ChatGPT не увидит не ту страну", "ChatGPT never sees the wrong country", "ChatGPT 不会看到错误的国家") }}</h3>
-        <p>{{ t("Привязка сайтов отправляет выбранные сайты только через выбранные серверы выхода — или никуда, при любом режиме и правилах. Остальной трафик идёт как обычно.", "Site lock sends chosen sites only through the exit servers you pick, or nowhere, whatever the mode or rules. Everything else keeps its usual route.", "网站锁定会让所选网站只经由你指定的出口服务器访问，否则就不连接，不受模式或规则影响。其余流量照常走原有路线。") }}</p>
+        <h3>{{ t("Выбирайте серверы для важных сайтов", "Choose servers for important sites", "为重要网站选择服务器") }}</h3>
+        <p>{{ t("Привязка сайтов закрепляет подходящий трафик за выбранными серверами внутри ядра. Выходной IP может менять провайдер, а системная защита зависит от платформы и настроек.", "Site lock pins matching traffic to your chosen servers inside the core. Providers can change the exit IP, and system protection depends on the platform and settings.", "站点锁定在内核中将匹配流量固定到所选服务器。服务商可能更改出口 IP，系统防护取决于平台和设置。") }}</p>
         <SiteLink class="tlink" :to="docPath(language, 'site-lock')">{{ t("Как это работает", "How it works", "工作原理") }}</SiteLink>
       </li>
       <li class="feat" data-mg data-reveal>
