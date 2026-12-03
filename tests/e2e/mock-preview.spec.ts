@@ -3,7 +3,7 @@ import { mockProfiles } from '../../shared/provider/mocks'
 import { mockPreview } from '../../shared/provider/mockpreview'
 import { mockText } from '../../shared/provider/mockview'
 
-// ReClash's confirmation sends this Accept and a browser User-Agent, never a client identity.
+// RainClash's confirmation sends this Accept and a browser User-Agent, never a client identity.
 const previewAccept = 'text/html,application/xhtml+xml'
 
 for (const profile of mockProfiles) {
@@ -13,7 +13,7 @@ for (const profile of mockProfiles) {
     expect(page.headers()['content-type']).toContain('text/html')
     expect(page.headers()['vary']).toContain('Accept')
     const html = await page.text()
-    const href = /<link rel="reclash-preview" href="([^"]+)">/.exec(html)?.[1]
+    const href = /<link rel="rainclash-preview" href="([^"]+)">/.exec(html)?.[1]
     expect(href).toBe(`/mock-preview/${profile.key}.json`)
 
     const api = await request.get(href!, { headers: { Accept: 'application/json' } })
@@ -38,7 +38,7 @@ test('mock stand keeps serving YAML to clients that do not ask for a page', asyn
     const response = await request.get('/mock/ember', accept ? { headers: { Accept: accept } } : {})
     expect(response.headers()['content-type']).toBe('text/yaml; charset=utf-8')
     expect(response.headers()['vary']).toContain('Accept')
-    expect(response.headers()['reclash-config']).toMatch(/\/mock-config\/ember\.yaml$/)
+    expect(response.headers()['rainclash-config']).toMatch(/\/mock-config\/ember\.yaml$/)
     expect(await response.text()).toContain('proxy-groups:')
   }
 })

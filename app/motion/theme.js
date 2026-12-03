@@ -9,15 +9,15 @@ import { glyphSvg } from '../../shared/site/brand.ts'
 export function createTheme(scope, M) {
   'use strict';
   const root = document.documentElement;
-  const KEY = 'reclash-brand';
-  const DEFAULT = 'FF7A2F';
+  const KEY = 'rainclash-brand';
+  const DEFAULT = 'B9ACFF';
 
   const norm = normHex;
 
   // readable band on #0d0a14-ish background
   const ui = ({ l, c, h }) => ({ l: M.clamp(l, 0.68, 0.84), c: Math.min(c, 0.19), h });
 
-  const cur = { l: 0.7247, c: 0.1822, h: 46.04 };
+  const cur = { l: 0.7863, c: 0.1170, h: 290.63 };
   const write = () => {
     root.style.setProperty('--bl', cur.l.toFixed(4));
     root.style.setProperty('--bc', cur.c.toFixed(4));

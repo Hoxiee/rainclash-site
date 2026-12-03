@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .ref-sec [data-cat] { --cat: var(--fg-2); }
-.ref-sec [data-cat='reclash'] { --cat: var(--brand); }
+.ref-sec [data-cat='rainclash'] { --cat: var(--brand); }
 .ref-sec [data-cat='hwid'] { --cat: oklch(0.8 0.13 75); }
 .ref-sec [data-cat='alias'] { --cat: var(--brand-2); }
 .ref-sec [data-cat='all'] { --cat: var(--fg); }

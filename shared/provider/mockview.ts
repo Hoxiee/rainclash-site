@@ -4,7 +4,7 @@ import type { ToolLanguage as Language } from '../site/routes'
 
 // Display helpers for the mock-subs page: readable facts and a preview-only brand scope.
 
-/** ReClash's own seed, used when a stand sends no app.color. */
+/** RainClash's own seed, used when a stand sends no app.color. */
 export const stockSeed = '7C5CFF'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

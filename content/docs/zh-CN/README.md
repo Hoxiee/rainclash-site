@@ -1,6 +1,10 @@
-# ReClash 文档
+# RainClash 文档
 
-面向与 ReClash 集成的订阅提供商，以及客户端自动路由语言 RCX 的技术参考。
+rain-core、Xray 兼容性与真实服务器实验室指南，以及 RCX 自动路由和订阅服务商集成参考。
+
+## 内核与兼容性
+
+[rain-core 支持什么及其验证方式](compatibility/README.md)：VLESS REALITY、XHTTP、Xray 与 sing-box 导入、真实服务器实验室及其限制。
 
 ## 机器可读来源
 
@@ -13,4 +17,4 @@
 ## 约定
 
 - 响应头名称不区分大小写。以 `code` 形式出现的响应头名称会链接到响应头参考中的对应条目。
-- 每个页面都由 ReClash 仓库的 `docs/` 构建；每个页面上的源码链接标明了确切的提交。
+- 每个页面都由 RainClash 仓库的 `docs/` 构建；每个页面上的源码链接标明了确切的提交。

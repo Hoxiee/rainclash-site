@@ -1,4 +1,4 @@
-// A browser, and ReClash's confirmation preview, ask for HTML and get the stand's page that links the Provider
+// A browser, and RainClash's confirmation preview, ask for HTML and get the stand's page that links the Provider
 // Preview API. Every other client keeps getting the static YAML, so the stand still imports normally.
 interface Context {
   request: Request

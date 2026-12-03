@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { isTranslated, languages, legacyPath, pagePath, sitePages } from '../../shared/site/routes'
-import { canonicalUrl } from '../../shared/site/seo'
+import { canonicalUrl, normalizeOrigin } from '../../shared/site/seo'
 
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
@@ -21,7 +21,7 @@ test('all canonical and legacy pages serve prerendered bilingual HTML', async ({
         const body = await response.text()
         expect(body).toMatch(new RegExp(`<html\\b[^>]*\\blang="${language}"`))
         expect(body).toMatch(/<h1[ >]/)
-        expect(body).toContain(`href="${canonicalUrl('https://reclash.pages.dev', pagePath(language, page.key))}"`)
+        expect(body).toContain(`href="${canonicalUrl(normalizeOrigin(process.env.NUXT_PUBLIC_SITE_ORIGIN), pagePath(language, page.key))}"`)
       }
     }
   }
@@ -61,13 +61,13 @@ test('language-neutral links redirect to the visitor language and keep the query
     ['/download/', { 'Accept-Language': 'en-US' }, '/en/download'],
     ['/docs/site-lock/kill-switch?x=1', { 'Accept-Language': 'de-DE,be;q=0.5' }, '/ru/docs/site-lock/kill-switch?x=1'],
     ['/docs', { 'Accept-Language': 'fr-FR' }, '/en/docs'],
-    ['/start', { 'Accept-Language': 'ru', Cookie: 'reclash-lang=en' }, '/en/start'],
+    ['/start', { 'Accept-Language': 'ru', Cookie: 'rainclash-lang=en' }, '/en/start'],
     ['/', { 'Accept-Language': 'ru-RU' }, '/ru'],
     ['/', { 'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8' }, '/zh-CN'],
     ['/download', { 'Accept-Language': 'zh-TW' }, '/zh-CN/download'],
     ['/builder', { 'Accept-Language': 'zh-CN' }, '/en/builder'],
     ['/docs', { 'Accept-Language': 'zh-CN' }, '/zh-CN/docs'],
-    ['/start', { 'Accept-Language': 'en', Cookie: 'reclash-lang=zh-CN' }, '/zh-CN/start'],
+    ['/start', { 'Accept-Language': 'en', Cookie: 'rainclash-lang=zh-CN' }, '/zh-CN/start'],
   ]
   for (const [path, headers, location] of cases) {
     const response = await get(path, headers)
@@ -94,7 +94,7 @@ test('the loader covers the first paint, opens and leaves the page interactive',
 
 test('home, keyboard navigation and mobile layout work', async ({ page }) => {
   await page.goto('/en')
-  await expect(page.locator('#hero-title')).toContainText('ReClash')
+  await expect(page.locator('#hero-title')).toContainText('RainClash')
   await page.locator('.nav-links').getByRole('link', { name: 'Start and FAQ', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('From zero to traffic.')
   await page.goto('/ru')
@@ -126,8 +126,8 @@ test('public copy and provider tools match the current application', async ({ re
     expect(home).not.toContain('Встроенный обход DPI')
     const reference = await (await request.get(`/${language}/reference`)).text()
     expect(reference).toContain('h-profile-title')
-    expect(reference).toContain('reclash-config')
-    expect(reference).not.toContain('id="h-reclash-hex"')
+    expect(reference).toContain('rainclash-config')
+    expect(reference).not.toContain('id="h-rainclash-hex"')
     expect(reference).not.toContain('id="h-flclashx-hex"')
   }
 })

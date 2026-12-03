@@ -1,6 +1,10 @@
-# ReClash documentation
+# RainClash documentation
 
-Technical reference for subscription providers integrating with ReClash and for RCX, the client's auto-routing language.
+Guides to rain-core, Xray compatibility and the real-server laboratory, alongside RCX auto routing and subscription provider integration.
+
+## Core and compatibility
+
+[What rain-core supports and how it is tested](compatibility/README.md): VLESS REALITY, XHTTP, Xray and sing-box import, the real-peer laboratory and its limits.
 
 ## Machine-readable sources
 
@@ -13,4 +17,4 @@ Technical reference for subscription providers integrating with ReClash and for 
 ## Conventions
 
 - Header names are case-insensitive. A header name in `code` links to its entry in the header reference.
-- Every page is built from `docs/` in the ReClash repository; the source link on each page names the exact commit.
+- Every page is built from `docs/` in the RainClash repository; the source link on each page names the exact commit.

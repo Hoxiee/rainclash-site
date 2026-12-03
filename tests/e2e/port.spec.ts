@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
-const releasesURL = 'https://api.github.com/repos/Hoxiee/ReClash/releases?per_page=10'
-const tagURL = (tag: string) => `https://github.com/Hoxiee/ReClash/releases/tag/${tag}`
+const releasesURL = 'https://api.github.com/repos/Hoxiee/RainClash/releases?per_page=10'
+const tagURL = (tag: string) => `https://github.com/Hoxiee/RainClash/releases/tag/${tag}`
 // Newest first, as GitHub returns them: a prerelease above the current stable release.
 const releases = [
   {
@@ -9,12 +9,12 @@ const releases = [
   },
   {
     tag_name: 'v1.2.3', name: 'Test release', draft: false, prerelease: false, published_at: '2026-10-22T00:00:00Z', html_url: tagURL('v1.2.3'),
-    body: "## What's Changed\n* feat: something by @user in https://github.com/Hoxiee/ReClash/pull/12\n"
+    body: "## What's Changed\n* feat: something by @user in https://github.com/Hoxiee/RainClash/pull/12\n"
       + '* fix: escape <script>window.__pwned = 1</script> and <img src=x onerror="window.__pwned = 2">\n\n'
-      + '**Full Changelog**: https://github.com/Hoxiee/ReClash/compare/v1.2.2...v1.2.3',
+      + '**Full Changelog**: https://github.com/Hoxiee/RainClash/compare/v1.2.2...v1.2.3',
     assets: [
-      { name: 'ReClash-linux-x64.AppImage', size: 2000000, browser_download_url: 'https://example.com/linux.AppImage' },
-      { name: 'ReClash-windows-x64-setup.exe', size: 3000000, browser_download_url: 'https://example.com/setup.exe' },
+      { name: 'RainClash-linux-x64.AppImage', size: 2000000, browser_download_url: 'https://example.com/linux.AppImage' },
+      { name: 'RainClash-windows-x64-setup.exe', size: 3000000, browser_download_url: 'https://example.com/setup.exe' },
       { name: 'SHA256SUMS.txt', size: 1000, browser_download_url: 'https://example.com/SHA256SUMS.txt' },
     ],
   },
@@ -48,9 +48,9 @@ test('import links, provider theme, FAQ deep links and Nuxt transitions retain a
   await expect(page.locator('#importer .copy-btn')).toBeEnabled()
   await page.locator('#sub-url').fill('https://example.com/sub?token=a&name=b')
   await page.locator('#importer .copy-btn').click()
-  await expect(page.locator('#importer code')).toHaveText('reclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Da%26name%3Db')
+  await expect(page.locator('#importer code')).toHaveText('rainclash://install-config?url=https%3A%2F%2Fexample.com%2Fsub%3Ftoken%3Da%26name%3Db')
   await page.getByRole('button', { name: 'Малиновый', exact: true }).click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('reclash-brand'))).toBe('FF3D7F')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('rainclash-brand'))).toBe('FF3D7F')
   await page.locator('#svc-name').fill('Example')
   await expect(page.locator('#studio .sc-name')).toHaveText('Example')
   await expect(page.locator('[data-line="name"] .v')).toHaveText('Example')
@@ -116,7 +116,7 @@ test('release failure keeps the block visible and links to GitHub', async ({ pag
   await expect(page.locator('#release .rel-meta').first()).toContainText('temporarily limited')
   await expect(page.locator('#release')).toHaveCSS('opacity', '1')
   await expect(page.locator('#release .assets')).toBeHidden()
-  await expect(page.locator('#changelog .cl-fail a')).toHaveAttribute('href', 'https://github.com/Hoxiee/ReClash/releases')
+  await expect(page.locator('#changelog .cl-fail a')).toHaveAttribute('href', 'https://github.com/Hoxiee/RainClash/releases')
 })
 
 test('changelog renders GitHub notes as text and expands earlier releases', async ({ page }) => {
@@ -126,9 +126,9 @@ test('changelog renders GitHub notes as text and expands earlier releases', asyn
   await expect(changelog.locator('.cl-ver')).toHaveText('v1.2.3')
   await expect(changelog.getByRole('heading', { name: "What's Changed" })).toBeVisible()
   await expect(changelog.locator('.md li').first()).toContainText('feat: something by @user in #12')
-  await expect(changelog.getByRole('link', { name: '#12', exact: true })).toHaveAttribute('href', 'https://github.com/Hoxiee/ReClash/pull/12')
+  await expect(changelog.getByRole('link', { name: '#12', exact: true })).toHaveAttribute('href', 'https://github.com/Hoxiee/RainClash/pull/12')
   await expect(changelog.getByRole('link', { name: '#12', exact: true })).toHaveAttribute('rel', 'noopener noreferrer')
-  await expect(changelog.getByRole('link', { name: 'v1.2.2...v1.2.3' })).toHaveAttribute('href', 'https://github.com/Hoxiee/ReClash/compare/v1.2.2...v1.2.3')
+  await expect(changelog.getByRole('link', { name: 'v1.2.2...v1.2.3' })).toHaveAttribute('href', 'https://github.com/Hoxiee/RainClash/compare/v1.2.2...v1.2.3')
   // Raw HTML is text: the script tag is visible and nothing ran.
   await expect(changelog.locator('.md').first()).toContainText('<script>window.__pwned = 1</script>')
   expect(await changelog.locator('.md script, .md img').count()).toBe(0)

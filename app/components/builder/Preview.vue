@@ -271,7 +271,7 @@ const shown = computed(() => !narrow.value || open.value)
                 </div>
                 <iframe
                   v-if="status === 'loading' || status === 'ready'"
-                  ref="iframe" class="bframe" :src="source" :title="t('Предпросмотр ReClash', 'ReClash preview')" sandbox="allow-scripts allow-same-origin"
+                  ref="iframe" class="bframe" :src="source" :title="t('Предпросмотр RainClash', 'RainClash preview')" sandbox="allow-scripts allow-same-origin"
                   :width="device.screen[0]" :height="device.screen[1]" referrerpolicy="no-referrer" @error="failed"
                 />
               </div>
@@ -289,7 +289,7 @@ const shown = computed(() => !narrow.value || open.value)
               </div>
               <div v-else-if="status === 'idle' || status === 'checking'" class="bstage-note">
                 <button type="button" class="btn btn-primary btn-s" :disabled="status === 'checking'" @click="load">{{ t('Загрузить предпросмотр', 'Load the preview') }}</button>
-                <p>{{ t('Настоящие виджеты ReClash, около 3 МБ. Внешние изображения не загружаются; черновик остаётся на устройстве.', 'The real ReClash widgets, about 3 MB. External images are not loaded; your draft stays on your device.') }}</p>
+                <p>{{ t('Настоящие виджеты RainClash, около 3 МБ. Внешние изображения не загружаются; черновик остаётся на устройстве.', 'The real RainClash widgets, about 3 MB. External images are not loaded; your draft stays on your device.') }}</p>
               </div>
               <div v-else-if="status === 'loading'" class="bstage-load" role="status"><span class="bspin" aria-hidden="true" />{{ t('Загружаем приложение', 'Loading the app') }}</div>
               <div v-if="opened" class="bopen" role="status">

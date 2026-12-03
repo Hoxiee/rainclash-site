@@ -73,7 +73,7 @@ onBeforeUnmount(() => { disposed = true })
       <div><div class="rel-ver"><span v-if="!loaded" class="skel" style="display:block;width:160px;height:30px" /><template v-else>{{ heading }}</template></div>
         <div class="rel-meta">{{ meta }}</div>
       </div>
-      <div class="row"><a class="btn btn-ghost btn-s" data-rel-link :href="release?.url || 'https://github.com/Hoxiee/ReClash/releases'">{{ t('Все релизы', 'All releases', '全部发行版') }}</a><a class="btn btn-ghost btn-s" href="https://github.com/Hoxiee/ReClash">GitHub</a></div>
+      <div class="row"><a class="btn btn-ghost btn-s" data-rel-link :href="release?.url || 'https://github.com/Hoxiee/RainClash/releases'">{{ t('Все релизы', 'All releases', '全部发行版') }}</a><a class="btn btn-ghost btn-s" href="https://github.com/Hoxiee/RainClash">GitHub</a></div>
     </div>
     <div class="pick" :hidden="!best">
       <span class="os" aria-hidden="true">{{ best ? osShort[best.os] : '' }}</span>

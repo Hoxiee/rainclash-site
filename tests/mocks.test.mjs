@@ -8,14 +8,14 @@ import { mockPreview } from '../shared/provider/mockpreview.ts'
 import { validateManifest } from '../shared/provider/builder/validate.ts'
 import { parseYaml } from '../shared/provider/builder/yaml.ts'
 
-const origin = 'https://reclash.pages.dev'
+const origin = 'https://rainclash.pages.dev'
 const now = Date.UTC(2026, 10, 17, 13, 0, 0)
 const withConfig = mockProfiles.filter(profile => mockConfig(profile, origin, now))
 
 const context = vm.createContext({ console })
 context.globalThis = context
 vm.runInContext(readFileSync(new URL('../public/runtime/kernel.js', import.meta.url), 'utf8'), context)
-const kernel = context.reclashKernel
+const kernel = context.rainclashKernel
 
 test('the catalogue keeps seven stands in order, one featured', () => {
   assert.deepEqual(mockProfiles.map(profile => profile.key), ['halo', 'ember', 'nimbus', 'aurora', 'sentinel', 'bastion', 'atlas'])
@@ -36,7 +36,7 @@ test('every hosted config round-trips, validates and has no unresolved tokens', 
   assert.equal(withConfig.length, mockProfiles.length - 1)
   for (const profile of withConfig) {
     const text = mockConfig(profile, origin, now)
-    assert.ok(text.startsWith('# yaml-language-server: $schema=https://reclash.pages.dev/schemas/provider-config.schema.json\nversion: 1\n'), profile.key)
+    assert.ok(text.startsWith('# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json\nversion: 1\n'), profile.key)
     const { value } = parseYaml(text)
     const resolved = mockManifest(profile, origin, now)
     for (const [key, section] of Object.entries(resolved)) assert.deepEqual(value[key], section, `${profile.key}.${key}`)
@@ -56,7 +56,7 @@ test('relative times count from the start of the UTC day', () => {
   assert.equal(halo.cards[0].countdown, day + 5 * 86_400)
   assert.equal(halo.cards[0].when.from, day - 86_400)
   assert.equal(halo.cards[0].when.until, day + 30 * 86_400)
-  assert.equal(mockManifest(mockProfiles[1], origin, now).transport['new-domain'], 'reclash.pages.dev')
+  assert.equal(mockManifest(mockProfiles[1], origin, now).transport['new-domain'], 'rainclash.pages.dev')
   assert.equal(mockManifest(mockProfiles[1], 'http://127.0.0.1:4173', now).transport['new-domain'], '127.0.0.1:4173')
 })
 
@@ -72,7 +72,7 @@ test('bodies carry unique loopback ports and passwords, with DIRECT first in the
   const ports = [], passwords = []
   for (const profile of mockProfiles) {
     const body = mockBody(profile)
-    assert.ok(body.startsWith(`# Mock subscription: ${profile.key}. Fake nodes, for testing ReClash only.\n`))
+    assert.ok(body.startsWith(`# Mock subscription: ${profile.key}. Fake nodes, for testing RainClash only.\n`))
     ports.push(...[...body.matchAll(/, port: (\d+)/g)].map(match => match[1]))
     passwords.push(...[...body.matchAll(/password: "([^"]+)"/g)].map(match => match[1]))
     assert.equal(body.match(/server: 127\.0\.0\.1/g).length, mockNodeCount(profile), profile.key)
@@ -98,8 +98,8 @@ test('Bastion lists a strict subset of its nodes in GLOBAL and keeps its apps ou
 test('headers use registry names only and carry the stand data', () => {
   for (const profile of mockProfiles) {
     const names = mockHeaders(profile, origin, now).map(([name]) => name.toLowerCase())
-    assert.equal(names.includes('reclash-config'), profile.key !== 'nimbus')
-    assert.ok(names.every(name => name.startsWith('content-') || !name.startsWith('reclash-') || name === 'reclash-config'))
+    assert.equal(names.includes('rainclash-config'), profile.key !== 'nimbus')
+    assert.ok(names.every(name => name.startsWith('content-') || !name.startsWith('rainclash-') || name === 'rainclash-config'))
   }
   const sentinel = Object.fromEntries(mockHeaders(mockProfiles.find(profile => profile.key === 'sentinel'), origin, now))
   assert.equal(sentinel['Support-Url'], 'https://example.com/support')

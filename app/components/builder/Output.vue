@@ -26,7 +26,7 @@ const empty = computed(() => props.yaml.trim() === 'version: 1')
 function download() {
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob([text.value], { type: 'application/yaml' }))
-  link.download = 'reclash.yaml'
+  link.download = 'rainclash.yaml'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 0)
 }
@@ -60,7 +60,7 @@ const packages = computed(() => {
 <template>
   <div class="bout">
     <section class="bpanel" aria-labelledby="bout-verdict">
-      <h3 id="bout-verdict" class="bpanel-h">{{ t('Как ReClash прочтёт файл', 'How ReClash reads this file') }}</h3>
+      <h3 id="bout-verdict" class="bpanel-h">{{ t('Как RainClash прочтёт файл', 'How RainClash reads this file') }}</h3>
       <div v-if="kernel.state === 'done'" class="verdict bverdict" :class="kernel.result.ok ? (kernel.result.warnings.length ? 'is-warn' : 'ok') : 'bad'" :aria-busy="kernel.stale" role="status" data-test="verdict">
         <span class="vi" aria-hidden="true">
           <svg v-if="!kernel.result.ok" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></svg>
@@ -87,14 +87,14 @@ const packages = computed(() => {
 
     <section class="bpanel" aria-labelledby="bout-file">
       <div class="bpanel-row">
-        <h3 id="bout-file" class="bpanel-h">reclash.yaml</h3>
+        <h3 id="bout-file" class="bpanel-h">rainclash.yaml</h3>
         <label class="bcheck"><input :checked="schemaComment" type="checkbox" @change="schemaComment = checked($event)">{{ t('Строка схемы для редактора', 'Editor schema line') }}</label>
       </div>
       <div class="bsize" :class="{ 'is-over': bytes > manifestLimit }">
         <span class="bsize-bar"><i :style="{ transform: `scaleX(${share})` }" /></span>
         <span>{{ sizeText }} {{ t('из 512 KiB', 'of 512 KiB') }}</span>
       </div>
-      <CodeBlock :code="text" lang="yaml" label="reclash.yaml" />
+      <CodeBlock :code="text" lang="yaml" label="rainclash.yaml" />
       <div class="bactions">
         <button type="button" class="btn btn-primary btn-s" :disabled="empty" @click="download">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -131,7 +131,7 @@ const packages = computed(() => {
       <div class="bf">
         <div class="bf-head"><label for="bout-update">{{ t('Зеркало обновлений (необязательно)', 'Update mirror (optional)') }}</label></div>
         <input id="bout-update" v-model="mirror" class="input mono" type="url" inputmode="url" placeholder="https://updates.example.net/update-manifest.json" spellcheck="false" autocomplete="off" :aria-invalid="mirrorProblem ? true : undefined">
-        <p class="bf-help">{{ t('Добавляет заголовок reclash-update: копию подписанного манифеста обновлений ReClash.', 'Adds the reclash-update header: a copy of ReClash\'s signed update manifest.') }} <SiteLink class="tlink" :to="`${pagePath(language, 'reference')}#${referenceAnchor('reclash-update')}`">{{ t('Подробнее', 'Details') }}</SiteLink></p>
+        <p class="bf-help">{{ t('Добавляет заголовок rainclash-update: копию подписанного манифеста обновлений RainClash.', 'Adds the rainclash-update header: a copy of RainClash\'s signed update manifest.') }} <SiteLink class="tlink" :to="`${pagePath(language, 'reference')}#${referenceAnchor('rainclash-update')}`">{{ t('Подробнее', 'Details') }}</SiteLink></p>
         <p v-if="mirrorProblem" class="bf-err" role="alert">{{ mirrorProblem }}</p>
       </div>
       <SiteLink class="tlink" :to="docPath(language, 'providers/rollout')">{{ t('Доставка и отладка', 'Delivery and debugging') }}</SiteLink>

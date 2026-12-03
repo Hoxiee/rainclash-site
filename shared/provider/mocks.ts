@@ -69,7 +69,7 @@ function plainName(profile: MockProfile): string | undefined {
 export function mockImportLink(origin: string, key: string): string {
   const profile = mockProfiles.find(item => item.key === key)
   const name = profile && plainName(profile)
-  return `reclash://install-config?url=${encodeURIComponent(mockUrl(origin, key))}${name ? `&name=${encodeURIComponent(name)}` : ''}`
+  return `rainclash://install-config?url=${encodeURIComponent(mockUrl(origin, key))}${name ? `&name=${encodeURIComponent(name)}` : ''}`
 }
 
 /** Plain printable ASCII stays as is; anything else goes out as base64:<utf-8>, like the builder does. */
@@ -111,9 +111,9 @@ export function mockManifest(profile: MockProfile, origin: string, now = Date.no
   return { version: 1, ...resolveTokens(profile.manifest, origin, now) as Record<string, unknown> }
 }
 
-const schemaComment = '# yaml-language-server: $schema=https://reclash.pages.dev/schemas/provider-config.schema.json'
+const schemaComment = '# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json'
 
-/** The hosted manifest a stand names with reclash-config; undefined when the stand carries none. */
+/** The hosted manifest a stand names with rainclash-config; undefined when the stand carries none. */
 export function mockConfig(profile: MockProfile, origin: string, now = Date.now()): string | undefined {
   const manifest = mockManifest(profile, origin, now)
   const routing = profile.routing?.trim()
@@ -138,7 +138,7 @@ export function mockBuilderState(profile: MockProfile, origin: string, now = Dat
   return { manifest, routing: profile.routing?.trim() ?? '', url: mockUrl(origin, profile.key) }
 }
 
-/** Ordered response headers for one stand: registry headers plus reclash-config; everything else is in the manifest. */
+/** Ordered response headers for one stand: registry headers plus rainclash-config; everything else is in the manifest. */
 export function mockHeaders(profile: MockProfile, origin: string, now = Date.now()): Array<[string, string]> {
   const h = profile.headers ?? {}
   const pairs: Array<[string, string | undefined]> = [
@@ -150,7 +150,7 @@ export function mockHeaders(profile: MockProfile, origin: string, now = Date.now
     ['Profile-Web-Page-Url', h.webPageUrl],
     ['Announce', h.announce && headerValue(h.announce)],
     ['Hide-Url', h.hideUrl ? 'true' : undefined],
-    ['reclash-config', mockConfig(profile, origin, now) && `${origin}${mockConfigPath(profile.key)}`],
+    ['rainclash-config', mockConfig(profile, origin, now) && `${origin}${mockConfigPath(profile.key)}`],
   ]
   const q = profile.quota
   if (q) {
@@ -194,7 +194,7 @@ export function mockBody(profile: MockProfile): string {
     const probe = group.type === 'select' ? '' : `, url: "https://www.gstatic.com/generate_204", interval: 300`
     return `  - {name: ${JSON.stringify(group.name)}, type: ${group.type}, proxies: ${flowList(group.proxies)}${probe}}`
   })
-  return `# Mock subscription: ${profile.key}. Fake nodes, for testing ReClash only.\n`
+  return `# Mock subscription: ${profile.key}. Fake nodes, for testing RainClash only.\n`
     + 'mixed-port: 7890\nmode: rule\nlog-level: info\n'
     + (tun ? `tun:\n  exclude-package: ${flowList(tun['exclude-package'])}\n` : '')
     + `proxies:\n${proxies.join('\n')}\nproxy-groups:\n${proxyGroups.join('\n')}\n`

@@ -8,7 +8,7 @@ const { t } = useToolText()
 <template>
   <div>
     <PageHero :title="title" :lede="t('Раздел готовится.', 'This section is coming soon.')">
-      <template #eyebrow>ReClash</template>
+      <template #eyebrow>RainClash</template>
     </PageHero>
   </div>
 </template>

@@ -27,15 +27,15 @@ export function useBuilder() {
 
 export const fieldId = (path: string) => `bf-${path.replace(/[^\w-]/g, '-')}`
 
-let kernel: Promise<ReclashKernel | null> | undefined
-export type ReclashKernel = { parse: (yaml: string, locale: string) => string }
+let kernel: Promise<RainClashKernel | null> | undefined
+export type RainClashKernel = { parse: (yaml: string, locale: string) => string }
 export type KernelResult = { ok: boolean, warnings: string[] }
 export type KernelView = { state: 'idle' | 'loading' | 'unavailable' } | { state: 'done', result: KernelResult, stale: boolean }
 
 /** The app's own manifest parser compiled to JS; a classic script outside the route bundle. */
-export function loadKernel(): Promise<ReclashKernel | null> {
+export function loadKernel(): Promise<RainClashKernel | null> {
   const current = () => {
-    const value = (globalThis as { reclashKernel?: ReclashKernel }).reclashKernel
+    const value = (globalThis as { rainclashKernel?: RainClashKernel }).rainclashKernel
     return typeof value?.parse === 'function' ? value : null
   }
   const ready = current()
@@ -43,7 +43,7 @@ export function loadKernel(): Promise<ReclashKernel | null> {
   kernel ??= new Promise(resolve => {
     const script = document.createElement('script')
     const timeout = setTimeout(() => finish(null), 10_000)
-    function finish(result: ReclashKernel | null) {
+    function finish(result: RainClashKernel | null) {
       clearTimeout(timeout)
       script.onload = null
       script.onerror = null

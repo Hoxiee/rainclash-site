@@ -61,7 +61,7 @@ export const formSections: FormSection[] = [
     e('settings.close-connections', 'Закрывать соединения', 'Close connections', ['При смене прокси.', 'When the proxy changes.']),
   ] },
   { key: 'updates', title: { ru: 'Обновления', en: 'Updates' }, summary: { ru: 'Порядок источников обновлений', en: 'Update source order' }, entries: [
-    e('updates.prefer-mirror', 'Зеркало провайдера первым', 'Prefer the provider mirror', ['Проверяет reclash-update перед официальными источниками.', 'Checks reclash-update before the official sources.']),
+    e('updates.prefer-mirror', 'Зеркало провайдера первым', 'Prefer the provider mirror', ['Проверяет rainclash-update перед официальными источниками.', 'Checks rainclash-update before the official sources.']),
   ] },
   { key: 'policy', title: { ru: 'Политика', en: 'Policy' }, summary: { ru: 'Ограничения, которые пользователь не снимет', en: 'Limits the user cannot lift' }, entries: [
     e('policy.global', 'Глобальный режим', 'Global mode', ['listed пускает GLOBAL только через узлы группы GLOBAL из тела подписки; off убирает режим. По умолчанию any.', 'listed limits Global to the nodes of the body\'s GLOBAL group; off removes the mode. Default any.']),

@@ -1,4 +1,4 @@
-/* Site wiring for ReClash. Everything here is progressive: without JS the page is complete. */
+/* Site wiring for RainClash. Everything here is progressive: without JS the page is complete. */
 const query = (root) => [(s, r = root) => r.querySelector(s), (s, r = root) => Array.from(r.querySelectorAll(s))];
 
 function magnetGroups(scope, M, groups) {
@@ -276,7 +276,7 @@ export function initSite(scope, M, Theme, t, helpers) {
     const state = $('.out-state span', imp);
     const status = $('[data-imp-status]', imp);
     const err = $('.err', imp);
-    const build = (u) => 'reclash://install-config?url=' + encodeURIComponent(u);
+    const build = (u) => 'rainclash://install-config?url=' + encodeURIComponent(u);
     const sampleText = hl.textContent;
     const samples = ['https://sub.example/link/abc123', 'https://panel.example.net/s/9fK2', 'https://vpn.example/api/sub?id=7'];
     let shown = sampleText;
@@ -464,7 +464,7 @@ export function initSite(scope, M, Theme, t, helpers) {
     if (reset) scope.listen(reset, 'click', () => apply(Theme.DEFAULT, sws[0]));
 
     scope.listen(nameIn, 'input', () => {
-      const v = nameIn.value.trim().slice(0, 32) || 'ReClash';
+      const v = nameIn.value.trim().slice(0, 32) || 'RainClash';
       lines.name.textContent = v;
       scName.textContent = v;
       const first = Array.from(v)[0].toUpperCase();

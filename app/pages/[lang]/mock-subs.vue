@@ -43,7 +43,7 @@ watch(() => route.hash, fromHash)
   <div class="mock-page">
     <PageHero
       :title="t('Мок-подписки', 'Mock subscriptions')"
-      :lede="t(`${count}: от голого минимума до полного оформления провайдера. Выберите стенд, импортируйте его в ReClash и сравните с тем, что отдаёт сервер.`, `${count}: from the bare minimum to full provider branding. Pick a stand, import it into ReClash and compare with what the server returns.`)"
+      :lede="t(`${count}: от голого минимума до полного оформления провайдера. Выберите стенд, импортируйте его в RainClash и сравните с тем, что отдаёт сервер.`, `${count}: from the bare minimum to full provider branding. Pick a stand, import it into RainClash and compare with what the server returns.`)"
       glyph="M150 168h100M150 200h100M150 232h60"
     >
       <template #eyebrow>{{ t('Для тестирования', 'For testing') }}</template>

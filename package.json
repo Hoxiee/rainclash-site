@@ -1,5 +1,5 @@
 {
-  "name": "reclash-site",
+  "name": "rainclash-site",
   "type": "module",
   "private": true,
   "scripts": {
@@ -8,8 +8,9 @@
     "generate": "npm run build",
     "preview": "wrangler pages dev .output/public --ip 127.0.0.1 --port 4173",
     "postinstall": "nuxt prepare",
+    "seo:test": "node --test tests/seo.test.mjs",
     "typecheck": "nuxt typecheck",
-    "check": "npm run docs:check && npm run docs:test && npm run builder:test && npm run mocks:test && npm run typecheck && npm run build && node scripts/check-static.mjs",
+    "check": "npm run docs:check && npm run docs:test && npm run builder:test && npm run mocks:test && npm run seo:test && npm run typecheck && npm run build && node scripts/check-static.mjs",
     "docs:sync": "node scripts/docs/cli.mjs sync",
     "docs:check": "node scripts/docs/cli.mjs check",
     "docs:diagrams": "node scripts/docs/diagrams.mjs",

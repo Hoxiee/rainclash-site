@@ -26,9 +26,9 @@ function remember(next: Language) {
 <!-- ============ NAV ============ -->
 <header class="nav">
   <nav class="nav-bar" :aria-label="t('Основная навигация', 'Main navigation', '主导航')">
-    <SiteLink class="logo" :to="pagePath(language, 'index')" :aria-label="t('ReClash, на главную', 'ReClash, home', 'ReClash，返回首页')">
+    <SiteLink class="logo" :to="pagePath(language, 'index')" :aria-label="t('RainClash, на главную', 'RainClash, home', 'RainClash，返回首页')">
       <BrandMark class="logo-mark" />
-      ReClash
+      RainClash
     </SiteLink>
     <ul class="nav-links" data-group data-items=".nav-a" data-cpull="0.06">
       <li><SiteLink class="nav-a" data-mg :to="pagePath(language, 'index')" :aria-current="page === 'index' ? 'page' : undefined"><span class="mg-c">{{ t("Клиент", "Client", "客户端") }}</span></SiteLink></li>
@@ -39,8 +39,8 @@ function remember(next: Language) {
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="dd-panel" id="dd-dev" data-group data-items="a" data-cpull="0.04">
-          <li><SiteLink data-mg :to="pagePath(language, 'reference')" :aria-current="page === 'reference' ? 'page' : undefined"><b>{{ t("Заголовки", "Headers", "响应头") }}</b><span class="s">{{ t("Справочник по всем reclash-* и псевдонимам", "Reference for all reclash-* headers and aliases", "所有 reclash-* 响应头及别名的参考") }}</span></SiteLink></li>
-          <li><SiteLink data-mg :to="pagePath(language, 'builder')" :aria-current="page === 'builder' ? 'page' : undefined"><b>{{ t("Конструктор", "Builder", "构建器") }}</b><span class="s">{{ t("Собрать reclash.yaml и посмотреть его в приложении", "Build reclash.yaml and see it in the app", "生成 reclash.yaml 并在应用中查看效果") }}</span></SiteLink></li>
+          <li><SiteLink data-mg :to="pagePath(language, 'reference')" :aria-current="page === 'reference' ? 'page' : undefined"><b>{{ t("Заголовки", "Headers", "响应头") }}</b><span class="s">{{ t("Справочник по всем rainclash-* и псевдонимам", "Reference for all rainclash-* headers and aliases", "所有 rainclash-* 响应头及别名的参考") }}</span></SiteLink></li>
+          <li><SiteLink data-mg :to="pagePath(language, 'builder')" :aria-current="page === 'builder' ? 'page' : undefined"><b>{{ t("Конструктор", "Builder", "构建器") }}</b><span class="s">{{ t("Собрать rainclash.yaml и посмотреть его в приложении", "Build rainclash.yaml and see it in the app", "生成 rainclash.yaml 并在应用中查看效果") }}</span></SiteLink></li>
           <li><SiteLink data-mg :to="pagePath(language, 'mock-subs')" :aria-current="page === 'mock-subs' ? 'page' : undefined"><b>{{ t("Мок-подписки", "Mock subscriptions", "模拟订阅") }}</b><span class="s">{{ t("Тестовые ответы для проверки клиента", "Sample responses for testing the client", "用于测试客户端的示例响应") }}</span></SiteLink></li>
         </ul>
       </li>

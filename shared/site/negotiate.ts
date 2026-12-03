@@ -8,7 +8,7 @@ export const neutralPages = ['start', 'download', 'docs', 'reference', 'builder'
 const russianFamily = /^(ru|be|kk|ky|tg|uz|tt|ba|cv|sah|os)(-|$)/
 
 export function pickLanguage(acceptLanguage: string | null, cookie: string | null): Language {
-  const stored = /(?:^|;\s*)reclash-lang=(ru|en|zh-CN)(?:;|$)/.exec(cookie ?? '')?.[1]
+  const stored = /(?:^|;\s*)rainclash-lang=(ru|en|zh-CN)(?:;|$)/.exec(cookie ?? '')?.[1]
   if (stored === 'ru' || stored === 'en' || stored === 'zh-CN') return stored
   const ranked = (acceptLanguage ?? '').split(',').map((part, index) => {
     const [tag, ...params] = part.trim().toLowerCase().split(';')

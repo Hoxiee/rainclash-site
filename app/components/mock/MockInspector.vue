@@ -9,7 +9,7 @@ const { t } = useToolText()
 const headers = computed(() => [
   ...mockTransportHeaders.map(([key, value]) => ({ key, value, kind: 'host' })),
   ...mockHeaders(props.profile, props.origin, props.now).map(([key, value]) => ({
-    key, value, kind: key.startsWith('ReClash-') || key === 'reclash-config' ? 'reclash' : 'common',
+    key, value, kind: key.startsWith('RainClash-') || key === 'rainclash-config' ? 'rainclash' : 'common',
   })),
 ])
 const config = computed(() => mockConfig(props.profile, props.origin, props.now))
@@ -17,7 +17,7 @@ const body = computed(() => mockBody(props.profile))
 const configUrl = computed(() => props.origin + mockConfigPath(props.profile.key))
 
 const tabs = computed(() => [
-  { id: 'config', label: 'reclash-config', meta: config.value ? String(lineCount(config.value)) : t('нет', 'none'), empty: !config.value },
+  { id: 'config', label: 'rainclash-config', meta: config.value ? String(lineCount(config.value)) : t('нет', 'none'), empty: !config.value },
   { id: 'body', label: t('Тело', 'Body'), meta: String(lineCount(body.value)), empty: false },
   { id: 'headers', label: t('Заголовки', 'Headers'), meta: String(headers.value.length), empty: false },
 ])
@@ -89,14 +89,14 @@ function keys(event: KeyboardEvent) {
       <template v-if="active === 'config'">
         <template v-if="config">
           <p class="mock-insp-cap">
-            <span>{{ t('Манифест из заголовка', 'Manifest from the') }} <code>reclash-config</code></span>
+            <span>{{ t('Манифест из заголовка', 'Manifest from the') }} <code>rainclash-config</code></span>
             <a class="tlink" :href="mockConfigPath(profile.key)" target="_blank" rel="noopener">{{ configUrl }}</a>
           </p>
           <CodeBlock :code="config" :label="`${profile.key}.yaml`" lang="yaml" />
         </template>
         <p v-else class="mock-insp-none">
           <b>{{ t('У этого стенда нет манифеста.', 'This stand has no manifest.') }}</b>
-          {{ t('Ответ без заголовка reclash-config: название берётся из Profile-Title, оформление остаётся стандартным.', 'The response has no reclash-config header: the name comes from Profile-Title and the look stays default.') }}
+          {{ t('Ответ без заголовка rainclash-config: название берётся из Profile-Title, оформление остаётся стандартным.', 'The response has no rainclash-config header: the name comes from Profile-Title and the look stays default.') }}
         </p>
       </template>
     </div>

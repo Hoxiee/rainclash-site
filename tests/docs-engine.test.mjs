@@ -82,7 +82,7 @@ test('translations keep English anchors, expose localized aliases and resolve li
   const links = inlineOf(deep).filter(node => node.type === 'link')
   assert.deepEqual(links.map(link => [link.href, link.external]), [
     ['/schemas/provider-policy.schema.json', false],
-    [`https://github.com/Hoxiee/ReClash/blob/${'a'.repeat(40)}/lib/main.dart`, true],
+    [`https://github.com/Hoxiee/RainClash/blob/${'a'.repeat(40)}/lib/main.dart`, true],
   ])
 })
 

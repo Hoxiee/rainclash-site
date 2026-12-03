@@ -1,7 +1,7 @@
 import { mockPath, type MockProfile } from './mocks.ts'
 import { mockAssetFile, mockText } from './mockview.ts'
 
-// What a stand shows before ReClash adds it: a browser page that links the Provider Preview API, and that API's
+// What a stand shows before RainClash adds it: a browser page that links the Provider Preview API, and that API's
 // JSON body. Both derive from the stand's manifest and headers, so the confirmation never claims more than the
 // served headers carry.
 
@@ -49,12 +49,12 @@ export function mockPage(profile: MockProfile): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${name}</title>
-<link rel="reclash-preview" href="${mockPreviewPath(profile.key)}">
+<link rel="rainclash-preview" href="${mockPreviewPath(profile.key)}">
 </head>
 <body>
 <h1>${name}</h1>
 <p>${escapeHtml(profile.blurb.en)}</p>
-<p>A mock subscription with fake nodes, for testing ReClash only. ReClash downloads <code>${mockPath(profile.key)}</code> after you add it.</p>
+<p>A mock subscription with fake nodes, for testing RainClash only. RainClash downloads <code>${mockPath(profile.key)}</code> after you add it.</p>
 </body>
 </html>
 `

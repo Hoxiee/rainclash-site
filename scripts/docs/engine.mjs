@@ -9,7 +9,7 @@ import { marked } from 'marked'
 export const siteRoot = fileURLToPath(new URL('../../', import.meta.url))
 export const contentRoot = join(siteRoot, 'content/docs')
 export const publicRoot = join(siteRoot, 'public')
-export const sourceRepository = 'https://github.com/Hoxiee/ReClash'
+export const sourceRepository = 'https://github.com/Hoxiee/RainClash'
 export const referenceLanguages = ['ru', 'en']
 const schemaFiles = ['provider-policy.schema.json', 'rcx-profile.schema.json']
 const alerts = ['note', 'tip', 'important', 'warning', 'caution']

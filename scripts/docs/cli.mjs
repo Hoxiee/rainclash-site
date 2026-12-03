@@ -20,7 +20,7 @@ function verify(library, catalogue) {
 }
 
 if (command === 'sync') {
-  assert.ok(source, 'Usage: npm run docs:sync -- /path/to/ReClash [--draft]')
+  assert.ok(source, 'Usage: npm run docs:sync -- /path/to/RainClash [--draft]')
   const repository = resolve(source)
   const commit = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
   const dirty = execFileSync('git', ['-C', repository, 'status', '--porcelain', '--', 'docs'], { encoding: 'utf8' }).trim()
@@ -44,5 +44,5 @@ if (command === 'sync') {
   verify(library, catalogue)
   console.log(`Verified ${library.documents.size} documents (${library.languages.join(', ')}): links, anchors, translated headings and diagrams.`)
 } else {
-  throw new Error(`Expected sync <ReClash checkout> [--draft] or check; got ${command ?? 'nothing'}`)
+  throw new Error(`Expected sync <RainClash checkout> [--draft] or check; got ${command ?? 'nothing'}`)
 }

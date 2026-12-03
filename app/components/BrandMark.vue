@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * The ReClash glyph: three parallel capsules (1.5 : 3 : 1) centred on one axis and leaning 20°.
+ * The RainClash glyph: three parallel capsules (1.5 : 3 : 1) centred on one axis and leaning 20°.
  * Each capsule is a round-capped stroke on a path 25% longer than the bar, normalised by
  * pathLength, so CSS and springs morph it between a dot (dash 0) and an overshoot (dash 1)
  * by dash length alone; the nominal bar is dash 0.8. Colours follow the brand hue (brand.css).

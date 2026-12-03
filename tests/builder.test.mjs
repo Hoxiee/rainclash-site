@@ -75,7 +75,7 @@ test('field validation reports the schema limits by path', () => {
 })
 
 test('builder state round-trips through the compressed fragment', async () => {
-  const state = { manifest: { provider: { name: { en: 'Example', ru: 'Пример' } } }, routing: 'routing:\n  scenario: work', url: 'https://example.net/reclash.yaml' }
+  const state = { manifest: { provider: { name: { en: 'Example', ru: 'Пример' } } }, routing: 'routing:\n  scenario: work', url: 'https://example.net/rainclash.yaml' }
   const hash = await encodeFragment(state)
   assert.match(hash, /^m=[\w-]+$/)
   assert.deepEqual(await decodeFragment(`#${hash}`), state)
@@ -182,7 +182,7 @@ test('history groups typing but keeps separate fields and transactions undoable'
   assert.equal(history.length, 2)
   assert.deepEqual(history.undo(), draft())
   assert.deepEqual(history.redo(), draft('Acme'))
-  history.record(draft('Acme', 'https://example.com/reclash.yaml'), 'url', 210)
+  history.record(draft('Acme', 'https://example.com/rainclash.yaml'), 'url', 210)
   assert.equal(history.length, 3)
   assert.deepEqual(history.undo(), draft('Acme'))
   assert.deepEqual(history.undo(), draft())
@@ -204,7 +204,7 @@ test('history records pauses and removes redo only for an actual new edit', () =
 })
 
 test('undo snapshots own their values and preserve routing and the deployment URL', () => {
-  const first = { ...draft('First', 'https://example.com/reclash.yaml'), routing: 'routing:\n  profiles: {}' }
+  const first = { ...draft('First', 'https://example.com/rainclash.yaml'), routing: 'routing:\n  profiles: {}' }
   const history = new DraftHistory(first)
   first.manifest.provider.name = 'Mutated outside'
   history.record(draft('Next'))
@@ -277,13 +277,13 @@ test('cloning and applying templates remain safe after reactive list edits', () 
   assert.equal(cloneValue({ number: Infinity }).number, Infinity)
 })
 
-test('the update mirror adds a reclash-update header to every deployment snippet', () => {
-  const config = 'https://example.net/reclash.yaml'
+test('the update mirror adds a rainclash-update header to every deployment snippet', () => {
+  const config = 'https://example.net/rainclash.yaml'
   const mirror = 'https://updates.example.net/update-manifest.json'
-  assert.equal(headerLine(config), `reclash-config: ${config}`)
-  assert.equal(headerLine(config, mirror), `reclash-config: ${config}\nreclash-update: ${mirror}`)
-  assert.match(nginxSnippet(config, mirror), /^add_header reclash-update "https:\/\/updates\.example\.net\/update-manifest\.json" always;$/m)
-  assert.match(caddySnippet(config, mirror), /^header reclash-update "https:/m)
-  assert.deepEqual(JSON.parse(remnawaveRule(config, mirror)).responseModifications.headers, [{ key: 'reclash-config', value: config }, { key: 'reclash-update', value: mirror }])
-  for (const snippet of [nginxSnippet(config), caddySnippet(config), remnawaveRule(config)]) assert.doesNotMatch(snippet, /reclash-update/)
+  assert.equal(headerLine(config), `rainclash-config: ${config}`)
+  assert.equal(headerLine(config, mirror), `rainclash-config: ${config}\nrainclash-update: ${mirror}`)
+  assert.match(nginxSnippet(config, mirror), /^add_header rainclash-update "https:\/\/updates\.example\.net\/update-manifest\.json" always;$/m)
+  assert.match(caddySnippet(config, mirror), /^header rainclash-update "https:/m)
+  assert.deepEqual(JSON.parse(remnawaveRule(config, mirror)).responseModifications.headers, [{ key: 'rainclash-config', value: config }, { key: 'rainclash-update', value: mirror }])
+  for (const snippet of [nginxSnippet(config), caddySnippet(config), remnawaveRule(config)]) assert.doesNotMatch(snippet, /rainclash-update/)
 })

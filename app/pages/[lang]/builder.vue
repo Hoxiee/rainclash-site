@@ -10,12 +10,12 @@ const ready = ref(false)
   <div class="bpage">
     <PageHero
       :title="title"
-      :lede="t('Соберите reclash.yaml, проверьте парсером ReClash и посмотрите подписку в предпросмотре.', 'Build reclash.yaml, check it with the ReClash parser and preview the subscription.')"
+      :lede="t('Соберите rainclash.yaml, проверьте парсером RainClash и посмотрите подписку в предпросмотре.', 'Build rainclash.yaml, check it with the RainClash parser and preview the subscription.')"
       glyph="M150 160h100M150 200h70M150 240h100"
     >
       <template #eyebrow>{{ t('Для провайдеров', 'For providers') }}</template>
       <template #tags>
-        <span class="tag">reclash.yaml</span>
+        <span class="tag">rainclash.yaml</span>
         <span class="tag">{{ t('Проверка парсером приложения', 'Checked by the app parser') }}</span>
         <span class="tag">{{ t('Всё остаётся в браузере', 'Nothing leaves the browser') }}</span>
       </template>

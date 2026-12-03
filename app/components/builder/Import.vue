@@ -57,9 +57,9 @@ function drop(event: DragEvent) {
 <template>
   <div class="bimport">
     <label class="drop bdrop" :class="{ 'is-over': over }" @dragover.prevent="over = true" @dragleave="over = false" @drop.prevent="drop">
-      <input type="file" accept=".yaml,.yml,text/yaml,application/yaml,text/plain" :aria-label="t('Выбрать reclash.yaml', 'Choose reclash.yaml')" @change="readFile(($event.target as HTMLInputElement).files?.[0]); ($event.target as HTMLInputElement).value = ''">
+      <input type="file" accept=".yaml,.yml,text/yaml,application/yaml,text/plain" :aria-label="t('Выбрать rainclash.yaml', 'Choose rainclash.yaml')" @change="readFile(($event.target as HTMLInputElement).files?.[0]); ($event.target as HTMLInputElement).value = ''">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      <b>{{ t('Перетащите reclash.yaml', 'Drop reclash.yaml here') }}</b>
+      <b>{{ t('Перетащите rainclash.yaml', 'Drop rainclash.yaml here') }}</b>
       <small>{{ t('или нажмите, чтобы выбрать файл', 'or click to choose a file') }}</small>
     </label>
     <div class="bf">

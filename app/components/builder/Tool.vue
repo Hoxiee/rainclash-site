@@ -5,7 +5,7 @@ import { DraftHistory } from '~~/shared/provider/builder/history'
 import { mergeStarter, starters } from '~~/shared/provider/builder/workbench'
 import { cloneValue, decodeFragment, emitManifest, isBuilderFragment, encodeFragment, type Fragment, type Imported, type Manifest } from '~~/shared/provider/builder/document'
 import { validateManifest, type Issue } from '~~/shared/provider/builder/validate'
-import type { KernelResult, KernelView, ReclashKernel } from '~/composables/useBuilder'
+import type { KernelResult, KernelView, RainClashKernel } from '~/composables/useBuilder'
 
 const emit = defineEmits<{ ready: [] }>()
 const { language, t } = useToolText()
@@ -89,7 +89,7 @@ function shortcuts(event: KeyboardEvent) {
 }
 
 /* Kernel: the app's parser, loaded on the first edit, import or restored draft, then run on a short debounce. */
-let parser: ReclashKernel | null | undefined
+let parser: RainClashKernel | null | undefined
 let parseTimer: ReturnType<typeof setTimeout> | undefined
 let disposed = false
 function parse() {
@@ -297,7 +297,7 @@ const filled = (key: string) => manifest[key] !== undefined
 const chips = computed(() => [
   ...sections.map(section => ({ key: section.key, text: section.title[language.value] })),
   { key: 'routing', text: t('Автомаршрутизация', 'Auto-routing') },
-  { key: 'output', text: 'reclash.yaml' },
+  { key: 'output', text: 'rainclash.yaml' },
 ])
 
 onMounted(async () => {

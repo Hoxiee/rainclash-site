@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { setTimeout } from 'node:timers/promises'
 
-const origin = new URL(process.argv[2] || 'https://reclash.pages.dev').origin
+const origin = new URL(process.argv[2] || 'https://rainclash.pages.dev').origin
 const expectedCommit = process.env.GITHUB_SHA
+const indexable = process.env.NUXT_PUBLIC_SITE_INDEXABLE !== 'false'
 
 async function get(path, accept = 'text/html') {
   const response = await fetch(`${origin}${path}`, {
@@ -24,6 +25,16 @@ async function verify() {
     assert.match(body, new RegExp(`<html\\b[^>]*\\blang="${language}"`))
     assert.match(body, /<h1[ >]/)
   }
+  for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt']) {
+    const { response, body } = await get(path, 'text/plain')
+    assert.equal(response.status, 200, `Missing crawler artifact: ${path}`)
+    if (path === '/sitemap.xml' && !indexable) assert.ok(!body.includes('<loc>'), 'A noindex sitemap must be empty')
+    else assert.ok(body.includes(origin), `${path} has the wrong site origin`)
+  }
+  const home = await get('/en/')
+  const homeRobots = /<meta\b[^>]*name="robots"[^>]*content="([^"]*)"/.exec(home.body)?.[1]
+  assert.ok(home.body.includes(`href="${origin}/en/"`), 'Home canonical uses the wrong origin')
+  assert.ok(homeRobots?.startsWith(indexable ? 'index, follow' : 'noindex, nofollow'), 'Home indexing policy differs from the build')
   const zh = await get('/zh-CN')
   assert.equal(zh.response.status, 200)
   assert.match(zh.body, /<html\b[^>]*\blang="zh-CN"/)
@@ -32,7 +43,7 @@ async function verify() {
   assert.equal(new URL(neutral.headers.get('location'), origin).pathname, '/zh-CN/download')
   const yaml = await get('/mock/ember', 'text/yaml')
   assert.equal(yaml.response.status, 200)
-  assert.equal(yaml.response.headers.get('reclash-config'), `${origin}/mock-config/ember.yaml`)
+  assert.equal(yaml.response.headers.get('rainclash-config'), `${origin}/mock-config/ember.yaml`)
   assert.ok(yaml.body.startsWith('# Mock subscription: ember.'))
   const html = await get('/mock/ember')
   assert.equal(html.response.status, 200)

@@ -1,9 +1,9 @@
 // GitHub releases for the download page: the bounded shape kept in memory and in the session cache,
 // asset classification and the "best file for this device" score.
 
-export const RELEASES_URL = 'https://api.github.com/repos/Hoxiee/ReClash/releases?per_page=10'
-export const RELEASES_PAGE = 'https://github.com/Hoxiee/ReClash/releases'
-export const RELEASE_REPO = 'Hoxiee/ReClash'
+export const RELEASES_URL = 'https://api.github.com/repos/Hoxiee/RainClash/releases?per_page=10'
+export const RELEASES_PAGE = 'https://github.com/Hoxiee/RainClash/releases'
+export const RELEASE_REPO = 'Hoxiee/RainClash'
 const MAX_RELEASES = 10, MAX_ASSETS = 60, MAX_BODY = 20000
 
 export type ReleaseAsset = { name: string, size: number, url: string }

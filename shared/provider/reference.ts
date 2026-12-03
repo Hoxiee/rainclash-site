@@ -1,14 +1,14 @@
 import type { BilingualText, ToolLanguage } from '../site/routes'
 import { providerStandard, type HeaderTransform } from './standard'
 
-// The header reference: every header ReClash reads, with bilingual format,
+// The header reference: every header RainClash reads, with bilingual format,
 // purpose, details, example and search terms. The page, the docs and the
 // builder link into entries by `id` (`h-<lowercase wire name>`).
 //
 // Prose is light markup: `code` and **strong**. Render it with
 // <ReferenceRich>, never as HTML; `plainText` strips it for search.
 
-export type HeaderCategory = 'common' | 'reclash' | 'alias' | 'hwid'
+export type HeaderCategory = 'common' | 'rainclash' | 'alias' | 'hwid'
 export type HeaderDirection = 'response' | 'request'
 
 export type TokenRow = {
@@ -59,14 +59,14 @@ const bi = (ru: string, en: string): BilingualText => ({ ru, en })
 
 export const headerCategories: readonly CategoryInfo[] = [
   { key: 'common', label: bi('Общие', 'Common'), badge: bi('Общий', 'Common'), title: bi('Общие заголовки', 'Common headers'),
-    lede: bi('Стандартные заголовки Clash. Отдаёте их уже — ReClash подхватит без изменений.',
-      'Standard Clash headers. If you already send them, ReClash picks them up unchanged.') },
-  { key: 'reclash', label: bi('ReClash', 'ReClash'), badge: bi('ReClash', 'ReClash'), title: bi('Заголовок ReClash', 'ReClash header'),
-    lede: bi('Заголовки, которые понимает только ReClash. `reclash-config` указывает на манифест провайдера, `reclash-aliases` включает или выключает чтение заголовков других клиентов, `reclash-update` называет зеркало обновлений приложения. Всё остальное (имя, логотип, объявления, кнопки, политика, внешний вид) лежит в разделах манифеста; подробности в документации «Манифест провайдера».',
-      'Headers only ReClash understands. `reclash-config` points to the provider manifest, `reclash-aliases` switches reading of other clients\' headers on or off and `reclash-update` names a mirror for app updates. Everything else (name, logo, announcements, buttons, policy, appearance) lives in manifest sections; see the Provider manifest documentation.') },
+    lede: bi('Стандартные заголовки Clash. Отдаёте их уже — RainClash подхватит без изменений.',
+      'Standard Clash headers. If you already send them, RainClash picks them up unchanged.') },
+  { key: 'rainclash', label: bi('RainClash', 'RainClash'), badge: bi('RainClash', 'RainClash'), title: bi('Заголовок RainClash', 'RainClash header'),
+    lede: bi('Заголовки, которые понимает только RainClash. `rainclash-config` указывает на манифест провайдера, `rainclash-aliases` включает или выключает чтение заголовков других клиентов, `rainclash-update` называет зеркало обновлений приложения. Всё остальное (имя, логотип, объявления, кнопки, политика, внешний вид) лежит в разделах манифеста; подробности в документации «Манифест провайдера».',
+      'Headers only RainClash understands. `rainclash-config` points to the provider manifest, `rainclash-aliases` switches reading of other clients\' headers on or off and `rainclash-update` names a mirror for app updates. Everything else (name, logo, announcements, buttons, policy, appearance) lives in manifest sections; see the Provider manifest documentation.') },
   { key: 'alias', label: bi('Другие клиенты', 'Other clients'), badge: bi('Алиас', 'Alias'), title: bi('Заголовки других клиентов', 'Headers from other clients'),
-    lede: bi('Заголовки, которые ReClash читает как запасной источник уже существующих полей провайдера. Стандартный заголовок поля читается первым, затем алиасы по порядку; побеждает первое допустимое значение, а манифест перекрывает и то и другое. Алиасы не переносят настройки, приложения, маршрутизацию и политику.',
-      'Headers ReClash reads as a fallback source for existing provider fields. The standard header of a field is read first, then its aliases in order, and the first valid value wins; the manifest overrides both. Aliases never carry settings, apps, routing or policy.') },
+    lede: bi('Заголовки, которые RainClash читает как запасной источник уже существующих полей провайдера. Стандартный заголовок поля читается первым, затем алиасы по порядку; побеждает первое допустимое значение, а манифест перекрывает и то и другое. Алиасы не переносят настройки, приложения, маршрутизацию и политику.',
+      'Headers RainClash reads as a fallback source for existing provider fields. The standard header of a field is read first, then its aliases in order, and the first valid value wins; the manifest overrides both. Aliases never carry settings, apps, routing or policy.') },
   { key: 'hwid', label: bi('HWID', 'HWID'), badge: bi('HWID', 'HWID'), title: bi('Устройства и HWID', 'Devices and HWID'),
     lede: bi('Заголовки запроса от клиента и ответы на них.',
       'Request headers from the client and the responses to them.') },
@@ -99,9 +99,9 @@ const wireProse: Record<string, [string, string, string]> = {
   'x-hwid-max-devices-reached': ['Достигнут лимит устройств.', 'Device limit reached.', 'true'],
   'Subscription-Userinfo': ['Расход и лимит в байтах, окончание в Unix-секундах. total=0 — безлимит.', 'Usage and quota in bytes, expiry in Unix seconds. total=0 means unlimited.', 'upload=0; download=66571993088; total=214748364800; expire=1924992000'],
   'Content-Disposition': ['Имя файла профиля; используется как запасное название.', 'Profile filename; used as a fallback title.', 'attachment; filename="profile.yaml"'],
-  'User-Agent': ['Клиент запроса; зависит от режима совместимости.', 'Request client; depends on the compatibility mode.', 'ReClash'],
+  'User-Agent': ['Клиент запроса; зависит от режима совместимости.', 'Request client; depends on the compatibility mode.', 'RainClash'],
   'Accept-Language': ['Языки клиента.', 'Client languages.', 'ru, en'],
-  'x-client': ['Идентификатор клиента запроса.', 'Request client identifier.', 'ReClash'],
+  'x-client': ['Идентификатор клиента запроса.', 'Request client identifier.', 'RainClash'],
   'x-app-version': ['Версия приложения.', 'App version.', '0.1.0-pre.1'],
   'x-device-locale': ['Локаль устройства; чувствительные данные.', 'Device locale; sensitive data.', 'ru-RU'],
   'support-url': ['Ссылка на поддержку. Манифест перекрывает её значением `provider.support-url`.', 'Support link. The manifest overrides it with `provider.support-url`.', 'https://nebula.example/help'],
@@ -110,9 +110,9 @@ const wireProse: Record<string, [string, string, string]> = {
   'profile-title': ['Имя профиля подписки.', 'Subscription profile name.', 'Nebula subscription'],
   'profile-update-interval': ['Интервал обновления профиля в часах.', 'Profile update interval in hours.', '12'],
   'hide-url': ['Скрывает URL подписки в интерфейсе, но не делает его секретным для сервера. Манифест перекрывает его значением `provider.hide-url`.', 'Hides the subscription URL in the interface without making it secret from the server. The manifest overrides it with `provider.hide-url`.', 'true'],
-  'reclash-aliases': ['Включает или выключает чтение заголовков других клиентов. Если ответ по HTTPS несёт указатель на манифест, алиасы выключены, пока не передано `1`. Без указателя на манифест они включены, а `0` их выключает. Любое другое значение выключает алиасы и даёт предупреждение «Invalid provider field».', 'Switches reading of other clients\' headers on or off. When an HTTPS response carries the manifest pointer, aliases are off unless the value is `1`. Without a manifest pointer they are on, and `0` turns them off. Any other value turns them off with an "Invalid provider field" warning.', '1'],
-  'reclash-update': ['HTTPS-адрес копии подписанного манифеста обновлений ReClash. Приложение спрашивает зеркало вместо GitHub и идёт на GitHub, только если зеркало не ответило. Зеркало может менять лишь ссылки на файлы; подробности — в разделе «Зеркало обновлений».', 'HTTPS address of a copy of ReClash\'s signed update manifest. The app asks the mirror instead of GitHub and falls back to GitHub only when the mirror fails. A mirror may change only the file URLs; see Update mirror in the headers guide.', 'https://nebula.example/update-manifest.json'],
-  'reclash-config': ['HTTPS-адрес манифеста провайдера: YAML-файла, который описывает всё остальное. Подробности — в разделе «Манифест провайдера».', 'HTTPS address of the provider manifest, the YAML file that describes everything else. See the Provider manifest guide.', 'https://nebula.example/reclash.yaml'],
+  'rainclash-aliases': ['Включает или выключает чтение заголовков других клиентов. Если ответ по HTTPS несёт указатель на манифест, алиасы выключены, пока не передано `1`. Без указателя на манифест они включены, а `0` их выключает. Любое другое значение выключает алиасы и даёт предупреждение «Invalid provider field».', 'Switches reading of other clients\' headers on or off. When an HTTPS response carries the manifest pointer, aliases are off unless the value is `1`. Without a manifest pointer they are on, and `0` turns them off. Any other value turns them off with an "Invalid provider field" warning.', '1'],
+  'rainclash-update': ['HTTPS-адрес копии подписанного манифеста обновлений RainClash. Приложение спрашивает зеркало вместо GitHub и идёт на GitHub, только если зеркало не ответило. Зеркало может менять лишь ссылки на файлы; подробности — в разделе «Зеркало обновлений».', 'HTTPS address of a copy of RainClash\'s signed update manifest. The app asks the mirror instead of GitHub and falls back to GitHub only when the mirror fails. A mirror may change only the file URLs; see Update mirror in the headers guide.', 'https://nebula.example/update-manifest.json'],
+  'rainclash-config': ['HTTPS-адрес манифеста провайдера: YAML-файла, который описывает всё остальное. Подробности — в разделе «Манифест провайдера».', 'HTTPS address of the provider manifest, the YAML file that describes everything else. See the Provider manifest guide.', 'https://nebula.example/rainclash.yaml'],
 }
 const transforms: Record<string, HeaderTransform> = { 'announce': 'base64', 'profile-title': 'base64', 'profile-update-interval': 'hours-to-minutes' }
 
@@ -143,8 +143,8 @@ function aliasProse(name: string): [string, string, string] {
   const origin = alias ? `${alias.client}; поле \`${alias.path}\`` : ''
   const originEn = alias ? `${alias.client}; field \`${alias.path}\`` : ''
   return [
-    `Алиас другого клиента (${origin}). Читается, когда стандартный заголовок поля отсутствует или недопустим; ${format.ru} Манифест перекрывает его. Подробности о включении — в \`reclash-aliases\`.`,
-    `Alias from another client (${originEn}). Read when the field's standard header is absent or invalid. ${format.en} The manifest overrides it. See \`reclash-aliases\` for switching aliases on or off.`,
+    `Алиас другого клиента (${origin}). Читается, когда стандартный заголовок поля отсутствует или недопустим; ${format.ru} Манифест перекрывает его. Подробности о включении — в \`rainclash-aliases\`.`,
+    `Alias from another client (${originEn}). Read when the field's standard header is absent or invalid. ${format.en} The manifest overrides it. See \`rainclash-aliases\` for switching aliases on or off.`,
     aliasExamples[name] ?? 'value',
   ]
 }
@@ -154,7 +154,7 @@ const wireEntries: HeaderEntry[] = providerStandard.headers.map(header => {
   const [ru, en, example] = isAlias ? aliasProse(header.name) : wireProse[header.name]!
   const name = header.name.toLowerCase()
   return { id: referenceAnchor(name), name,
-    category: isAlias ? 'alias' : ['reclash-config', 'reclash-aliases', 'reclash-update'].includes(name) ? 'reclash' : name.startsWith('x-hwid') || ['x-device-os', 'x-ver-os', 'x-device-model', 'x-device-locale'].includes(name) ? 'hwid' : 'common',
+    category: isAlias ? 'alias' : ['rainclash-config', 'rainclash-aliases', 'rainclash-update'].includes(name) ? 'rainclash' : name.startsWith('x-hwid') || ['x-device-os', 'x-ver-os', 'x-device-model', 'x-device-locale'].includes(name) ? 'hwid' : 'common',
     direction: header.direction as HeaderDirection, transform: transforms[name] ?? 'none',
     format: bi(header.encoding, header.encoding), summary: bi(ru, en), body: bi(ru, en),
     example: `${header.name}: ${example}`, keywords: bi(ru, en) }

@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { languageScript } from '~~/shared/site/boot'
-import { canonicalUrl, ogImagePath, siteSummary } from '~~/shared/site/seo'
+import { canonicalUrl, ogImagePath, robotsDirective, siteSummary } from '~~/shared/site/seo'
 definePageMeta({ layout: false })
 const config = useRuntimeConfig()
 useSeoMeta({
-  title: 'ReClash — open-source mihomo (Clash Meta) client',
+  robots: () => robotsDirective(config.public.siteIndexable),
+  title: 'RainClash — VLESS REALITY, XHTTP and rain-core',
   description: siteSummary.en,
-  ogTitle: 'ReClash — open-source mihomo (Clash Meta) client',
+  ogTitle: 'RainClash — VLESS REALITY, XHTTP and rain-core',
   ogDescription: siteSummary.en,
   ogType: 'website',
-  ogSiteName: 'ReClash',
+  ogSiteName: 'RainClash',
   ogUrl: canonicalUrl(config.public.siteOrigin, '/en'),
   ogImage: `${config.public.siteOrigin}${ogImagePath}`,
   twitterCard: 'summary_large_image',
@@ -29,7 +30,7 @@ useHead({
 
 <template>
   <main class="lang-gate">
-    <h1>ReClash</h1>
+    <h1>RainClash</h1>
     <p lang="en">{{ siteSummary.en }}</p>
     <p lang="ru">{{ siteSummary.ru }}</p>
     <p><NuxtLink to="/ru" lang="ru" no-prefetch>Русский</NuxtLink> · <NuxtLink to="/en" lang="en" no-prefetch>English</NuxtLink></p>

@@ -321,7 +321,7 @@
         "keys": [
           "ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
         ],
-        "upload-url": "https://example.com/reclash/reports"
+        "upload-url": "https://example.com/rainclash/reports"
       },
       "view": {
         "app": {
@@ -941,7 +941,7 @@
         "keys": [
           "ed25519:O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik"
         ],
-        "upload-url": "https://example.com/reclash/reports"
+        "upload-url": "https://example.com/rainclash/reports"
       },
       "view": {
         "app": {

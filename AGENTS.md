@@ -1,4 +1,4 @@
-# ReClash
+# RainClash
 
 Bilingual Nuxt 4 static site with browser-local tools and a dependency-free
 TypeScript animation engine.
@@ -6,9 +6,9 @@ TypeScript animation engine.
 - Canonical routes are `/ru`, `/en` and each language's `start`, `download`,
   `docs`, `reference`, `builder`, `mock-subs` and `report`. Keep legacy `.html`
   aliases and query/fragment state usable. The lab is `/{lang}/motion`.
-- Documentation lives at `/{ru|en}/docs` and its page paths; `docs/manifest.json` in ReClash sets sections, groups,
+- Documentation lives at `/{ru|en}/docs` and its page paths; `docs/manifest.json` in RainClash sets sections, groups,
   slugs and published languages (an unpublished language redirects to English). Keep the committed snapshot and
-  source revision in `content/docs/`; update them with `npm run docs:sync -- <ReClash checkout>`, never hand-edited
+  source revision in `content/docs/`; update them with `npm run docs:sync -- <RainClash checkout>`, never hand-edited
   prose. `scripts/docs/` compiles Markdown into typed blocks at build time; Mermaid stays build-only. Former
   `/{lang}/rcx` paths and `/docs#section` fragments redirect to their new pages.
 - When working alongside the sibling `../ReClash/` checkout, keep website documentation aligned with public application

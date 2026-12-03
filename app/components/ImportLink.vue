@@ -34,7 +34,7 @@ const { t } = useText()
         <span class="lbl">{{ t("Пример ссылки-импорта", "Example import link", "导入链接示例") }}</span>
         <span class="out-state" aria-hidden="true"><i></i><span>{{ t("пример", "sample", "示例") }}</span></span>
       </div>
-      <code><span class="seg-s">reclash://</span><span class="seg-a">install-config</span><span class="seg-q">?url=</span><span class="hl">https%3A%2F%2Fsub.example%2Flink%2Fabc123</span></code>
+      <code><span class="seg-s">rainclash://</span><span class="seg-a">install-config</span><span class="seg-q">?url=</span><span class="hl">https%3A%2F%2Fsub.example%2Flink%2Fabc123</span></code>
       <ol class="out-parts" aria-hidden="true">
         <li class="p-s">{{ t("схема", "scheme", "协议") }}</li>
         <li class="p-a">{{ t("действие", "action", "操作") }}</li>

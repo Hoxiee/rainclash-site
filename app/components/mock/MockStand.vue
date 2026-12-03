@@ -31,7 +31,7 @@ const checks = computed(() => props.profile.teaches[language.value].split(/(?<=[
       <div class="mock-acts">
         <SiteLink class="btn btn-primary btn-s" :to="importLink">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span>{{ t('Импорт в ReClash', 'Import into ReClash') }}</span>
+          <span>{{ t('Импорт в RainClash', 'Import into RainClash') }}</span>
         </SiteLink>
         <MockBuilderLink :profile="profile" :origin="origin" :now="now" />
       </div>
@@ -53,7 +53,7 @@ const checks = computed(() => props.profile.teaches[language.value].split(/(?<=[
         </section>
         <section>
           <h3 class="mock-sub-h">{{ t('Что отдаёт сервер', 'What the server returns') }}</h3>
-          <p class="mock-resp-hint">{{ t('reclash-config — манифест оформления по ссылке из заголовка. Тело — YAML с узлами. Заголовки — HTTP-ответ на запрос подписки.', 'reclash-config is the branding manifest linked from a header. Body is the YAML with nodes. Headers are the HTTP response to the subscription request.') }}</p>
+          <p class="mock-resp-hint">{{ t('rainclash-config — манифест оформления по ссылке из заголовка. Тело — YAML с узлами. Заголовки — HTTP-ответ на запрос подписки.', 'rainclash-config is the branding manifest linked from a header. Body is the YAML with nodes. Headers are the HTTP response to the subscription request.') }}</p>
           <MockInspector :profile="profile" :origin="origin" :now="now" />
         </section>
       </div>

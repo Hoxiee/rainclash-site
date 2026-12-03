@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ReClash — site.css
+   RainClash — site.css
    Brand color is three numbers (--bl --bc --bh) written by theme.js.
    Spring easings (--ease-*, --dur-*) are written by motion.js from real physics;
    the cubic-bezier values below are only fallbacks for browsers without linear().
@@ -26,7 +26,7 @@
 
 :root {
   color-scheme: dark;
-  --bl: 0.7247; --bc: 0.1822; --bh: 46.04;
+  --bl: 0.7863; --bc: 0.1170; --bh: 290.63;
 
   /* surfaces lean slightly toward the brand hue, so a recolor is felt everywhere but never loud */
   --bg:   oklch(0.155 calc(0.012 + var(--bc) * 0.07) var(--bh));
@@ -531,17 +531,6 @@ a.tag:hover { color: var(--fg); }
 .plats-foot { margin-top: 36px; color: var(--fg-2); }
 @media (max-width: 900px) { .plats { grid-template-columns: 1fr 1fr; } .plat:nth-of-type(3) { border-left: 0; } }
 @media (max-width: 520px) { .plats { grid-template-columns: 1fr; } .plat { border-left: 0; border-top: 1px solid var(--line); } }
-
-/* ---- honest ---- */
-.honest { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-.chain { width: 100%; max-width: 480px; overflow: visible; justify-self: center; }
-.chain .lk { fill: none; stroke-width: 15; stroke-linecap: round; }
-.chain .lk-a { stroke: oklch(0.42 0.015 var(--bh)); } .chain .lk-b { stroke: oklch(0.68 0.012 85); } .chain .lk-c { stroke: var(--brand); }
-.chain .lk-b { stroke-dasharray: 100 0; stroke-dashoffset: 0; transition: stroke-dasharray 0.9s var(--ease-bouncy) 0.2s; }
-.chain.is-in .lk-b { stroke-dasharray: 84 16; }
-.chain .free { transform-box: view-box; transform-origin: 300px 100px; transition: transform var(--dur-jelly) var(--ease-jelly) 0.5s; }
-.chain.is-in .free { transform: translate(60px, 18px) rotate(16deg); }
-@media (max-width: 860px) { .honest { grid-template-columns: 1fr; } }
 
 /* ---- next ---- */
 .next { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

@@ -1,7 +1,7 @@
-# ReClash site
+# RainClash site
 
-The ReClash website: a bilingual (ru/en) Nuxt 4 static site on Cloudflare Pages,
-served at https://reclash.pages.dev.
+The RainClash website: a localized (ru/en/zh-CN) Nuxt 4 static site on Cloudflare Pages,
+served at https://rainclash.pages.dev. The repository lives at `Hoxiee/rainclash-site`; the private npm package is named `rainclash-site`.
 
 ## Development
 
@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Keep this checkout at `../reclash-site/` beside the `ReClash/` app checkout; the
+Keep this checkout at `../rainclash-site/` beside the `RainClash/` app checkout; the
 repositories are committed and deployed independently.
 
 ## What lives where
@@ -41,3 +41,64 @@ npm run test:e2e   # Playwright against a local Wrangler Pages server
 run on `main`) uploads the verified build with `functions/`, then checks the live site.
 It needs the `CLOUDFLARE_API_TOKEN` Actions secret; Cloudflare's own Git builds stay off.
 Roll back from the Pages dashboard.
+
+## Search visibility and domain changes
+
+The public identity is RainClash, a free open-source proxy client powered by rain-core,
+a patched mihomo engine with client-side Xray compatibility. Use the same description
+on GitHub and the website. Keep protocol claims tied to the public lab reports and
+separate import success from live TCP/UDP interoperability. Do not imply full Xray
+configuration support or that a core test establishes platform VPN behavior.
+
+The build prerenders readable HTML and emits canonical URLs, language alternates,
+software structured data, sitemap.xml, robots.txt and llms.txt. The latter is a small
+source index for agents, not a ranking guarantee. No analytics or visitor tracking is added.
+
+Build-time settings (also listed in .env.example):
+
+| Local environment | GitHub Actions repository variable | Purpose |
+| --- | --- | --- |
+| NUXT_PUBLIC_SITE_ORIGIN | SITE_ORIGIN | HTTPS production origin, no path; currently https://rainclash.pages.dev |
+| NUXT_PUBLIC_SITE_INDEXABLE | SITE_INDEXABLE | true for public production, false for a prelaunch build |
+| NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION | GOOGLE_SITE_VERIFICATION | Search Console HTML verification token |
+| NUXT_PUBLIC_BING_SITE_VERIFICATION | BING_SITE_VERIFICATION | Bing Webmaster Tools HTML token |
+| NUXT_PUBLIC_YANDEX_SITE_VERIFICATION | YANDEX_SITE_VERIFICATION | Yandex Webmaster HTML token |
+
+A false indexing setting emits noindex in pages and response headers and an empty
+sitemap. Crawling stays allowed so bots can read noindex. This is not access control.
+Production defaults remain indexable. Verification tokens are optional; the existing
+Google token is retained only for the current pages.dev origin. DNS verification is
+also available through each engine's webmaster console.
+
+When the new domain has been bought:
+
+1. Add it to the existing Cloudflare Pages project and verify DNS and HTTPS. Keep
+   existing localized paths; choose either the apex or www as the canonical host.
+2. Set SITE_ORIGIN and the new domain's verification tokens in GitHub repository
+   variables. Keep SITE_INDEXABLE=false for an unpublished rehearsal, then true for
+   the public launch. Rebuild: these values are baked into static HTML and artifacts.
+3. Inspect the build and run npm run check and npm run test:e2e. Static checks reject
+   canonical, alternate, sitemap and llms.txt URLs on a different origin. The deploy
+   workflow reads the same origin for its environment URL and production smoke check.
+4. After the new domain is live, set up Cloudflare Bulk Redirects from pages.dev and
+   any secondary hostname to the canonical host, preserving the path and query.
+   Domain-level redirects do not belong in Pages _redirects, and static redirect
+   rules do not cover Pages Functions. Test docs, downloads, legacy .html links and
+   query/fragment import links before enabling the redirect. Avoid redirect loops.
+5. Update the application READMEs, canonical docs download links, GitHub About
+   homepage and .github/repository-metadata.json in the application repository.
+   Commit the canonical documentation only with separate authority, then synchronize
+   its snapshot with npm run docs:sync -- ../ReClash. Never publish a draft snapshot.
+6. Verify the new domain in Google Search Console, Bing Webmaster Tools and Yandex
+   Webmaster; submit its /sitemap.xml and inspect the home, download and docs pages.
+   Use the applicable site-move tools for already indexed old URLs. Keep old-domain
+   redirects for at least a year and retain ownership of the old hostname.
+7. Check that Cloudflare WAF and bot rules allow legitimate search crawlers,
+   including OAI-SearchBot. Review impressions, indexed pages and available AI
+   citation reports after launch; local agent probes do not measure search rankings.
+
+Primary references: [Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+[Google domain moves](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes),
+[Bing guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a),
+[OpenAI crawler controls](https://developers.openai.com/api/docs/bots), and
+[Cloudflare redirect limitations](https://developers.cloudflare.com/pages/configuration/redirects/).

@@ -2,7 +2,7 @@
    Brand: the three-capsule glyph (app/components/BrandMark.vue) and the loader.
    The glyph's palette is the app icon's violet / blue / cyan spread, re-anchored on
    the brand hue: the middle capsule is the brand, its neighbours keep the icon's hue
-   offsets, lightness and chroma ratios. With ReClash-Hex 5C9DFF it is the app icon
+   offsets, lightness and chroma ratios. With RainClash-Hex B9ACFF it is the neutral lavender brand
    exactly; any recolor sweeps the glyph with the rest of the site.
    Keep in sync with markColors() in shared/site/brand.ts (the live favicon).
    ========================================================================== */

@@ -22,10 +22,10 @@ for (const profile of mockProfiles) {
     expect(headers['access-control-allow-origin']).toBe('*')
     expect(headers['cache-control']).toBe('no-store')
     expect(headers['content-type']).toBe('text/yaml; charset=utf-8')
-    for (const name of Object.keys(headers).filter(name => name.startsWith('reclash-'))) expect(supported.has(name), name).toBe(true)
+    for (const name of Object.keys(headers).filter(name => name.startsWith('rainclash-'))) expect(supported.has(name), name).toBe(true)
 
-    const pointer = headers['reclash-config']
-    expect(pointer === undefined, 'reclash-config').toBe(profile.key === 'nimbus')
+    const pointer = headers['rainclash-config']
+    expect(pointer === undefined, 'rainclash-config').toBe(profile.key === 'nimbus')
     const origin = pointer ? new URL(pointer).origin : 'http://127.0.0.1:4173'
     for (const [name, value] of mockHeaders(profile, origin)) expect(headers[name.toLowerCase()], name).toBe(value)
     if (profile.quota) expect(headers['subscription-userinfo']).toContain(`total=${profile.quota.totalGb * GB}`)
@@ -33,7 +33,7 @@ for (const profile of mockProfiles) {
 
     const body = await response.text()
     expect(body).toBe(mockBody(profile))
-    expect(body.startsWith(`# Mock subscription: ${profile.key}. Fake nodes, for testing ReClash only.\n`)).toBe(true)
+    expect(body.startsWith(`# Mock subscription: ${profile.key}. Fake nodes, for testing RainClash only.\n`)).toBe(true)
     expect(body.match(/server: 127\.0\.0\.1/g)).toHaveLength(mockNodeCount(profile))
     expect(body.indexOf('"DIRECT"')).toBeGreaterThan(body.indexOf('proxy-groups:'))
     expect(body).toMatch(new RegExp(`proxy-groups:\\n  - \\{name: "${profile.body.groups[0]!.name}", type: select, proxies: \\["DIRECT"`))
@@ -63,7 +63,7 @@ test('Nimbus serves a name and nodes without optional subscription metadata', as
   const response = await request.get('/mock/nimbus')
   const headers = response.headers()
   expect(headers['profile-title']).toBe('Nimbus')
-  expect(Object.keys(headers).filter(name => name.startsWith('reclash-'))).toEqual([])
+  expect(Object.keys(headers).filter(name => name.startsWith('rainclash-'))).toEqual([])
   expect(headers['subscription-userinfo']).toBeUndefined()
   expect(headers['profile-update-interval']).toBeUndefined()
   expect(await response.text()).toContain('name: "Nimbus 01"')
@@ -77,7 +77,7 @@ test('Sentinel passes support and website links through headers', async ({ reque
   expect(headers['support-url']).toBe('https://example.com/support')
   expect(headers['profile-web-page-url']).toBe('https://example.com/account')
   expect(headers['profile-update-interval']).toBe('12')
-  const config = await (await request.get(new URL(headers['reclash-config']!).pathname)).text()
+  const config = await (await request.get(new URL(headers['rainclash-config']!).pathname)).text()
   expect(config).not.toMatch(/support-url|web-url|view:/)
   expect(config).toContain('policy:\n  global: "off"')
 })
@@ -85,7 +85,7 @@ test('Sentinel passes support and website links through headers', async ({ reque
 test('Bastion hides its URL through both the header and the manifest', async ({ request }) => {
   const headers = (await request.get('/mock/bastion')).headers()
   expect(headers['hide-url']).toBe('true')
-  const config = await (await request.get(new URL(headers['reclash-config']!).pathname)).text()
+  const config = await (await request.get(new URL(headers['rainclash-config']!).pathname)).text()
   expect(config).toContain('  hide-url: true')
   expect(config).toContain('  global: listed')
   expect(config).toContain('  new-domain: ')

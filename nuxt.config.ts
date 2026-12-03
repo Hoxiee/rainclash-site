@@ -6,6 +6,14 @@ import { documentation } from './scripts/docs/vite'
 import { docLanguages } from './shared/docs/catalogue'
 
 const siteOrigin = normalizeOrigin(process.env.NUXT_PUBLIC_SITE_ORIGIN)
+const indexing = process.env.NUXT_PUBLIC_SITE_INDEXABLE ?? 'true'
+if (!['true', 'false'].includes(indexing)) throw new Error('NUXT_PUBLIC_SITE_INDEXABLE must be true or false')
+const siteIndexable = indexing === 'true'
+const verification = [
+  { name: 'google-site-verification', content: process.env.NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION || (siteOrigin === 'https://rainclash.pages.dev' ? 'IDIM6wK06j-4cmHguvqV6_J8C3CfJWjnh4hlyfS83dA' : '') },
+  { name: 'msvalidate.01', content: process.env.NUXT_PUBLIC_BING_SITE_VERIFICATION },
+  { name: 'yandex-verification', content: process.env.NUXT_PUBLIC_YANDEX_SITE_VERIFICATION },
+].filter((entry): entry is { name: string, content: string } => Boolean(entry.content))
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-10-22',
@@ -13,7 +21,7 @@ export default defineNuxtConfig({
   ssr: true,
   vite: { plugins: [documentation()] },
   css: ['~/assets/css/site.css', '~/assets/css/shell.css', '~/assets/css/brand.css'],
-  runtimeConfig: { public: { siteOrigin } },
+  runtimeConfig: { public: { siteOrigin, siteIndexable } },
   experimental: { appManifest: false, payloadExtraction: 'client', prerenderErrorPages: true },
   nitro: {
     preset: 'static',
@@ -35,14 +43,14 @@ export default defineNuxtConfig({
       }
     },
     'nitro:init'(nitro) {
-      nitro.hooks.hook('prerender:done', () => writeStaticFiles(nitro.options.output.publicDir, siteOrigin))
+      nitro.hooks.hook('prerender:done', () => writeStaticFiles(nitro.options.output.publicDir, siteOrigin, siteIndexable))
     },
   },
   typescript: { strict: true },
   app: {
     head: {
-      title: 'ReClash',
-      meta: [{ name: 'theme-color', content: '#0d0a14' }, { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
+      title: 'RainClash',
+      meta: [...verification, { name: 'theme-color', content: '#B9ACFF' }, { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
       script: [{ innerHTML: bootScript, tagPriority: 'critical' }],
     },

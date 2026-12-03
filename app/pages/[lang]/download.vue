@@ -6,8 +6,8 @@ const { language, t } = useText()
 // One GitHub request feeds both the file picker and the changelog.
 const releases = useReleases()
 const buildScript = computed(() => [
-  'git clone --recurse-submodules --branch dev https://github.com/Hoxiee/ReClash.git',
-  'cd ReClash',
+  'git clone --recurse-submodules --branch dev https://github.com/Hoxiee/RainClash.git',
+  'cd RainClash',
   'flutter pub get',
   `dart run setup.dart            ${t('# хост-платформа', '# host platform', '# 宿主平台')}`,
   'dart run setup.dart android    # APK',
@@ -33,6 +33,7 @@ const buildScript = computed(() => [
 
 <section class="sub-sec" id="latest" style="padding-top:0;border-top:0"><div class="wrap">
   <ReleaseList :feed="releases" />
+  <p class="note" style="margin-top:24px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 4v4.5m0 2.6v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{{ t("Переходите с ReClash? Это новое приложение: сделайте backup в ReClash, установите RainClash и восстановите данные. Старая версия не обновится сама.", "Coming from ReClash? This is a new application: back up in ReClash, install RainClash and restore the data. The old version will not update itself.", "从 ReClash 升级？这是全新的应用：请先在 ReClash 中备份，安装 RainClash 后恢复数据。旧版本不会自动更新。") }}</p>
 </div></section>
 
 <section class="sub-sec" id="changelog"><div class="wrap two">
@@ -84,7 +85,7 @@ const buildScript = computed(() => [
       <div class="th"><h3>{{ t("Сборка", "Build", "构建") }}</h3><button class="btn btn-ghost btn-s" type="button" data-copy="#t-build" :data-label="t('Копировать', 'Copy', '复制')"><span class="btn-label">{{ t("Копировать", "Copy", "复制") }}</span></button></div>
 <pre id="t-build"><CodeLines :code="buildScript" lang="shell" /></pre>
     </div>
-    <p class="muted" style="margin-top:16px">{{ t("Подробности — в", "Details are in the", "详情见") }} <SiteLink class="tlink" to="https://github.com/Hoxiee/ReClash/blob/dev/.agents/commands.md">build commands</SiteLink>.</p>
+    <p class="muted" style="margin-top:16px">{{ t("Подробности — в", "Details are in the", "详情见") }} <SiteLink class="tlink" to="https://github.com/Hoxiee/RainClash/blob/dev/.agents/commands.md">build commands</SiteLink>.</p>
   </div>
 </div></section>
 

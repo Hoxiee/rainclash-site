@@ -7,7 +7,7 @@ addEventListener('message', event => { if (event.origin === location.origin && e
 parent.postMessage({ v: 1, type: 'ready' }, location.origin)
 </script>`
 // The tool keeps the parser it loaded, so the stub reads a result the test can swap.
-const kernelStub = (result: object) => `window.kernelResult = ${JSON.stringify(result)}; window.reclashKernel = { parse: () => JSON.stringify(window.kernelResult) }`
+const kernelStub = (result: object) => `window.kernelResult = ${JSON.stringify(result)}; window.rainclashKernel = { parse: () => JSON.stringify(window.kernelResult) }`
 
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {

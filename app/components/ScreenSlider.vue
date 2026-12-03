@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-<div class="slider" role="region" aria-roledescription="carousel" :aria-label="t('Скриншоты ReClash', 'ReClash screenshots', 'ReClash 截图')">
+<div class="slider" role="region" aria-roledescription="carousel" :aria-label="t('Скриншоты RainClash', 'RainClash screenshots', 'RainClash 截图')">
   <div ref="track" class="slider-track" tabindex="0" @keydown="onKey" @scroll.passive="onScroll">
     <figure v-for="slide in ribbon" :key="slide.at" class="slide" :class="{ 'is-active': slide.at === at, 'is-wide': slide.w > slide.h }" :data-at="slide.at" :aria-hidden="slide.copy !== 1 || undefined" role="group" aria-roledescription="slide" :aria-label="`${slide.index + 1} / ${count}`" @click="go(slide.at)">
       <img :src="`/assets/screens/${slide.src}-dark.webp`" :width="slide.w" :height="slide.h" :alt="slide.title" loading="lazy" decoding="async" draggable="false">

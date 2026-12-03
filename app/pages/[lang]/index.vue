@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { pagePath } from '~~/shared/site/routes'
-import { docPath } from '~~/shared/docs/catalogue'
+import { docPage, docPath } from '~~/shared/docs/catalogue'
 usePageMeta('index')
 const { language, t } = useText()
 const manifesto = computed(() => [
-  t('На связи с интернетом —', 'In touch with the internet —', '与互联网保持联系，'),
-  t('и с тем, кто его даёт.', 'and with whoever provides it.', '也与提供它的人保持联系。'),
+  t('Совместимость с Xray.', 'Xray compatibility.', 'Xray 兼容性。'),
+  t('Маршрутизация Clash. Проверки на реальных серверах.', 'Clash routing. Tested with real servers.', 'Clash 路由，真实服务器验证。'),
   t('Бесплатно, открыто, без рекламы.', 'Free, open, ad-free.', '免费、开源、无广告。'),
 ].join(' ').split(' '))
 </script>
@@ -38,23 +38,23 @@ const manifesto = computed(() => [
     <div class="hero-copy">
       <div class="wrap">
         <div class="hero-tags">
-          <SiteLink class="tag" to="https://github.com/Hoxiee/ReClash"><span class="pulse" aria-hidden="true"></span>{{ t("В активной разработке", "In active development", "积极开发中") }}</SiteLink>
+          <SiteLink class="tag" to="https://github.com/Hoxiee/RainClash"><span class="pulse" aria-hidden="true"></span>{{ t("В активной разработке", "In active development", "积极开发中") }}</SiteLink>
           <span class="tag">{{ t("Бесплатно и без рекламы", "Free and ad-free", "免费无广告") }}</span>
           <span class="tag">{{ t("Открытый код", "Open source", "开源") }}</span>
           <span class="tag">Windows · macOS · Linux · Android</span>
         </div>
         <h1 class="hero-h1" id="hero-title">
-          <span class="sr-only">{{ t("ReClash на связи.", "ReClash. In touch.", "ReClash，保持联系。") }}</span>
+          <span class="sr-only">{{ t("RainClash — прокси-клиент с VLESS REALITY и XHTTP.", "RainClash — a VLESS REALITY and XHTTP proxy client.", "RainClash — VLESS REALITY 与 XHTTP 代理客户端。") }}</span>
           <span aria-hidden="true">
-            <span class="hl"><span class="t">ReClash</span></span>
-            <span class="hl"><span class="slot" :data-words="t('на связи|в курсе', 'in touch|in the loop', '保持联系|随时知情')"><span class="slot-in">{{ t("на связи", "in touch", "保持联系") }}</span></span><span class="hero-dot">.</span></span>
+            <span class="hl"><span class="t">RainClash</span></span>
+            <span class="hl"><span class="slot" :data-words="t('Xray + Clash|с rain-core', 'Xray + Clash|with rain-core', 'Xray + Clash|搭载 rain-core')"><span class="slot-in">{{ t("Xray + Clash", "Xray + Clash", "Xray + Clash") }}</span></span><span class="hero-dot">.</span></span>
           </span>
         </h1>
-        <p class="hero-sub">{{ t("Видно, что открывается, сколько осталось трафика и что сообщает провайдер. Одна ссылка подписки — и всё работает на телефоне, компьютере и телевизоре.", "See what opens, how much traffic is left and what your provider has to say. One subscription link, and it works on your phone, computer and TV.", "看得到哪些网站能打开、还剩多少流量、服务商发来了什么通知。一条订阅链接，手机、电脑和电视都能用。") }}</p>
+        <p class="hero-sub">{{ t("Бесплатный прокси-клиент на rain-core — пропатченном mihomo с VLESS REALITY, XHTTP и импортом Xray. Для Android, Windows, macOS и Linux. Совместимость проверяем на реальных серверах в собственной лаборатории.", "A free proxy client powered by rain-core: patched mihomo with VLESS REALITY, XHTTP and Xray import. For Android, Windows, macOS and Linux. Compatibility checked against real servers in our own laboratory.", "免费的 rain-core 代理客户端：mihomo 补丁内核，支持 VLESS REALITY、XHTTP 和 Xray 导入。适用于 Android、Windows、macOS 和 Linux，兼容性由自有实验室使用真实服务器验证。") }}</p>
         <div class="hero-cta">
           <SiteLink class="btn btn-primary" :to="pagePath(language, 'download')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            {{ t("Скачать ReClash", "Download ReClash", "下载 ReClash") }}
+            {{ t("Скачать RainClash", "Download RainClash", "下载 RainClash") }}
           </SiteLink>
           <SiteLink class="btn btn-ghost" to="#setup">{{ t("Как подключиться", "How to connect", "如何连接") }}</SiteLink>
         </div>
@@ -71,11 +71,33 @@ const manifesto = computed(() => [
   </div>
 </section>
 
+<section class="sec" id="compatibility" aria-labelledby="compat-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="compat-title" data-words>{{ t('Совместимость, которую можно проверить.', 'Compatibility you can verify.', '可以验证的兼容性。') }}</h2>
+      <p class="lede">{{ t('rain-core добавляет клиентские возможности Xray к маршрутизации mihomo. Лаборатория проверяет путь от импорта до передачи данных с обычными серверами Xray и sing-box.', 'rain-core adds Xray client features to mihomo routing. The laboratory tests the path from import to data transfer against stock Xray and sing-box servers.', 'rain-core 为 mihomo 路由增加 Xray 客户端功能。实验室使用原版 Xray 和 sing-box 服务器，验证从导入到数据传输的完整路径。') }}</p>
+    </div>
+    <ul class="plats">
+      <li class="plat"><h3>VLESS REALITY · XHTTP</h3><p>{{ t('REALITY, Vision, ML-DSA-65, XHTTP и ECH входят в записанные проверки. Mux.Cool и XUDP проверяются отдельным тестом совместимости ядра с Xray.', 'Recorded checks cover REALITY, Vision, ML-DSA-65, XHTTP and ECH. A separate core interop suite checks Mux.Cool and XUDP against Xray.', '已记录测试覆盖 REALITY、Vision、ML-DSA-65、XHTTP 和 ECH。独立内核互操作测试验证 Mux.Cool 与 XUDP。') }}</p></li>
+      <li class="plat"><h3>{{ t('Импорт без догадок', 'Import with clear limits', '有明确边界的导入') }}</h3><p>{{ t('Ссылки узлов, Xray JSON и sing-box JSON преобразуются в конфигурацию rain-core. Неподдерживаемые и опасные узлы могут пропускаться с отчётом.', 'Share links, Xray JSON and sing-box JSON are converted into rain-core configuration. Unsupported or unsafe nodes can be skipped with a report.', '节点链接、Xray JSON 和 sing-box JSON 会转换为 rain-core 配置。不支持或不安全的节点可能被跳过并报告。') }}</p></li>
+      <li class="plat"><h3>TCP + UDP</h3><p>{{ t('Узел проходит проверку только с ожидаемым телом HTTP и UDP-эхо. Одного ответа на тест задержки недостаточно.', 'A node passes only with the expected HTTP body and UDP echo. A successful latency probe alone is not enough.', '节点必须返回预期 HTTP 响应体与 UDP 回显才算通过，仅延迟探测成功并不足够。') }}</p></li>
+      <li class="plat"><h3>{{ t('Воспроизводимая лаборатория', 'A reproducible laboratory', '可复现实验室') }}</h3><p>{{ t('В отчёте от 1 декабря 2026 года: 26 рабочих узлов, 5 отклонённых опасных ссылок и проверки форматов на Linux, Xray 26.11.9 и sing-box 1.13.', 'The December 1, 2026 report records 26 live nodes, 5 rejected adversarial links and format assertions on Linux with Xray 26.11.9 and sing-box 1.13.', '2026 年 12 月 1 日报告记录：Linux 上使用 Xray 26.11.9 和 sing-box 1.13，验证 26 个在线节点、5 条被拒绝的恶意链接及格式断言。') }}</p></li>
+    </ul>
+    <p class="muted plats-foot">{{ t('Это совместимость на базе mihomo, а не полное ядро Xray. Отчёты относятся к указанным версиям и конфигурациям; они не гарантируют работу каждого параметра Xray или доступность в любой сети.', 'This is mihomo-based compatibility, not the complete Xray engine. Reports cover the stated versions and configurations; they do not guarantee every Xray setting or reachability on every network.', '这是基于 mihomo 的兼容实现，并非完整 Xray 引擎。报告仅针对指定版本与配置，不保证所有 Xray 设置或每种网络下的连通性。') }}</p>
+    <div class="help-row">
+      <SiteLink class="btn btn-primary" to="https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md">{{ t('Матрица и результаты', 'Matrix and results', '矩阵与结果') }}</SiteLink>
+      <SiteLink class="btn btn-ghost" to="https://github.com/Hoxiee/RainClash/tree/dev/tool/rain_lab">{{ t('Повторить проверки', 'Reproduce the checks', '复现测试') }}</SiteLink>
+      <SiteLink class="tlink" to="https://github.com/Hoxiee/rain-core">{{ t('Патчи и происхождение ядра', 'Core patches and provenance', '内核补丁与来源') }}</SiteLink>
+      <SiteLink v-if="docPage('compatibility')" class="tlink" :to="docPath(language, 'compatibility')">{{ t('Совместимость и ограничения', 'Compatibility and limits', '兼容性与限制') }}</SiteLink>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FEATURES ============ -->
 <section class="sec" id="features" aria-labelledby="feat-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="feat-title" data-words>{{ t("Что ReClash делает за вас.", "What ReClash does for you.", "ReClash 为你做的事。") }}</h2>
+      <h2 id="feat-title" data-words>{{ t("Что RainClash делает за вас.", "What RainClash does for you.", "RainClash 为你做的事。") }}</h2>
     </div>
     <ul class="feats" data-group data-items=".feat" data-cpull="0.03">
       <li class="feat" data-mg data-reveal>
@@ -161,47 +183,47 @@ const manifesto = computed(() => [
 <section class="sec" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="compare-title" data-words>{{ t("Чем ReClash отличается от обычного клиента.", "How ReClash differs from a typical client.", "ReClash 与普通客户端有何不同。") }}</h2>
+      <h2 id="compare-title" data-words>{{ t("Чем RainClash отличается от обычного клиента.", "How RainClash differs from a typical client.", "RainClash 与普通客户端有何不同。") }}</h2>
     </div>
     <table class="cmp" data-fade>
-      <caption class="sr-only">{{ t("Сравнение ReClash с обычным клиентом по типичным ситуациям", "ReClash compared with a typical client in common situations", "ReClash 与普通客户端在常见场景下的对比") }}</caption>
+      <caption class="sr-only">{{ t("Сравнение RainClash с обычным клиентом по типичным ситуациям", "RainClash compared with a typical client in common situations", "RainClash 与普通客户端在常见场景下的对比") }}</caption>
       <thead>
         <tr>
           <th scope="col">{{ t("Ситуация", "Situation", "场景") }}</th>
           <th scope="col">{{ t("Обычный клиент", "Typical client", "普通客户端") }}</th>
-          <th scope="col" class="cmp-us">ReClash</th>
+          <th scope="col" class="cmp-us">RainClash</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th scope="row">{{ t("Сайт пускает только из одной страны", "A site only works from one country", "网站只允许某一个国家访问") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Следить руками, какой сервер выбран", "Keep an eye on which server is selected", "手动留意当前选了哪个服务器") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Сайт привязан к своим выходам и мимо них не уйдёт", "The site is pinned to its exits and never goes around them", "网站被固定到指定出口，不会绕过它们") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Сайт привязан к своим выходам и мимо них не уйдёт", "The site is pinned to its exits and never goes around them", "网站被固定到指定出口，不会绕过它们") }}</td>
         </tr>
         <tr>
           <th scope="row">{{ t("Не открывается сайт", "A site will not open", "网站打不开") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Непонятно, виноват сервер или сайт", "Hard to tell whether the server or the site is at fault", "难以判断是服务器还是网站的问题") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Проверки сервисов показывают, что открывается через текущий маршрут", "Service checks show what opens through the current route", "服务检测显示哪些网站能通过当前线路打开") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Проверки сервисов показывают, что открывается через текущий маршрут", "Service checks show what opens through the current route", "服务检测显示哪些网站能通过当前线路打开") }}</td>
         </tr>
         <tr>
           <th scope="row">{{ t("Сколько осталось трафика", "Traffic left", "剩余流量") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Часто только в настройках профиля", "Often buried in profile settings", "常常藏在配置设置里") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Остаток и срок на главном экране, прогноз — хватит ли до конца", "Remaining traffic and expiry on the main screen, and a forecast of whether it will last", "主界面显示剩余流量和到期时间，并预测能否撑到周期结束") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Остаток и срок на главном экране, прогноз — хватит ли до конца", "Remaining traffic and expiry on the main screen, and a forecast of whether it will last", "主界面显示剩余流量和到期时间，并预测能否撑到周期结束") }}</td>
         </tr>
         <tr>
           <th scope="row">{{ t("Домашний Wi-Fi", "Home Wi-Fi", "家庭 Wi-Fi") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Выключать и включать руками", "Turn it off and on by hand", "手动关闭和开启") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Пауза в доверенных сетях, включение в остальных", "Pauses on trusted networks, resumes elsewhere", "在受信任的网络中暂停，其他网络自动恢复") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Пауза в доверенных сетях, включение в остальных", "Pauses on trusted networks, resumes elsewhere", "在受信任的网络中暂停，其他网络自动恢复") }}</td>
         </tr>
         <tr>
           <th scope="row">{{ t("Провайдер", "Provider", "服务商") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Только список серверов", "Just a server list", "只有服务器列表") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Логотип, объявления, поддержка и настройки, которые вы одобряете", "Logo, announcements, support and settings you approve", "标志、公告、客服，以及经你批准的设置") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Логотип, объявления, поддержка и настройки, которые вы одобряете", "Logo, announcements, support and settings you approve", "标志、公告、客服，以及经你批准的设置") }}</td>
         </tr>
         <tr>
           <th scope="row">{{ t("Цена", "Price", "价格") }}</th>
           <td :data-label="t('Обычный клиент', 'Typical client', '普通客户端')">{{ t("Бывает реклама или платные функции", "Sometimes ads or paid features", "有时有广告或付费功能") }}</td>
-          <td class="cmp-us" data-label="ReClash">{{ t("Бесплатно, открытый код, без рекламы", "Free, open source, ad-free", "免费、开源、无广告") }}</td>
+          <td class="cmp-us" data-label="RainClash">{{ t("Бесплатно, открытый код, без рекламы", "Free, open source, ad-free", "免费、开源、无广告") }}</td>
         </tr>
       </tbody>
     </table>
@@ -222,7 +244,7 @@ const manifesto = computed(() => [
         <li class="step"><span class="step-n">3</span><div><h3>{{ t("Подключитесь", "Connect", "连接") }}</h3><p>{{ t("Выберите профиль и узел, затем запустите подключение. На Android подтвердите разрешение VPN; на компьютере для TUN потребуется системный помощник.", "Choose a profile and node, then start the connection. Approve VPN permission on Android; desktop TUN requires the system helper.", "选择配置和节点，然后开始连接。在 Android 上需批准 VPN 权限；桌面端使用 TUN 需要系统助手。") }}</p></div></li>
       </ol>
 
-      <ImportLink data-fade :title="t('Уже есть ссылка на подписку?', 'Already have a subscription link?', '已经有订阅链接了？')" :text="t('Вставьте её — получите ссылку, которая открывает ReClash и импортирует профиль одним касанием. Такую же кнопку провайдер может положить в личный кабинет.', 'Paste it to get a link that opens ReClash and imports the profile in one tap. Providers can put the same button on their account page.', '粘贴后即可得到一条链接，点一下就能打开 ReClash 并导入配置。服务商也可以把同样的按钮放在用户中心页面。')" />
+      <ImportLink data-fade :title="t('Уже есть ссылка на подписку?', 'Already have a subscription link?', '已经有订阅链接了？')" :text="t('Вставьте её — получите ссылку, которая открывает RainClash и импортирует профиль одним касанием. Такую же кнопку провайдер может положить в личный кабинет.', 'Paste it to get a link that opens RainClash and imports the profile in one tap. Providers can put the same button on their account page.', '粘贴后即可得到一条链接，点一下就能打开 RainClash 并导入配置。服务商也可以把同样的按钮放在用户中心页面。')" />
     </div>
   </div>
 </section>
@@ -232,8 +254,8 @@ const manifesto = computed(() => [
   <div class="wrap prov">
     <div class="prov-copy">
       <h2 id="prov-title" data-words>{{ t("Ваше приложение. Писать его не нужно.", "Your app, without writing one.", "你的应用，无需自己开发。") }}</h2>
-      <p class="lede" data-fade>{{ t("Никаких SDK, плагинов и договорённостей. Один заголовок reclash-config в ответе подписки указывает на манифест — и клиент у пользователя показывает ваш логотип, цвет, объявления, остаток трафика и кнопку продления.", "No SDKs, plugins or agreements. One reclash-config header in the subscription response points to a manifest, and users see your logo, color, announcements, remaining traffic and a renewal button.", "无需 SDK、插件或协议。订阅响应中的一个 reclash-config 头指向清单，用户就能看到你的标志、颜色、公告、剩余流量和续费按钮。") }}</p>
-      <p class="muted" data-fade style="--d:100ms">{{ t("Конструктор собирает reclash.yaml и заголовок, который на него указывает, а", "The builder assembles reclash.yaml and the header that points to it, and", "生成器会生成 reclash.yaml 以及指向它的头，而") }} <SiteLink class="tlink" :to="pagePath(language, 'mock-subs')">{{ t("мок-подписки", "mock subscriptions", "模拟订阅") }}</SiteLink> {{ t("помогут проверить результат.", "help you test the result.", "可帮你测试结果。") }}</p>
+      <p class="lede" data-fade>{{ t("Никаких SDK, плагинов и договорённостей. Один заголовок rainclash-config в ответе подписки указывает на манифест — и клиент у пользователя показывает ваш логотип, цвет, объявления, остаток трафика и кнопку продления.", "No SDKs, plugins or agreements. One rainclash-config header in the subscription response points to a manifest, and users see your logo, color, announcements, remaining traffic and a renewal button.", "无需 SDK、插件或协议。订阅响应中的一个 rainclash-config 头指向清单，用户就能看到你的标志、颜色、公告、剩余流量和续费按钮。") }}</p>
+      <p class="muted" data-fade style="--d:100ms">{{ t("Конструктор собирает rainclash.yaml и заголовок, который на него указывает, а", "The builder assembles rainclash.yaml and the header that points to it, and", "生成器会生成 rainclash.yaml 以及指向它的头，而") }} <SiteLink class="tlink" :to="pagePath(language, 'mock-subs')">{{ t("мок-подписки", "mock subscriptions", "模拟订阅") }}</SiteLink> {{ t("помогут проверить результат.", "help you test the result.", "可帮你测试结果。") }}</p>
       <div class="row" data-fade style="--d:180ms">
         <SiteLink class="btn btn-primary" :to="pagePath(language, 'builder')">{{ t("Собрать манифест", "Build the manifest", "生成清单") }}</SiteLink>
         <SiteLink class="btn btn-ghost" :to="pagePath(language, 'docs')">{{ t("Открыть документацию", "Open documentation", "打开文档") }}</SiteLink>
@@ -245,7 +267,7 @@ const manifesto = computed(() => [
       <div class="studio-top">
         <span class="lbl" id="sw-lbl">{{ t("Цвет бренда — сайт перекрасится вместе с превью", "Brand color: the site changes along with the preview", "品牌颜色：网站会随预览一同变色") }}</span>
         <div class="swatches" role="group" aria-labelledby="sw-lbl" data-group data-sticky data-items=".sw" data-cpull="0">
-          <button class="sw" type="button" data-mg data-hex="FF7A2F" style="--c:#FF7A2F" :aria-label="t('Оранжевый, цвет ReClash', 'Orange, the ReClash color', '橙色，ReClash 的颜色')"><i></i></button>
+          <button class="sw" type="button" data-mg data-hex="B9ACFF" style="--c:#B9ACFF" :aria-label="t('Лавандовый, цвет RainClash', 'Lavender, the RainClash color', '薰衣草色，RainClash 的颜色')"><i></i></button>
           <button class="sw" type="button" data-mg data-hex="7C5CFF" style="--c:#7C5CFF" :aria-label="t('Фиолетовый', 'Purple', '紫色')"><i></i></button>
           <button class="sw" type="button" data-mg data-hex="3EE8FF" style="--c:#3EE8FF" :aria-label="t('Бирюзовый', 'Cyan', '青色')"><i></i></button>
           <button class="sw" type="button" data-mg data-hex="C8FF3D" style="--c:#C8FF3D" :aria-label="t('Лаймовый', 'Lime', '酸橙色')"><i></i></button>
@@ -253,21 +275,21 @@ const manifesto = computed(() => [
           <button class="sw" type="button" data-mg data-hex="2FD08A" style="--c:#2FD08A" :aria-label="t('Зелёный', 'Green', '绿色')"><i></i></button>
           <button class="sw" type="button" data-mg data-hex="FFC53D" style="--c:#FFC53D" :aria-label="t('Жёлтый', 'Yellow', '黄色')"><i></i></button>
           <button class="sw" type="button" data-mg data-hex="9AA0B4" style="--c:#9AA0B4" :aria-label="t('Нейтральный серый', 'Neutral gray', '中性灰')"><i></i></button>
-          <label class="sw sw-custom" data-mg :aria-label="t('Свой цвет', 'Custom color', '自定义颜色')"><i></i><input type="color" value="#ff7a2f"></label>
+          <label class="sw sw-custom" data-mg :aria-label="t('Свой цвет', 'Custom color', '自定义颜色')"><i></i><input type="color" value="#B9ACFF"></label>
         </div>
         <div class="studio-name">
           <label class="sr-only" for="svc-name">{{ t("Имя сервиса", "Service name", "服务名称") }}</label>
-          <input class="input" id="svc-name" type="text" maxlength="32" :placeholder="t('Имя сервиса', 'Service name', '服务名称')" value="ReClash" autocomplete="off">
+          <input class="input" id="svc-name" type="text" maxlength="32" :placeholder="t('Имя сервиса', 'Service name', '服务名称')" value="RainClash" autocomplete="off">
         </div>
       </div>
       <div class="studio-body">
-<pre class="http" :aria-label="t('Ответ подписки', 'Subscription response', '订阅响应')"><span class="line"><span class="k">HTTP/2 200</span></span><span class="line"><span class="k">subscription-userinfo:</span> <span class="v">upload=0; download=66571993088; total=214748364800</span></span><span class="line"><span class="k">profile-update-interval:</span> <span class="v">12</span></span><span class="line"><span class="rk">reclash-config:</span> <span class="v">https://example.com/reclash.yaml</span></span><span class="line"><span class="k"># reclash.yaml</span></span><span class="line" data-line="name"><span class="rk">provider.name:</span> <span class="v">ReClash</span></span><span class="line" data-line="hex"><span class="v">view.app.color: "#FF7A2F"</span></span><span class="line"><span class="rk">provider.announce.text:</span> <span class="v">{{ t("Профиль импортирован по ссылке.", "Profile imported from a link.", "配置已通过链接导入。") }}</span></span><span class="line"><span class="rk">provider.renew.url:</span> <span class="v">https://example.com/renew</span></span><span class="line"><span class="rk">cards:</span> <span class="v">[ banner, note, actions ]</span></span></pre>
+<pre class="http" :aria-label="t('Ответ подписки', 'Subscription response', '订阅响应')"><span class="line"><span class="k">HTTP/2 200</span></span><span class="line"><span class="k">subscription-userinfo:</span> <span class="v">upload=0; download=66571993088; total=214748364800</span></span><span class="line"><span class="k">profile-update-interval:</span> <span class="v">12</span></span><span class="line"><span class="rk">rainclash-config:</span> <span class="v">https://example.com/rainclash.yaml</span></span><span class="line"><span class="k"># rainclash.yaml</span></span><span class="line" data-line="name"><span class="rk">provider.name:</span> <span class="v">RainClash</span></span><span class="line" data-line="hex"><span class="v">view.app.color: "#FF7A2F"</span></span><span class="line"><span class="rk">provider.announce.text:</span> <span class="v">{{ t("Профиль импортирован по ссылке.", "Profile imported from a link.", "配置已通过链接导入。") }}</span></span><span class="line"><span class="rk">provider.renew.url:</span> <span class="v">https://example.com/renew</span></span><span class="line"><span class="rk">cards:</span> <span class="v">[ banner, note, actions ]</span></span></pre>
         <div class="preview">
           <span class="preview-cap">{{ t("Карточка подписки в клиенте", "Subscription card in the client", "客户端中的订阅卡片") }}</span>
           <div class="subcard">
             <div class="sc-head">
               <span class="sc-logo" aria-hidden="true">R</span>
-              <div style="min-width:0"><div class="sc-name">ReClash</div><div class="sc-sub">{{ t("Профиль из ссылки", "Profile from a link", "来自链接的配置") }}</div></div>
+              <div style="min-width:0"><div class="sc-name">RainClash</div><div class="sc-sub">{{ t("Профиль из ссылки", "Profile from a link", "来自链接的配置") }}</div></div>
             </div>
             <div class="sc-ann"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 3.2v4.1m0 2.4v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ t("Профиль импортирован по ссылке.", "Profile imported from a link.", "配置已通过链接导入。") }}</div>
             <div class="sc-traffic">
@@ -279,8 +301,8 @@ const manifesto = computed(() => [
         </div>
       </div>
       <div class="studio-foot">
-        <span>{{ t("Схема данных, не скриншот. Цвет задаётся в файле из reclash-config: view.app.color; точные оттенки считает приложение.", "A data illustration, not a screenshot. Set color in the reclash-config file with view.app.color; the app derives the exact shades.", "这是数据示意图，不是截图。颜色在 reclash-config 文件中通过 view.app.color 设置；具体色调由应用推算。") }}</span>
-        <button class="linkbtn" type="button" data-reset>{{ t("Вернуть цвет ReClash", "Restore the ReClash color", "恢复 ReClash 颜色") }}</button>
+        <span>{{ t("Схема данных, не скриншот. Цвет задаётся в файле из rainclash-config: view.app.color; точные оттенки считает приложение.", "A data illustration, not a screenshot. Set color in the rainclash-config file with view.app.color; the app derives the exact shades.", "这是数据示意图，不是截图。颜色在 rainclash-config 文件中通过 view.app.color 设置；具体色调由应用推算。") }}</span>
+        <button class="linkbtn" type="button" data-reset>{{ t("Вернуть цвет RainClash", "Restore the RainClash color", "恢复 RainClash 颜色") }}</button>
       </div>
     </div>
   </div>
@@ -302,27 +324,13 @@ const manifesto = computed(() => [
   </div>
 </section>
 
-<!-- ============ HONEST ============ -->
-<section class="sec" id="honest" aria-labelledby="honest-title">
-  <div class="wrap honest">
-    <div class="sec-head" style="margin:0">
-      <h2 id="honest-title" data-words>{{ t("Уйти можно когда угодно.", "Leave whenever you want.", "想走随时可以走。") }}</h2>
-      <p class="lede" data-fade>{{ t("Ни аккаунта, ни привязки. Серверы и профили ваши, а подписка в обычном формате Clash уносится в любой совместимый клиент. ReClash открыт целиком — ничто не держит вас здесь.", "No account or lock-in. Your servers and profiles belong to you, and a standard Clash subscription works with any compatible client. ReClash is fully open source: nothing keeps you here.", "没有账号，也没有绑定。服务器和配置都归你，标准 Clash 订阅可在任何兼容的客户端中使用。ReClash 完全开源，没有什么能把你留在这里。") }}</p>
-    </div>
-    <svg class="chain" viewBox="0 0 460 200" aria-hidden="true" data-reveal>
-      <path class="lk lk-a" d="M60 65H140A35 35 0 0 1 140 135H60A35 35 0 0 1 60 65Z"/>
-      <g class="free"><path class="lk lk-c" d="M300 65H380A35 35 0 0 1 380 135H300A35 35 0 0 1 300 65Z"/></g>
-      <path class="lk lk-b" pathLength="100" style="stroke-dashoffset:56.5" d="M180 65H260A35 35 0 0 1 260 135H180A35 35 0 0 1 180 65Z"/>
-    </svg>
-  </div>
-</section>
-
 <!-- ============ WHAT IT IS ============ -->
 <section class="sec" id="about" aria-labelledby="about-title">
   <div class="wrap lineage">
     <div class="lineage-copy">
-      <h2 id="about-title" data-words>{{ t("Под капотом — FlClash и mihomo.", "Under the hood: FlClash and mihomo.", "底层是 FlClash 和 mihomo。") }}</h2>
-      <p class="lede" data-fade>{{ t("ReClash развивает основу FlClash: добавляет маршрутизацию RCX, импорт подписок и отдельных узлов, метаданные провайдера и простую панель по умолчанию. Подробная панель включается в настройках оформления. На телефоне панель переключается между страницами свайпом; провайдер может задать вид кнопки включения. Интерфейс на Material You адаптируется к телефону и рабочему столу; соединения, DNS-запросы и логи доступны в инструментах.", "ReClash builds on FlClash with RCX routing, subscription and individual-node import, provider metadata and a simple dashboard by default. The detailed dashboard is enabled in Appearance settings. On phones, swipe between its pages; providers can set the power button's appearance. The Material You interface adapts to phones and desktops, with connections, DNS queries and logs available in Tools.", "ReClash 在 FlClash 的基础上开发，加入了 RCX 路由、订阅和单节点导入、服务商元数据，并默认使用简洁仪表盘。详细仪表盘可在外观设置中启用。在手机上可左右滑动切换页面；服务商可以设定电源按钮的外观。Material You 界面适配手机和桌面，连接、DNS 查询和日志可在工具中查看。") }}</p>
+      <h2 id="about-title" data-words>{{ t("Под капотом — rain-core и основа FlClash.", "Under the hood: rain-core and a FlClash foundation.", "底层：rain-core 与 FlClash 基础。") }}</h2>
+      <p class="lede" data-fade>{{ t("RainClash развивает основу FlClash: добавляет маршрутизацию RCX, импорт подписок и отдельных узлов, метаданные провайдера и простую панель по умолчанию. Подробная панель включается в настройках оформления. На телефоне панель переключается между страницами свайпом; провайдер может задать вид кнопки включения. Интерфейс на Material You адаптируется к телефону и рабочему столу; соединения, DNS-запросы и логи доступны в инструментах.", "RainClash builds on FlClash with RCX routing, subscription and individual-node import, provider metadata and a simple dashboard by default. The detailed dashboard is enabled in Appearance settings. On phones, swipe between its pages; providers can set the power button's appearance. The Material You interface adapts to phones and desktops, with connections, DNS queries and logs available in Tools.", "RainClash 在 FlClash 的基础上开发，加入了 RCX 路由、订阅和单节点导入、服务商元数据，并默认使用简洁仪表盘。详细仪表盘可在外观设置中启用。在手机上可左右滑动切换页面；服务商可以设定电源按钮的外观。Material You 界面适配手机和桌面，连接、DNS 查询和日志可在工具中查看。") }}</p>
+      <p>{{ t("Ядро rain-core добавляет клиентскую совместимость с Xray; происхождение патчей и границы проверок открыты.", "rain-core adds client-side Xray compatibility; patch provenance and test boundaries are public.", "rain-core 增加 Xray 客户端兼容性；补丁来源和验证范围公开。") }}</p>
       <p class="lineage-note" data-fade style="--d:120ms">{{ t("Проект не аффилирован с FlClash, mihomo или FlClashX.", "The project is not affiliated with FlClash, mihomo or FlClashX.", "本项目与 FlClash、mihomo 或 FlClashX 没有关联。") }} <SiteLink class="tlink" :to="pagePath(language, 'start') + '#faq-flclash'">{{ t("Чем отличается от FlClash", "How it differs from FlClash", "与 FlClash 有何不同") }}</SiteLink></p>
     </div>
 
@@ -351,9 +359,9 @@ const manifesto = computed(() => [
         </g>
       </svg>
       <ul class="stack-list" data-group data-items="li" data-cpull="0.05">
-        <li data-mg data-layer="2" tabindex="0"><span class="mg-c"><b>ReClash</b><span class="s">{{ t("Маршрутизация RCX, подписки, панель и инструменты", "RCX routing, subscriptions, dashboard and tools", "RCX 路由、订阅、仪表盘和工具") }}</span></span></li>
+        <li data-mg data-layer="2" tabindex="0"><span class="mg-c"><b>RainClash</b><span class="s">{{ t("Маршрутизация RCX, подписки, панель и инструменты", "RCX routing, subscriptions, dashboard and tools", "RCX 路由、订阅、仪表盘和工具") }}</span></span></li>
         <li data-mg data-layer="1" tabindex="0"><span class="mg-c"><b>FlClash</b><span class="s">{{ t("Кроссплатформенная основа на Flutter", "A cross-platform foundation built with Flutter", "基于 Flutter 的跨平台底层") }}</span></span></li>
-        <li data-mg data-layer="0" tabindex="0"><span class="mg-c"><b>mihomo</b><span class="s">{{ t("Ядро маршрутизации: правила, группы, GeoIP, fake-ip", "Routing core: rules, groups, GeoIP, fake-ip", "路由内核：规则、分组、GeoIP、fake-ip") }}</span></span></li>
+        <li data-mg data-layer="0" tabindex="0"><span class="mg-c"><b>rain-core</b><span class="s">{{ t("Пропатченный mihomo: совместимость с Xray, правила, группы и DNS", "Patched mihomo: Xray compatibility, rules, groups and DNS", "mihomo 补丁内核：Xray 兼容性、规则、分组与 DNS") }}</span></span></li>
       </ul>
     </div>
   </div>
@@ -371,16 +379,16 @@ const manifesto = computed(() => [
         <span class="mg-c" style="display:grid;gap:16px">
           <span class="who">{{ t("У вас есть ссылка", "You have a link", "你有一条链接") }}</span>
           <h3>{{ t("Вставьте ссылку и подключитесь", "Paste your link and connect", "粘贴链接并连接") }}</h3>
-          <p>{{ t("ReClash откроет ссылку провайдера, покажет остаток трафика и подключит — без аккаунта, регистрации и почты.", "ReClash opens your provider's link, shows remaining traffic and connects, without an account, registration or email.", "ReClash 会打开服务商的链接，显示剩余流量并完成连接，无需账号、注册或邮箱。") }}</p>
+          <p>{{ t("RainClash откроет ссылку провайдера, покажет остаток трафика и подключит — без аккаунта, регистрации и почты.", "RainClash opens your provider's link, shows remaining traffic and connects, without an account, registration or email.", "RainClash 会打开服务商的链接，显示剩余流量并完成连接，无需账号、注册或邮箱。") }}</p>
         </span>
-        <span class="go"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t("Скачать ReClash", "Download ReClash", "下载 ReClash") }}</span>
+        <span class="go"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t("Скачать RainClash", "Download RainClash", "下载 RainClash") }}</span>
       </SiteLink>
       <SiteLink class="path" data-mg :to="pagePath(language, 'builder')">
         <svg class="blob" viewBox="0 0 150 150" aria-hidden="true"><path/></svg>
         <span class="mg-c" style="display:grid;gap:16px">
           <span class="who">{{ t("Вы продаёте доступ", "You sell access", "你在销售访问服务") }}</span>
           <h3>{{ t("Сделайте клиент своим", "Make the client your own", "让客户端成为你自己的") }}</h3>
-          <p>{{ t("Один манифест по ссылке из заголовка reclash-config — и приложение носит ваш логотип, цвет, объявления и кнопку продления. Своего приложения не нужно.", "One manifest linked from the reclash-config header brings your logo, color, announcements and renewal button to the app. No need to build your own client.", "reclash-config 头中链接的一份清单，就能把你的标志、颜色、公告和续费按钮带进应用。无需自己开发客户端。") }}</p>
+          <p>{{ t("Один манифест по ссылке из заголовка rainclash-config — и приложение носит ваш логотип, цвет, объявления и кнопку продления. Своего приложения не нужно.", "One manifest linked from the rainclash-config header brings your logo, color, announcements and renewal button to the app. No need to build your own client.", "rainclash-config 头中链接的一份清单，就能把你的标志、颜色、公告和续费按钮带进应用。无需自己开发客户端。") }}</p>
         </span>
         <span class="go"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t("Собрать манифест", "Build the manifest", "生成清单") }}</span>
       </SiteLink>

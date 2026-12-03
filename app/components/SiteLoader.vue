@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Prerendered first-paint cover. brand.css shows it only under html.js; useSiteMotion opens it.
-const letters = Array.from('ReClash')
+const letters = Array.from('RainClash')
 </script>
 
 <template>

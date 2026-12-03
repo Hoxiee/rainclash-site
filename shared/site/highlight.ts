@@ -72,7 +72,7 @@ function http(line: string): Token[] {
   const header = /^([A-Za-z][\w-]*)(:)(.*)$/.exec(line)
   if (!header) return scan(line, valueRules)
   const name = header[1]!
-  return [{ kind: /^(?:reclash|flclashx)-/i.test(name) ? 'brand' : 'key', text: name }, { kind: 'punc', text: ':' }, ...scan(header[3]!, valueRules)]
+  return [{ kind: /^(?:rainclash|flclashx)-/i.test(name) ? 'brand' : 'key', text: name }, { kind: 'punc', text: ':' }, ...scan(header[3]!, valueRules)]
 }
 
 const yamlValue: Rule[] = [
@@ -124,7 +124,7 @@ const powershellRules: Rule[] = [
 const nginxRules: Rule[] = [
   [sticky(String.raw`#.*$`), 'com'],
   [sticky(String.raw`(?<=^\s*)[a-z_]+`), 'fn'],
-  [sticky(String.raw`(?<=^\s*(?:add_header|proxy_hide_header)\s+)[\w-]+`), m => [{ kind: /^(?:reclash|flclashx)-/i.test(m[0]) ? 'brand' : 'key', text: m[0] }]],
+  [sticky(String.raw`(?<=^\s*(?:add_header|proxy_hide_header)\s+)[\w-]+`), m => [{ kind: /^(?:rainclash|flclashx)-/i.test(m[0]) ? 'brand' : 'key', text: m[0] }]],
   [quoted, 'str'],
   [sticky(String.raw`\$\w+`), 'var'],
   [sticky(String.raw`\b(?:always|on|off)\b`), 'kw'],

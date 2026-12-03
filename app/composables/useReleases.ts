@@ -6,11 +6,11 @@ export type ReleaseFeed =
   | { status: 'error', failure: ReleaseFailure }
   | { status: 'ready', releases: ReleaseInfo[], current: ReleaseInfo }
 
-const cacheKey = 'reclash-releases', cacheVersion = 2, cacheTime = 600000, timeout = 15000
+const cacheKey = 'rainclash-releases', cacheVersion = 2, cacheTime = 600000, timeout = 15000
 
 function readCache() {
   try {
-    sessionStorage.removeItem('reclash-release')  // the single-release cache of the previous page
+    sessionStorage.removeItem('rainclash-release')  // the single-release cache of the previous page
     const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null')
     if (cached?.v === cacheVersion && typeof cached.at === 'number' && Date.now() - cached.at < cacheTime && Date.now() >= cached.at) return restoreReleases(cached.data)
   } catch { /* Storage is optional. */ }

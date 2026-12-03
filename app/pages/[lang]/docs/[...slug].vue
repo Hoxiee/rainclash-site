@@ -3,7 +3,7 @@ import {
   docEditUrl, docGroupOf, docLanguageFromPath, docLanguages, docNeighbours, docPage, docPath, docSection, docSlugFromPath,
   docSource, docSourceUrl, docText, legacyDocFragments, legacyRcxFragments,
 } from '~~/shared/docs/catalogue'
-import { canonicalUrl, ogImagePath } from '~~/shared/site/seo'
+import { canonicalUrl, ogImagePath, robotsDirective } from '~~/shared/site/seo'
 import { docLoader } from '~/utils/docs'
 
 const route = useRoute()
@@ -27,16 +27,17 @@ const outline = computed(() => document.value.headings.filter(heading => heading
 const active = ref(outline.value[0]?.id ?? '')
 const articleRoot = useTemplateRef<HTMLElement>('article')
 
-const origin = useRuntimeConfig().public.siteOrigin
+const config = useRuntimeConfig()
+const origin = config.public.siteOrigin
 const canonical = canonicalUrl(origin, docPath(language, slug))
-const fullTitle = slug ? `${title} — ${section ? `${section.title[language]} — ` : ''}ReClash` : `${t('Документация', 'Documentation', '文档')} — ReClash`
+const fullTitle = slug ? `${title} — ${section ? `${section.title[language]} — ` : ''}RainClash` : `${t('Документация', 'Documentation', '文档')} — RainClash`
 useSeoMeta({
   title: fullTitle, description: page.descriptions[language],
   ogTitle: fullTitle, ogDescription: page.descriptions[language], ogUrl: canonical, ogType: 'article',
   ogLocale: { ru: 'ru_RU', en: 'en_US', 'zh-CN': 'zh_CN' }[language],
-  ogImage: `${origin}${ogImagePath}`, ogImageWidth: 1200, ogImageHeight: 630, ogSiteName: 'ReClash',
+  ogImage: `${origin}${ogImagePath}`, ogImageWidth: 1200, ogImageHeight: 630, ogSiteName: 'RainClash',
   twitterCard: 'summary_large_image', twitterTitle: fullTitle, twitterDescription: page.descriptions[language], twitterImage: `${origin}${ogImagePath}`,
-  robots: 'index, follow',
+  robots: () => robotsDirective(config.public.siteIndexable),
 })
 useHead({
   htmlAttrs: { lang: language },
