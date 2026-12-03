@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { community } from '~~/shared/site/community'
 import { pagePath } from '~~/shared/site/routes'
 import { docPath } from '~~/shared/docs/catalogue'
 usePageMeta('index')
@@ -373,5 +374,34 @@ const manifesto = computed(() => [
     </div>
   </div>
 </section>
+<section class="sec community" id="community" aria-labelledby="community-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="community-title">{{ t("Рядом, если понадобимся.", "Here when you need us.", "需要时，我们就在这里。") }}</h2>
+      <p>{{ t("Можно задать вопрос, помочь проекту или просто сказать спасибо звездой.", "Ask a question, support the project, or say thanks with a star.", "可以提问、支持项目，或点一颗星表示感谢。") }}</p>
+    </div>
+    <div class="community-grid">
+      <SiteLink class="community-card" :to="community.chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-3 2v-10a9 9 0 0 1 18 0ZM7 10h8M7 14h5"/></svg>
+        <h3>{{ t("Нужна помощь?", "Need a hand?", "需要帮助？") }}</h3>
+        <p>{{ t("Спросите в чате: поможем разобраться с приложением и настройками.", "Ask in the chat for help with the app and its settings.", "在聊天群中提问，获取应用和设置方面的帮助。") }}</p>
+        <span class="community-action">{{ t("Открыть чат в Telegram", "Open Telegram chat", "打开 Telegram 群聊") }}</span>
+      </SiteLink>
+      <SiteLink class="community-card community-donate" :to="community.donate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 5.5a5 5 0 0 0-7 0L12 7l-1.5-1.5a5 5 0 0 0-7 7L12 21l8.5-8.5a5 5 0 0 0 0-7Z"/></svg>
+        <h3>{{ t("Поддержать разработку", "Support development", "支持开发") }}</h3>
+        <p>{{ t("Если RainClash вам полезен, можно помочь донатом. Это всегда по желанию.", "If RainClash helps you, you can contribute with a donation. Always optional.", "如果 RainClash 对你有帮助，可以自愿捐赠支持。") }}</p>
+        <span class="community-action">{{ t("Поддержать через Tribute", "Donate via Tribute", "通过 Tribute 捐赠") }}</span>
+      </SiteLink>
+      <SiteLink class="community-card" :to="community.repository">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/></svg>
+        <h3>{{ t("Нравится RainClash?", "Enjoying RainClash?", "喜欢 RainClash？") }}</h3>
+        <p>{{ t("Поставьте звезду на GitHub — это простой способ поддержать проект без доната.", "Give us a star on GitHub. It is a simple way to support the project without donating.", "在 GitHub 上点一颗星，无需捐赠也能支持项目。") }}</p>
+        <span class="community-action">{{ t("Поставить звезду на GitHub", "Star on GitHub", "在 GitHub 上点星") }}</span>
+      </SiteLink>
+    </div>
+  </div>
+</section>
+
 </div>
 </template>

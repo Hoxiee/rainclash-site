@@ -558,7 +558,8 @@ a.tag:hover { color: var(--fg); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .foot ul a { text-decoration: none; color: var(--fg-2); font-size: 0.97rem; transition: color 0.2s; }
 .foot ul a:hover { color: var(--fg); }
-.foot-social { display: flex; gap: 8px; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot h4.foot-built { margin-top: 28px; }
 .wordmark { display: flex; justify-content: space-between; margin: 64px 0 20px; font: 800 clamp(4rem, 17.5vw, 15rem)/0.8 var(--display);
   letter-spacing: -0.05em; color: var(--bg-3); user-select: none; }
 .wordmark-text { display: contents; }
@@ -715,3 +716,14 @@ a.tag:hover { color: var(--fg); }
   --display: 'Unbounded', 'Onest', system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
   --text: 'Onest', system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
 }
+
+.community .sec-head p { max-width: 52ch; color: var(--fg-2); margin-top: 18px; }
+.community-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.community-card { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(24px, 3vw, 36px); border-radius: var(--r-l); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); text-decoration: none; transition: background-color .2s, box-shadow .2s; }
+.community-card:hover, .community-card:focus-visible { background: color-mix(in oklab, var(--brand) 9%, var(--bg-2)); box-shadow: inset 0 0 0 1px var(--brand); }
+.community-card > svg { width: 32px; height: 32px; fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.community-card h3 { font: 600 clamp(1.2rem, 2vw, 1.5rem)/1.2 var(--text); margin: 0; }
+.community-card p { color: var(--fg-2); margin: 0 0 12px; line-height: 1.6; }
+.community-action { margin-top: auto; color: var(--brand); font-weight: 600; font-size: .95rem; }
+.community-donate { background: color-mix(in oklab, var(--brand) 5%, var(--bg-2)); }
+@media (max-width: 760px) { .community-grid { grid-template-columns: 1fr; } }
