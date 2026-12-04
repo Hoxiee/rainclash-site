@@ -80,11 +80,14 @@ When the new domain has been bought:
 3. Inspect the build and run npm run check and npm run test:e2e. Static checks reject
    canonical, alternate, sitemap and llms.txt URLs on a different origin. The deploy
    workflow reads the same origin for its environment URL and production smoke check.
-4. After the new domain is live, set up Cloudflare Bulk Redirects from pages.dev and
-   any secondary hostname to the canonical host, preserving the path and query.
-   Domain-level redirects do not belong in Pages _redirects, and static redirect
-   rules do not cover Pages Functions. Test docs, downloads, legacy .html links and
-   query/fragment import links before enabling the redirect. Avoid redirect loops.
+4. Attach `www.<domain>` as a second Pages custom domain so Cloudflare creates its
+   DNS record. `functions/_middleware.ts` answers `pages.dev` and `www` with a 301 to
+   the apex, keeping the path and query; a fragment never reaches the server and
+   stays client-side. Bulk Redirects cannot target `pages.dev`, whose hostname is not
+   in the account's zones. `public/_routes.json` therefore includes every page path
+   and excludes hashed assets, so only page requests invoke the Function; preview
+   deployments (`<hash>.rainclash.pages.dev`) bypass the redirect. Test docs,
+   downloads, legacy `.html` links and query import links after enabling it.
 5. Update the application READMEs, canonical docs download links, GitHub About
    homepage and .github/repository-metadata.json in the application repository.
    Commit the canonical documentation only with separate authority, then synchronize

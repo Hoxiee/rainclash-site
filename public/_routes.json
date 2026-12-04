@@ -1,15 +1,13 @@
 {
   "version": 1,
   "include": [
-    "/",
-    "/start",
-    "/download",
-    "/reference",
-    "/builder",
-    "/mock-subs",
-    "/docs",
-    "/docs/*",
-    "/mock/*"
+    "/*"
   ],
-  "exclude": []
+  "exclude": [
+    "/_nuxt/*",
+    "/assets/*",
+    "/runtime/*",
+    "/schemas/*",
+    "/google4415f55b4af55e33.html"
+  ]
 }
