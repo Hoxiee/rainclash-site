@@ -4,7 +4,7 @@ import { headerReference } from '../../shared/provider/reference'
 import { isTranslated } from '../../shared/site/routes'
 import { canonicalUrl } from '../../shared/site/seo'
 
-const origin = new URL(process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://rainclash.pages.dev').origin
+const origin = new URL(process.env.NUXT_PUBLIC_SITE_ORIGIN || 'https://rainclash.app').origin
 const errors: string[] = []
 test.beforeEach(async ({ page }) => {
   errors.length = 0

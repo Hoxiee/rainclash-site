@@ -62,7 +62,7 @@ function ordered(value: unknown, node: SchemaNode | undefined, path: Path, root:
   return Object.fromEntries(names.map(key => [key, ordered(record[key], nodeAt([...path, key], root), [...path, key], root)]))
 }
 
-export const schemaCommentLine = '# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json'
+export const schemaCommentLine = '# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json'
 const sectionOrder = formSections.map(section => section.key)
 
 /** `rainclash.yaml` text: `version: 1`, filled sections in manifest order, and imported routing kept verbatim. */

@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  NUXT_PUBLIC_SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://rainclash.pages.dev' }}
+  NUXT_PUBLIC_SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://rainclash.app' }}
   NUXT_PUBLIC_SITE_INDEXABLE: ${{ vars.SITE_INDEXABLE || 'true' }}
   NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
   NUXT_PUBLIC_BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: ${{ vars.SITE_ORIGIN || 'https://rainclash.pages.dev' }}
+      url: ${{ vars.SITE_ORIGIN || 'https://rainclash.app' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

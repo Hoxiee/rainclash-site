@@ -22,7 +22,7 @@ test('a replacement domain reaches every crawler artifact and legacy canonical',
   assert.ok((await read('llms.txt')).includes('tool/rain_lab/RESULTS.md'))
   const headers = await read('_headers')
   assert.ok(headers.includes('Link: <' + origin + '/en/>; rel="canonical"'))
-  for (const artifact of [sitemap, await read('robots.txt'), await read('llms.txt'), headers]) assert.ok(!artifact.includes('rainclash.pages.dev'))
+  for (const artifact of [sitemap, await read('robots.txt'), await read('llms.txt'), headers]) assert.ok(!artifact.includes('rainclash.app'))
 })
 
 test('prelaunch builds remain crawlable for noindex and advertise no sitemap URLs', async t => {

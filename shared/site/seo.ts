@@ -9,7 +9,7 @@ export const siteSummary = {
 // Cloudflare Pages answers every directory page with a 308 to its trailing-slash URL, so that URL is the canonical one.
 export const canonicalUrl = (origin: string, path: string): string => `${origin}${path.endsWith('/') ? path : `${path}/`}`
 
-export function normalizeOrigin(value = 'https://rainclash.pages.dev'): string {
+export function normalizeOrigin(value = 'https://rainclash.app'): string {
   const url = new URL(value)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password
     || url.pathname !== '/' || url.search || url.hash) {

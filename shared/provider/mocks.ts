@@ -111,7 +111,7 @@ export function mockManifest(profile: MockProfile, origin: string, now = Date.no
   return { version: 1, ...resolveTokens(profile.manifest, origin, now) as Record<string, unknown> }
 }
 
-const schemaComment = '# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json'
+const schemaComment = '# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json'
 
 /** The hosted manifest a stand names with rainclash-config; undefined when the stand carries none. */
 export function mockConfig(profile: MockProfile, origin: string, now = Date.now()): string | undefined {

@@ -8,7 +8,7 @@ import { mockPreview } from '../shared/provider/mockpreview.ts'
 import { validateManifest } from '../shared/provider/builder/validate.ts'
 import { parseYaml } from '../shared/provider/builder/yaml.ts'
 
-const origin = 'https://rainclash.pages.dev'
+const origin = 'https://rainclash.app'
 const now = Date.UTC(2026, 10, 17, 13, 0, 0)
 const withConfig = mockProfiles.filter(profile => mockConfig(profile, origin, now))
 
@@ -36,7 +36,7 @@ test('every hosted config round-trips, validates and has no unresolved tokens', 
   assert.equal(withConfig.length, mockProfiles.length - 1)
   for (const profile of withConfig) {
     const text = mockConfig(profile, origin, now)
-    assert.ok(text.startsWith('# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json\nversion: 1\n'), profile.key)
+    assert.ok(text.startsWith('# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json\nversion: 1\n'), profile.key)
     const { value } = parseYaml(text)
     const resolved = mockManifest(profile, origin, now)
     for (const [key, section] of Object.entries(resolved)) assert.deepEqual(value[key], section, `${profile.key}.${key}`)
@@ -56,7 +56,7 @@ test('relative times count from the start of the UTC day', () => {
   assert.equal(halo.cards[0].countdown, day + 5 * 86_400)
   assert.equal(halo.cards[0].when.from, day - 86_400)
   assert.equal(halo.cards[0].when.until, day + 30 * 86_400)
-  assert.equal(mockManifest(mockProfiles[1], origin, now).transport['new-domain'], 'rainclash.pages.dev')
+  assert.equal(mockManifest(mockProfiles[1], origin, now).transport['new-domain'], 'rainclash.app')
   assert.equal(mockManifest(mockProfiles[1], 'http://127.0.0.1:4173', now).transport['new-domain'], '127.0.0.1:4173')
 })
 

@@ -1,7 +1,7 @@
 # RainClash site
 
 The RainClash website: a localized (ru/en/zh-CN) Nuxt 4 static site on Cloudflare Pages,
-served at https://rainclash.pages.dev. The repository lives at `Hoxiee/rainclash-site`; the private npm package is named `rainclash-site`.
+served at https://rainclash.app. The repository lives at `Hoxiee/rainclash-site`; the private npm package is named `rainclash-site`.
 
 ## Development
 
@@ -58,7 +58,7 @@ Build-time settings (also listed in .env.example):
 
 | Local environment | GitHub Actions repository variable | Purpose |
 | --- | --- | --- |
-| NUXT_PUBLIC_SITE_ORIGIN | SITE_ORIGIN | HTTPS production origin, no path; currently https://rainclash.pages.dev |
+| NUXT_PUBLIC_SITE_ORIGIN | SITE_ORIGIN | HTTPS production origin, no path; currently https://rainclash.app |
 | NUXT_PUBLIC_SITE_INDEXABLE | SITE_INDEXABLE | true for public production, false for a prelaunch build |
 | NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION | GOOGLE_SITE_VERIFICATION | Search Console HTML verification token |
 | NUXT_PUBLIC_BING_SITE_VERIFICATION | BING_SITE_VERIFICATION | Bing Webmaster Tools HTML token |

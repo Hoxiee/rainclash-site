@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { setTimeout } from 'node:timers/promises'
 
-const origin = new URL(process.argv[2] || 'https://rainclash.pages.dev').origin
+const origin = new URL(process.argv[2] || 'https://rainclash.app').origin
 const expectedCommit = process.env.GITHUB_SHA
 const indexable = process.env.NUXT_PUBLIC_SITE_INDEXABLE !== 'false'
 
