@@ -1,3 +1,4 @@
+import { discoveryRoutes } from './discovery-routes.ts'
 import { docLanguageFromPath, docRoutes } from '../docs/catalogue.ts'
 import { isTranslated, languages, type Language, type ToolLanguage } from './languages.ts'
 
@@ -12,6 +13,7 @@ export const sitePages = [
   { key: 'reference', title: { ru: 'Справочник', en: 'Reference' } },
   { key: 'builder', title: { ru: 'Конструктор', en: 'Builder' } },
   { key: 'mock-subs', title: { ru: 'Примеры подписок', en: 'Mock subscriptions' } },
+  ...discoveryRoutes.map(page => ({ key: page.key, title: page.title })),
   { key: 'motion', title: { ru: 'Лаборатория движения', en: 'Motion laboratory' } },
 ] as const satisfies ReadonlyArray<{ key: string, title: BilingualText }>
 

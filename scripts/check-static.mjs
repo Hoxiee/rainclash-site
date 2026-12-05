@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
-import { normalizeOrigin } from '../shared/site/seo.ts'
+import { normalizeOrigin, ogImagePath } from '../shared/site/seo.ts'
 import { prerenderRoutes } from '../shared/site/routes.ts'
 
 const output = resolve('.output/public')
@@ -56,7 +56,7 @@ for (const file of ['_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'llms
 }
 const sitemap = await readFile(resolve(output, 'sitemap.xml'), 'utf8')
 assert.ok(!/\/(mock-subs|motion)\/?<\/loc>/.test(sitemap), 'Private sections must not enter the sitemap')
-assert.ok((await stat(resolve(output, 'assets/img/og.png'))).size, 'The social preview image is missing')
+assert.ok((await stat(resolve(output, ogImagePath.slice(1)))).size, 'The social preview image is missing')
 const routesFile = JSON.parse(await readFile(resolve(output, '_routes.json'), 'utf8'))
 const covered = route => routesFile.include.some(pattern => pattern === '/*' ? route.startsWith('/') : pattern === route || (pattern.endsWith('/*') && route.startsWith(pattern.slice(0, -1))))
 for (const route of ['/', '/download', '/docs/*', '/mock/*']) assert.ok(covered(route), `Pages Functions must run for ${route}`)

@@ -1,8 +1,9 @@
 // Language-neutral entry links (/download, /docs/...) redirect to the visitor's language. Search engines keep
 // indexing the prefixed pages; the neutral address only exists so a link can be shared without a language.
+import { discoveryRoutes } from './discovery-routes.ts'
 import { isTranslated, type Language } from './languages.ts'
 
-export const neutralPages = ['start', 'download', 'docs', 'reference', 'builder', 'mock-subs'] as const
+export const neutralPages = ['start', 'download', 'docs', 'reference', 'builder', 'mock-subs', ...discoveryRoutes.map(page => page.key)] as const
 
 // Languages whose speakers usually read Russian; anything else falls back to English.
 const russianFamily = /^(ru|be|kk|ky|tg|uz|tt|ba|cv|sah|os)(-|$)/

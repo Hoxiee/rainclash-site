@@ -1,0 +1,149 @@
+import type { ToolLanguage } from './languages.ts'
+
+type Text = Record<ToolLanguage, string>
+export interface DiscoveryPage {
+  key: string
+  title: Text
+  description: Text
+  heading: Text
+}
+
+export const discoveryPages = [
+  {
+    "key": "mihomo",
+    "title": {
+      "ru": "RainClash — mihomo для всех, включая новичков",
+      "en": "RainClash — mihomo for everyone, including beginners"
+    },
+    "description": {
+      "ru": "Простой mihomo-клиент для Android, Windows, macOS и Linux: одна кнопка, совместимость с Xray и встроенная конвертация подписок.",
+      "en": "An easy mihomo client for Android, Windows, macOS and Linux: one-button connection, Xray compatibility and built-in subscription conversion."
+    },
+    "heading": {
+      "ru": "mihomo для всех. И для вас тоже.",
+      "en": "mihomo for everyone. You included."
+    }
+  },
+  {
+    "key": "xray",
+    "title": {
+      "ru": "RainClash — совместимость с Xray, VLESS REALITY и XHTTP",
+      "en": "RainClash — Xray compatibility, VLESS REALITY and XHTTP"
+    },
+    "description": {
+      "ru": "Xray-совместимый клиент на mihomo: VLESS REALITY, Vision, XHTTP и импорт Xray JSON. Возможности rain-core, ограничения и проверки TCP/UDP.",
+      "en": "A mihomo-based client with Xray compatibility: VLESS REALITY, Vision, XHTTP and Xray JSON import. rain-core features, limits and TCP/UDP evidence."
+    },
+    "heading": {
+      "ru": "Совместимость с Xray. Возможности mihomo.",
+      "en": "Xray compatibility. mihomo routing."
+    }
+  },
+  {
+    "key": "migrate",
+    "title": {
+      "ru": "Переход на RainClash: Happ, v2rayNG, Hiddify и Clash",
+      "en": "Switch to RainClash from Happ, v2rayNG, Hiddify or Clash"
+    },
+    "description": {
+      "ru": "Перенесите свою подписку в RainClash. Встроенный импорт Xray, sing-box и Clash, профили совместимости и инструкции для популярных клиентов.",
+      "en": "Bring your existing subscription to RainClash. Built-in Xray, sing-box and Clash import, compatibility presets and guides for popular proxy clients."
+    },
+    "heading": {
+      "ru": "Любимая подписка. Новый клиент.",
+      "en": "Your subscription. A new client."
+    }
+  },
+  {
+    "key": "from-happ",
+    "title": {
+      "ru": "Как перейти с Happ на RainClash",
+      "en": "Switch from Happ to RainClash"
+    },
+    "description": {
+      "ru": "Переход с Happ на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from Happ to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из Happ — в RainClash.",
+      "en": "From Happ to RainClash."
+    }
+  },
+  {
+    "key": "from-v2rayng",
+    "title": {
+      "ru": "Как перейти с v2rayNG на RainClash",
+      "en": "Switch from v2rayNG to RainClash"
+    },
+    "description": {
+      "ru": "Переход с v2rayNG на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from v2rayNG to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из v2rayNG — в RainClash.",
+      "en": "From v2rayNG to RainClash."
+    }
+  },
+  {
+    "key": "from-v2rayn",
+    "title": {
+      "ru": "Как перейти с v2rayN на RainClash",
+      "en": "Switch from v2rayN to RainClash"
+    },
+    "description": {
+      "ru": "Переход с v2rayN на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from v2rayN to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из v2rayN — в RainClash.",
+      "en": "From v2rayN to RainClash."
+    }
+  },
+  {
+    "key": "from-hiddify",
+    "title": {
+      "ru": "Как перейти с Hiddify на RainClash",
+      "en": "Switch from Hiddify to RainClash"
+    },
+    "description": {
+      "ru": "Переход с Hiddify на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from Hiddify to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из Hiddify — в RainClash.",
+      "en": "From Hiddify to RainClash."
+    }
+  },
+  {
+    "key": "from-clash",
+    "title": {
+      "ru": "Как перейти с Clash Verge Rev / FlClash на RainClash",
+      "en": "Switch from Clash Verge Rev / FlClash to RainClash"
+    },
+    "description": {
+      "ru": "Переход с Clash Verge Rev / FlClash на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from Clash Verge Rev / FlClash to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из Clash Verge Rev / FlClash — в RainClash.",
+      "en": "From Clash Verge Rev / FlClash to RainClash."
+    }
+  },
+  {
+    "key": "from-incy",
+    "title": {
+      "ru": "Как перейти с INCY на RainClash",
+      "en": "Switch from INCY to RainClash"
+    },
+    "description": {
+      "ru": "Переход с INCY на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
+      "en": "Move from INCY to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+    },
+    "heading": {
+      "ru": "Из INCY — в RainClash.",
+      "en": "From INCY to RainClash."
+    }
+  }
+] as const satisfies readonly DiscoveryPage[]
+
+export type DiscoveryKey = typeof discoveryPages[number]['key']

@@ -21,6 +21,12 @@ const { language, t } = useText()
 </svg>
 </div></section>
 
+<section class="sub-sec"><div class="wrap">
+  <div class="sec-head"><h2>{{ t('Уже пользуетесь другим клиентом?', 'Already using another client?', '已经在使用其他客户端？') }}</h2>
+  <p class="lede">{{ t('Сохраните привычную подписку: RainClash конвертирует поддерживаемые Xray, sing-box и Clash форматы внутри приложения.', 'Keep your existing subscription: RainClash converts supported Xray, sing-box and Clash formats inside the app.', '保留现有订阅：RainClash 在应用内转换受支持的 Xray、sing-box 和 Clash 格式。') }}</p></div>
+  <SiteLink class="btn btn-ghost" :to="pagePath(language, 'migrate')">{{ t('Выбрать инструкцию перехода', 'Choose a migration guide', '选择迁移指南') }}</SiteLink>
+</div></section>
+
 <section class="sub-sec" id="steps"><div class="wrap two">
   <div class="sec-head"><h2 data-words>{{ t("Никаких аккаунтов. Только ваша ссылка.", "No accounts. Just your link.", "无需账号，只要你的链接。") }}</h2></div>
   <ol class="steps">

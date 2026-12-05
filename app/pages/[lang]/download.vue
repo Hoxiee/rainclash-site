@@ -2,6 +2,7 @@
 import { pagePath } from '~~/shared/site/routes'
 import '~/assets/css/download.css'
 usePageMeta('download')
+useApplicationMeta()
 const { language, t } = useText()
 // One GitHub request feeds both the file picker and the changelog.
 const releases = useReleases()
@@ -34,6 +35,12 @@ const buildScript = computed(() => [
 <section class="sub-sec" id="latest" style="padding-top:0;border-top:0"><div class="wrap">
   <ReleaseList :feed="releases" />
   <p class="note" style="margin-top:24px"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15Zm0 4v4.5m0 2.6v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>{{ t("Переходите с ReClash? Это новое приложение: сделайте backup в ReClash, установите RainClash и восстановите данные. Старая версия не обновится сама.", "Coming from ReClash? This is a new application: back up in ReClash, install RainClash and restore the data. The old version will not update itself.", "从 ReClash 升级？这是全新的应用：请先在 ReClash 中备份，安装 RainClash 后恢复数据。旧版本不会自动更新。") }}</p>
+</div></section>
+
+<section class="sub-sec"><div class="wrap">
+  <div class="sec-head"><h2>{{ t('Уже пользуетесь другим клиентом?', 'Already using another client?', '已经在使用其他客户端？') }}</h2>
+  <p class="lede">{{ t('Сохраните привычную подписку: RainClash конвертирует поддерживаемые Xray, sing-box и Clash форматы внутри приложения.', 'Keep your existing subscription: RainClash converts supported Xray, sing-box and Clash formats inside the app.', '保留现有订阅：RainClash 在应用内转换受支持的 Xray、sing-box 和 Clash 格式。') }}</p></div>
+  <SiteLink class="btn btn-ghost" :to="pagePath(language, 'migrate')">{{ t('Выбрать инструкцию перехода', 'Choose a migration guide', '选择迁移指南') }}</SiteLink>
 </div></section>
 
 <section class="sub-sec" id="changelog"><div class="wrap two">

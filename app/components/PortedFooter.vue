@@ -20,6 +20,9 @@ const { language, t } = useText()
         <li><SiteLink :to="pagePath(language, 'index') + '#community'">{{ t("Помощь и поддержка", "Help & support", "帮助与支持") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'index')">{{ t("Клиент", "Client", "客户端") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'download')">{{ t("Загрузки", "Downloads", "下载") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'start')">{{ t("Быстрый старт и FAQ", "Quick start and FAQ", "快速入门与常见问题") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'docs')">{{ t("Документация", "Documentation", "文档") }}</SiteLink></li>
+        <li><SiteLink :to="pagePath(language, 'mihomo')">{{ t('mihomo для всех', 'mihomo for everyone', '人人都能用的 mihomo') }}</SiteLink></li>
+        <li><SiteLink :to="pagePath(language, 'xray')">{{ t('Совместимость с Xray', 'Xray compatibility', 'Xray 兼容性') }}</SiteLink></li>
+        <li><SiteLink :to="pagePath(language, 'migrate')">{{ t('Переход с других клиентов', 'Switch from other clients', '从其他客户端迁移') }}</SiteLink></li>
         <li><SiteLink :to="docPath(language, 'rcx')">{{ t("Автомаршрутизация RCX", "RCX auto routing", "RCX 自动路由") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'reference')">{{ t("Справочник по заголовкам", "Header reference", "标头参考") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'builder')">{{ t("Конструктор манифеста", "Manifest builder", "清单构建器") }}</SiteLink></li>
       </ul></div>

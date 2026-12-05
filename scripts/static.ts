@@ -1,3 +1,4 @@
+import { discoveryPages } from '../shared/site/discovery.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { canonicalUrl, siteSummary } from '../shared/site/seo.ts'
@@ -41,10 +42,11 @@ export async function writeStaticFiles(output: string, origin: string, indexable
       const legacy = legacyPath(language, page.key)
       // A proxy preserves query/fragment state and avoids rendering home twice.
       redirects.push(`${legacy} ${canonical} 200`)
-      headers.push(legacy, `  Link: <${canonicalUrl(origin, canonical)}>; rel="canonical"`)
+      if (!discoveryPages.some(item => item.key === page.key)) headers.push(legacy, `  Link: <${canonicalUrl(origin, canonical)}>; rel="canonical"`)
     }
   }
-  // Cloudflare reads at most 100 header rules; Chinese pages have no legacy .html URLs to keep alive.
+  // Cloudflare reads at most 100 header rules; new page aliases use their HTML canonical tags.
+  // Chinese documentation has no legacy .html URLs to keep alive.
   for (const canonical of docRoutes.filter(route => !route.startsWith('/zh-CN/'))) {
     const legacy = `${canonical}.html`
     if (!redirects.includes(`${legacy} ${canonical} 200`)) {
@@ -75,7 +77,7 @@ export async function writeStaticFiles(output: string, origin: string, indexable
     writeFile(join(output, '_headers'), `${headers.join('\n')}\n`),
     writeFile(join(output, '_redirects'), `${redirects.join('\n')}\n`),
     writeFile(join(output, 'sitemap.xml'), sitemap),
-    writeFile(join(output, 'llms.txt'), `# RainClash\n\n> ${siteSummary.en}\n\nRainClash uses rain-core, a patched mihomo engine; it does not embed the full Xray engine. Bring your own server or subscription.\n\n## Official sources\n\n- [Website](${canonicalUrl(origin, '/en')})\n- [Download](${canonicalUrl(origin, '/en/download')})\n- [Quick start](${canonicalUrl(origin, '/en/start')})\n- [Documentation](${canonicalUrl(origin, '/en/docs')})\n- [Application source](https://github.com/Hoxiee/RainClash)\n- [Patched core and provenance](https://github.com/Hoxiee/rain-core)\n- [Reproducible lab](https://github.com/Hoxiee/RainClash/tree/dev/tool/rain_lab)\n- [Recorded lab results, December 1, 2026](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)\n\nThe recorded Linux lab requires both an expected HTTP response body and a UDP echo. Its 26 live nodes, five rejected adversarial links and format assertions describe the versions and cases in the report, not all networks or Xray settings.\n\n## Documentation pages\n\n${docPages.map(page => `- [${page.titles.en}](${canonicalUrl(origin, docPath('en', page.slug))})`).join('\n')}\n`),
+    writeFile(join(output, 'llms.txt'), `# RainClash\n\n> ${siteSummary.en}\n\nRainClash uses rain-core, a patched mihomo engine; it does not embed the full Xray engine. Bring your own server or subscription.\n\n## Product and switching guides\n\n${discoveryPages.map(page => `- [${page.title.en}](${canonicalUrl(origin, pagePath('en', page.key))}): ${page.description.en}`).join('\n')}\n\nSupported imports include Clash YAML, Xray JSON, sing-box JSON and plain or Base64 server-link lists. Conversion runs on the device; subscriptions are downloaded from their source. Request presets can help providers return a compatible format; they do not remove provider restrictions or guarantee every setting transfers.\n\n## Official sources\n\n- [Website](${canonicalUrl(origin, '/en')})\n- [Download](${canonicalUrl(origin, '/en/download')})\n- [Quick start](${canonicalUrl(origin, '/en/start')})\n- [Documentation](${canonicalUrl(origin, '/en/docs')})\n- [Application source](https://github.com/Hoxiee/RainClash)\n- [Patched core and provenance](https://github.com/Hoxiee/rain-core)\n- [Reproducible lab](https://github.com/Hoxiee/RainClash/tree/dev/tool/rain_lab)\n- [Recorded lab results, December 1, 2026](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)\n\nThe recorded Linux lab requires both an expected HTTP response body and a UDP echo. Its 26 live nodes, five rejected adversarial links and format assertions describe the versions and cases in the report, not all networks or Xray settings.\n\n## Documentation pages\n\n${docPages.map(page => `- [${page.titles.en}](${canonicalUrl(origin, docPath('en', page.slug))})`).join('\n')}\n`),
     writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`),
   ])
 }

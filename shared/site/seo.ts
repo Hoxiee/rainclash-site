@@ -1,9 +1,9 @@
-export const ogImagePath = '/assets/img/og.png'
+export const ogImagePath = '/assets/img/og-rainclash.png'
 
 export const siteSummary = {
-  "ru": "Бесплатный прокси-клиент для Android, Windows, macOS и Linux. Пропатченный mihomo, VLESS REALITY, XHTTP и импорт Xray; совместимость проверяет лаборатория rain-core.",
-  "en": "Free proxy client for Android, Windows, macOS and Linux. Patched mihomo, VLESS REALITY, XHTTP and Xray import, with real-server tests in the rain-core lab.",
-  "zh-CN": "适用于 Android、Windows、macOS 和 Linux 的免费代理客户端。mihomo 补丁内核、VLESS REALITY、XHTTP、Xray 导入，兼容性由 rain-core 实验室验证。"
+  "ru": "mihomo для всех: бесплатный клиент для Android, Windows, macOS и Linux. Совместимость с Xray, VLESS REALITY, XHTTP и встроенная конвертация подписок.",
+  "en": "mihomo for everyone: a free client for Android, Windows, macOS and Linux. Xray compatibility, VLESS REALITY, XHTTP and built-in subscription conversion.",
+  "zh-CN": "人人都能用的 mihomo 客户端，支持 Android、Windows、macOS 和 Linux。免费开源，兼容 Xray、VLESS REALITY 和 XHTTP，内置订阅转换。"
 } as const
 
 // Cloudflare Pages answers every directory page with a 308 to its trailing-slash URL, so that URL is the canonical one.
@@ -19,5 +19,5 @@ export function normalizeOrigin(value = 'https://rainclash.app'): string {
 }
 
 export function robotsDirective(indexable: boolean, privatePage = false): string {
-  return indexable && !privatePage ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'
+  return indexable && !privatePage ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'
 }

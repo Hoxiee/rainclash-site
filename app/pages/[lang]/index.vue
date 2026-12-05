@@ -3,6 +3,7 @@ import { community } from '~~/shared/site/community'
 import { pagePath } from '~~/shared/site/routes'
 import { docPath } from '~~/shared/docs/catalogue'
 usePageMeta('index')
+useApplicationMeta()
 const { language, t } = useText()
 const manifesto = computed(() => [
   t('Ваша подписка и серверы —', 'Your subscription and servers,', '你的订阅与服务器，'),
@@ -45,13 +46,13 @@ const manifesto = computed(() => [
           <span class="tag">Windows · macOS · Linux · Android</span>
         </div>
         <h1 class="hero-h1" id="hero-title">
-          <span class="sr-only">{{ t("RainClash — подключение по вашей подписке.", "RainClash — connect with your subscription.", "RainClash — 使用你的订阅连接。") }}</span>
+          <span class="sr-only">{{ t("RainClash — mihomo для всех, совместимость с Xray.", "RainClash — mihomo for everyone, with Xray compatibility.", "RainClash — 人人都能用的 mihomo，兼容 Xray。") }}</span>
           <span aria-hidden="true">
             <span class="hl"><span class="t">RainClash</span></span>
             <span class="hl"><span class="slot" :data-words="t('на связи|под рукой', 'in touch|at hand', '保持连接|随手可用')"><span class="slot-in">{{ t("на связи", "in touch", "保持连接") }}</span></span><span class="hero-dot">.</span></span>
           </span>
         </h1>
-        <p class="hero-sub">{{ t("Добавьте свою подписку, выберите сервер и подключайтесь. Состояние соединения, остаток трафика и срок подписки — в одном приложении. Бесплатно, без рекламы и регистрации, на телефоне и компьютере.", "Add your subscription, choose a server and connect. See your connection status, remaining data and subscription expiry in one app. Free, ad-free and without registration, on your phone and computer.", "添加自己的订阅，选择服务器，即可连接。在一个应用中查看连接状态、剩余流量和订阅到期时间。手机与电脑均可使用，免费、无广告，无需注册。") }}</p>
+        <p class="hero-sub">{{ t("mihomo для всех — даже если вы не знаете, что такое YAML. Добавьте подписку из привычного приложения: RainClash сам конвертирует поддерживаемые форматы. Совместимость с Xray, VLESS REALITY и XHTTP — на Android, Windows, macOS и Linux. Бесплатно, без рекламы и регистрации.", "mihomo for everyone, even if you have never edited YAML. Bring a subscription from your usual app: RainClash converts supported formats for you. Xray compatibility, VLESS REALITY and XHTTP on Android, Windows, macOS and Linux. Free, ad-free, no registration.", "人人都能用的 mihomo，无需编辑 YAML。添加常用应用中的订阅，RainClash 自动转换受支持的格式。兼容 Xray、VLESS REALITY 和 XHTTP，支持 Android、Windows、macOS 和 Linux。免费、无广告，无需注册。") }}</p>
         <div class="hero-cta">
           <SiteLink class="btn btn-primary" :to="pagePath(language, 'download')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -69,6 +70,21 @@ const manifesto = computed(() => [
     </div>
 
     <div class="hero-cue" aria-hidden="true"><i></i>{{ t("Листайте", "Scroll", "向下滚动") }}</div>
+  </div>
+</section>
+
+<section class="sec" id="bring-your-subscription" aria-labelledby="bring-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="bring-title">{{ t('Ваша подписка уже подходит? Попробуйте её.', 'Already have a subscription? Bring it along.', '已有订阅？直接试用。') }}</h2>
+      <p class="lede">{{ t('Happ, v2rayNG, v2rayN, Hiddify, INCY, Clash Verge Rev или FlClash — начните с той же ссылки. Встроенный конвертер принимает поддерживаемые Clash YAML, Xray JSON, sing-box JSON и списки ссылок. Для конвертации не нужен сторонний сайт.', 'Happ, v2rayNG, v2rayN, Hiddify, INCY, Clash Verge Rev or FlClash: start with the same URL. The built-in converter accepts supported Clash YAML, Xray JSON, sing-box JSON and link lists. Conversion needs no third-party website.', 'Happ、v2rayNG、v2rayN、Hiddify、INCY、Clash Verge Rev 或 FlClash：先试试原来的 URL。内置转换器支持 Clash YAML、受支持的 Xray JSON、sing-box JSON 和链接列表，无需第三方转换网站。') }}</p>
+    </div>
+    <div class="help-row">
+      <SiteLink class="btn btn-primary" :to="pagePath(language, 'migrate')">{{ t('Перейти со своего клиента', 'Switch from your client', '从其他客户端迁移') }}</SiteLink>
+      <SiteLink class="btn btn-ghost" :to="pagePath(language, 'mihomo')">{{ t('mihomo для всех', 'mihomo for everyone', '人人都能用的 mihomo') }}</SiteLink>
+      <SiteLink class="btn btn-ghost" :to="pagePath(language, 'xray')">{{ t('Совместимость с Xray', 'Xray compatibility', 'Xray 兼容性') }}</SiteLink>
+    </div>
+    <p style="margin-top:24px;color:var(--fg-2)">{{ t('Совместимость зависит от параметров сервера и формата ответа провайдера. Пропуски и потери видны в отчёте импорта.', 'Compatibility depends on server options and the format returned by your provider. Import reports show skipped nodes and conversion losses.', '兼容性取决于服务器参数及服务商返回的格式。导入报告会显示跳过的节点和转换损失。') }}</p>
   </div>
 </section>
 

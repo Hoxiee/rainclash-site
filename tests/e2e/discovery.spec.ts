@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test'
+import { discoveryPages } from '../../shared/site/discovery'
+import { canonicalUrl, normalizeOrigin } from '../../shared/site/seo'
+
+const origin = normalizeOrigin(process.env.NUXT_PUBLIC_SITE_ORIGIN)
+
+test('switching and product pages expose unique, localized content and metadata without JavaScript', async ({ request }) => {
+  for (const language of ['ru', 'en'] as const) {
+    const titles = new Set<string>()
+    for (const page of discoveryPages) {
+      const response = await request.get(`/${language}/${page.key}`)
+      expect(response.status()).toBe(200)
+      const html = await response.text()
+      expect(html).toContain(page.heading[language])
+      expect(html).toContain(page.description[language])
+      expect(html).toContain(`hreflang="${language === 'ru' ? 'en' : 'ru'}"`)
+      expect(html).toContain(`href="${canonicalUrl(origin, `/${language}/${page.key}`)}"`)
+      expect(html).toContain('property="og:title"')
+      expect(html).toContain(`${origin}/assets/img/og-rainclash.png`)
+      expect(html).toContain('name="twitter:card" content="summary_large_image"')
+      const schema = JSON.parse(/<script\b[^>]*type="application\/ld\+json"[^>]*>([^<]*)<\/script>/.exec(html)![1]!)
+      expect(schema['@graph'].find((item: Record<string, string>) => item['@type'] === 'WebPage').url).toBe(canonicalUrl(origin, `/${language}/${page.key}`))
+      titles.add(/<title>([^<]+)<\/title>/.exec(html)![1]!)
+    }
+    expect(titles.size).toBe(discoveryPages.length)
+  }
+})
+
+test('migration links, language switching and page metadata work at desktop and phone widths', async ({ page }) => {
+  const errors: string[] = []
+  const external: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => { if (/hydration/i.test(message.text())) errors.push(message.text()) })
+  page.on('request', request => { if (request.url().startsWith('https://')) external.push(request.url()) })
+  await page.goto('/ru/migrate')
+  await page.locator('main').getByRole('link', { name: 'Как перейти с Happ на RainClash', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Из Happ — в RainClash.')
+  await page.locator('.lang').getByRole('link', { name: 'Переключить на английский' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('From Happ to RainClash.')
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${origin}/en/from-happ/`)
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const route of ['/ru/mihomo', '/en/xray', '/ru/migrate', ...discoveryPages.filter(item => item.key.startsWith('from-')).map(item => `/ru/${item.key}`)]) {
+    await page.goto(route)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  expect(errors).toEqual([])
+  expect(external).toEqual([])
+})

@@ -1,0 +1,383 @@
+import type { ToolLanguage } from './languages.ts'
+import type { DiscoveryKey } from './discovery.ts'
+
+export const discoverySections = {
+  "mihomo": [
+    {
+      "title": {
+        "ru": "Что такое RainClash?",
+        "en": "What is RainClash?"
+      },
+      "body": {
+        "ru": "RainClash — бесплатный прокси-клиент с открытым кодом на базе mihomo (Clash Meta). Он работает на Android, Windows, macOS и Linux. На простом главном экране — кнопка подключения, текущая страна и остаток подписки. Для обычного подключения не нужно писать YAML, знать правила Clash или разбираться в устройстве ядра.",
+        "en": "RainClash is a free, open-source proxy client based on mihomo (Clash Meta) for Android, Windows, macOS and Linux. The simple dashboard shows a connect button, current location and subscription balance. A regular connection needs no YAML editing, Clash rule knowledge or understanding of the core."
+      }
+    },
+    {
+      "title": {
+        "ru": "Подписка из привычного приложения",
+        "en": "Bring the subscription you already use"
+      },
+      "body": {
+        "ru": "Добавьте ссылку или файл. Встроенный конвертер распознаёт Clash YAML, Xray JSON, sing-box JSON и списки ссылок на серверы, в том числе Base64. Подписки, которые вы использовали в Happ, v2rayNG, v2rayN, Hiddify, INCY или Clash Verge Rev, можно попробовать напрямую — без отдельного сайта-конвертера.",
+        "en": "Add a link or file. The built-in converter recognizes Clash YAML, Xray JSON, sing-box JSON and server-link lists, including Base64. Try the subscription you used in Happ, v2rayNG, v2rayN, Hiddify, INCY or Clash Verge Rev directly, without a separate converter website."
+      }
+    },
+    {
+      "title": {
+        "ru": "Простое начало, подробная настройка",
+        "en": "Start simple, configure more when needed"
+      },
+      "body": {
+        "ru": "Выберите сервер и подключитесь. Если понадобится больше контроля, доступны группы прокси, правила маршрутизации, TUN, системный прокси, редактор профилей, привязка сайтов и автомаршрутизация RCX. Панель из виджетов добавляет проверки сервисов, соединения и диагностику.",
+        "en": "Choose a server and connect. Proxy groups, routing rules, TUN, system proxy, a profile editor, site lock and RCX auto routing are available when you need more control. A widget dashboard adds service checks, connections and diagnostics."
+      }
+    },
+    {
+      "title": {
+        "ru": "Это VPN-сервис или приложение?",
+        "en": "Is this a VPN service or an application?"
+      },
+      "body": {
+        "ru": "Это приложение: сервер или подписку вы приносите свои. RainClash не продаёт доступ и не требует своего аккаунта. На Android соединение использует разрешение VPN, на компьютере можно выбрать TUN или системный прокси. Сборки для iOS нет.",
+        "en": "This is an application: bring your own server or subscription. RainClash does not sell access or require a RainClash account. Android uses VPN permission; desktops offer TUN or system proxy. There is no iOS build."
+      }
+    }
+  ],
+  "xray": [
+    {
+      "title": {
+        "ru": "Какое ядро использует RainClash?",
+        "en": "Which core does RainClash use?"
+      },
+      "body": {
+        "ru": "Внутри работает rain-core — поддерживаемое проектом ядро mihomo (Clash Meta) с патчами для совместимости с Xray. Вы получаете правила Clash, группы прокси, DNS и TUN вместе с поддерживаемыми клиентскими возможностями Xray. Полное ядро Xray не встраивается.",
+        "en": "RainClash runs rain-core, the project-maintained mihomo (Clash Meta) engine with Xray compatibility patches. It combines Clash rules, proxy groups, DNS and TUN with supported Xray client features. It does not embed the full Xray engine."
+      }
+    },
+    {
+      "title": {
+        "ru": "VLESS REALITY, Vision и XHTTP",
+        "en": "VLESS REALITY, Vision and XHTTP"
+      },
+      "body": {
+        "ru": "rain-core поддерживает VLESS REALITY и Vision, XHTTP, VLESS Mux.Cool и XUDP, ECH, finalmask и фрагментацию в пределах совместимых параметров. Для REALITY есть проверка ML-DSA-65. Перед подключением проверьте транспорт и параметры вашего сервера по справочнику совместимости.",
+        "en": "rain-core supports VLESS REALITY and Vision, XHTTP, VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation within supported parameter combinations. REALITY includes ML-DSA-65 verification. Check your server transport and options against the compatibility reference before connecting."
+      }
+    },
+    {
+      "title": {
+        "ru": "Встроенная конвертация Xray JSON",
+        "en": "Built-in Xray JSON conversion"
+      },
+      "body": {
+        "ru": "RainClash импортирует поддерживаемые поля Xray JSON, sing-box JSON и ссылок vless://, vmess://, trojan:// и ss:// в конфигурацию rain-core. Не нужно вручную переписывать сервер в Clash YAML. Импорт показывает пропуски и потери; произвольные настройки, серверные роли и вся модель маршрутизации Xray не переносятся целиком.",
+        "en": "RainClash imports supported fields from Xray JSON, sing-box JSON and vless://, vmess://, trojan:// and ss:// links into rain-core configuration. You do not need to rewrite a server as Clash YAML by hand. Import reports skipped nodes and losses; arbitrary settings, server roles and the entire Xray routing model do not transfer in full."
+      }
+    },
+    {
+      "title": {
+        "ru": "Чем подтверждается совместимость?",
+        "en": "What evidence supports compatibility?"
+      },
+      "body": {
+        "ru": "Лаборатория rain-core проверяет цепочку «импорт → разбор и применение ядром → TCP и UDP» с реальными Xray и sing-box серверами. В отчёте от 1 декабря 2026 года — 26 рабочих узлов, 5 отклонённых некорректных ссылок и проверки форматов. Для зачёта нужны ожидаемый HTTP-ответ и UDP echo, а не только ответ на тест задержки. Отчёт относится к указанным версиям и конфигурациям.",
+        "en": "The rain-core lab checks import → core parse and apply → TCP and UDP against real Xray and sing-box servers. The December 1, 2026 report records 26 live nodes, five rejected adversarial links and format assertions. Passing requires the expected HTTP response body and a UDP echo, rather than only a latency response. The report applies to its named versions and configurations."
+      }
+    }
+  ],
+  "migrate": [
+    {
+      "title": {
+        "ru": "Нужно ли менять подписку?",
+        "en": "Do I need a new subscription?"
+      },
+      "body": {
+        "ru": "Часто достаточно прежней ссылки от провайдера. RainClash распознаёт поддерживаемые форматы и конвертирует их внутри приложения. Если сервис выдаёт разные ответы разным клиентам, выберите соответствующий профиль совместимости при импорте. Доступность зависит от формата, возможностей сервера и ограничений провайдера.",
+        "en": "Often you can keep the same provider subscription URL. RainClash recognizes supported formats and converts them inside the app. If a service returns different content to different clients, select the matching compatibility preset during import. Availability depends on the format, server features and provider restrictions."
+      }
+    },
+    {
+      "title": {
+        "ru": "Ссылка, файл или резервная копия?",
+        "en": "A link, a file or a backup?"
+      },
+      "body": {
+        "ru": "Подписка по URL сохраняет связь с источником для обновления серверов. Отдельные ссылки и экспортированный файл подходят для разового переноса; они не заменяют обновляемую подписку. Резервные копии других приложений не равны Xray JSON, sing-box JSON или Clash YAML и не обещают прямого восстановления в RainClash.",
+        "en": "A subscription URL keeps the source available for server updates. Individual share links and exported files work for a one-time transfer; they do not replace an updating subscription. Other applications’ backups are not the same as Xray JSON, sing-box JSON or Clash YAML and are not promised to restore directly in RainClash."
+      }
+    },
+    {
+      "title": {
+        "ru": "Что нужно проверить после перехода?",
+        "en": "What should I check after switching?"
+      },
+      "body": {
+        "ru": "Просмотрите отчёт импорта, выберите сервер и проверьте подключение. Правила, DNS, исключения приложений и маршрутизация могут отличаться от прежнего клиента. Сначала отключите его VPN или системный прокси: одновременно работающие клиенты мешают проверить результат.",
+        "en": "Review the import report, choose a server and test the connection. Rules, DNS, app exclusions and routing can differ from your previous client. Disconnect its VPN or system proxy first: running clients together makes the result harder to verify."
+      }
+    },
+    {
+      "title": {
+        "ru": "А если я использовал ReClash?",
+        "en": "What if I used ReClash?"
+      },
+      "body": {
+        "ru": "RainClash — нынешнее название проекта. RainClash 0.1.0 получил новую identity приложения. Создайте резервную копию в ReClash, установите RainClash отдельно и восстановите её. Старая установка не обновится в RainClash автоматически.",
+        "en": "RainClash is the current project name. RainClash 0.1.0 introduced a new application identity. Create a backup in ReClash, install RainClash separately and restore it. The old installation does not automatically update to RainClash."
+      }
+    }
+  ],
+  "from-happ": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Скопируйте исходную ссылку подписки из личного кабинета сервиса или поддерживаемую ссылку happ://add/. В RainClash есть обработчик таких ссылок; если кнопка в браузере всё ещё открывает Happ, скопируйте ссылку и добавьте её внутри RainClash.",
+        "en": "Copy the original subscription URL from your provider account or a supported happ://add/ link. RainClash can resolve these links; if a browser button still opens Happ, copy the link and add it inside RainClash."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "При необходимости выберите профиль совместимости Happ. Он меняет запрос к провайдеру; встроенная конвертация обрабатывает поддерживаемый ответ. Произвольные зашифрованные форматы Happ не поддерживаются — запросите обычную ссылку подписки.",
+        "en": "Select the Happ compatibility preset if needed. It changes the request sent to your provider; built-in conversion handles supported responses. Arbitrary Happ encrypted formats are not supported: ask for a regular subscription URL."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ],
+  "from-v2rayng": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Скопируйте URL подписки, который использовали в v2rayNG. Для одного сервера можно использовать его ссылку vless://, vmess://, trojan:// или ss://. Не подменяйте ссылку на подписку экспортом одного узла, если хотите получать обновления.",
+        "en": "Copy the subscription URL you used in v2rayNG. For one server, use its vless://, vmess://, trojan:// or ss:// share link. Keep the subscription URL rather than a single-node export if you want server updates."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "При необходимости выберите профиль совместимости v2rayNG. RainClash конвертирует поддерживаемые ссылки и Xray JSON внутри приложения. На Android остановите VPN v2rayNG перед запуском RainClash: одновременно может работать только одна VPN-служба.",
+        "en": "Select the v2rayNG compatibility preset if needed. RainClash converts supported share links and Xray JSON inside the app. On Android, stop the v2rayNG VPN before starting RainClash: only one VPN service can run at a time."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ],
+  "from-v2rayn": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Возьмите URL подписки из настроек источника в v2rayN либо экспортируйте поддерживаемые ссылки серверов. Если у вас Xray JSON, импортируйте его как файл. RainClash принимает поддерживаемые клиентские поля, а не базу данных v2rayN.",
+        "en": "Use the subscription URL from v2rayN’s source settings or export supported server share links. Import an Xray JSON configuration as a file. RainClash accepts supported client fields, rather than the v2rayN database."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "Для VLESS REALITY, Vision и XHTTP сверьте параметры со справочником совместимости. Настройки маршрутизации, DNS и TUN прежнего приложения могут потребовать повторной настройки. Отдельного профиля запроса v2rayN в RainClash нет; сначала используйте обычный импорт.",
+        "en": "For VLESS REALITY, Vision and XHTTP, check the parameters against the compatibility reference. Previous routing, DNS and TUN choices may need to be configured again. RainClash has no dedicated v2rayN request preset; start with regular import."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ],
+  "from-hiddify": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Скопируйте исходный URL подписки из личного кабинета провайдера или сохранённого источника. RainClash может распознать список ссылок, Clash YAML и поддерживаемый sing-box JSON, поэтому сначала попробуйте ту же подписку напрямую.",
+        "en": "Copy the original subscription URL from your provider account or saved source. RainClash can recognize link lists, Clash YAML and supported sing-box JSON, so try the same subscription directly first."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "Если нужен sing-box-ответ, попробуйте профиль совместимости sing-box. Он отправляет User-Agent Karing и не является профилем Hiddify. При жёстком ограничении сервиса на Hiddify запросите у провайдера стандартную подписку. Настройки приложения и его резервная копия не переносятся автоматически.",
+        "en": "If you need a sing-box response, try the sing-box compatibility preset. It sends a Karing User-Agent and is not a Hiddify preset. If your service restricts access to Hiddify, ask your provider for a standard subscription. App preferences and its backup do not migrate automatically."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ],
+  "from-clash": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Используйте прежний URL подписки или экспортированный Clash/mihomo YAML. RainClash работает на том же семействе ядра и принимает Clash YAML без конвертации в другой формат. Эта страница подходит и для перехода с Clash Meta for Android и FlClashX.",
+        "en": "Use your existing subscription URL or exported Clash/mihomo YAML. RainClash uses the same core family and accepts Clash YAML without converting it to another format. This page also covers moving from Clash Meta for Android and FlClashX."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "Для ответа провайдера доступны профили Clash, Clash Meta и FlClashX. Это профили запроса, а не гарантия переноса всех функций клиента. Проверьте локальные пути к rule-providers и proxy-providers, скрипты, DNS и правила: ресурсы с прежнего устройства могут быть недоступны.",
+        "en": "Clash, Clash Meta and FlClashX request presets are available for provider responses. They are request presets, not a promise to transfer every client feature. Review local rule-provider and proxy-provider paths, scripts, DNS and rules: resources on the previous device may be unavailable."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ],
+  "from-incy": [
+    {
+      "title": {
+        "ru": "1. Возьмите ссылку или конфигурацию",
+        "en": "1. Get your link or configuration"
+      },
+      "body": {
+        "ru": "Скопируйте исходный URL подписки или поддерживаемую ссылку incy://add/, incy://import/ либо incy://crypt1/. RainClash разбирает эти варианты внутри приложения. Ссылка на импорт удобнее, чем резервная копия настроек другого клиента.",
+        "en": "Copy the original subscription URL or a supported incy://add/, incy://import/ or incy://crypt1/ link. RainClash resolves these forms inside the app. An import link is more useful than another client’s settings backup."
+      }
+    },
+    {
+      "title": {
+        "ru": "2. Добавьте её в RainClash",
+        "en": "2. Add it to RainClash"
+      },
+      "body": {
+        "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+      }
+    },
+    {
+      "title": {
+        "ru": "3. Проверьте совместимость",
+        "en": "3. Check compatibility"
+      },
+      "body": {
+        "ru": "Выберите профиль совместимости INCY, если провайдер ожидает его заголовки. После импорта проверьте список серверов, остаток подписки и отчёт о пропусках. Поддержка crypt1 не означает поддержку любых будущих вариантов шифрования.",
+        "en": "Select the INCY compatibility preset if your provider expects its headers. After import, check the server list, subscription balance and skipped-node report. Support for crypt1 does not imply support for every future encryption variant."
+      }
+    },
+    {
+      "title": {
+        "ru": "4. Подключитесь и сравните",
+        "en": "4. Connect and compare"
+      },
+      "body": {
+        "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+      }
+    }
+  ]
+} as const satisfies Record<DiscoveryKey, ReadonlyArray<{ title: Record<ToolLanguage, string>, body: Record<ToolLanguage, string> }>>

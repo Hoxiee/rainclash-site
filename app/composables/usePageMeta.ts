@@ -1,36 +1,16 @@
-import { pageLanguages, pagePath, privatePages, sitePages, type Language, type PageKey } from '~~/shared/site/routes'
-import { canonicalUrl, ogImagePath, robotsDirective, siteSummary } from '~~/shared/site/seo'
+import { pageLanguages, pagePath, privatePages, sitePages, type PageKey } from '~~/shared/site/routes'
+import { canonicalUrl, ogImagePath, robotsDirective } from '~~/shared/site/seo'
+import { pageStructuredData } from '~~/shared/site/schema'
 import { portedPages } from '~~/shared/site/content'
 
-function structuredData(origin: string, language: Language, description: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite', '@id': `${origin}/#website`, url: origin, name: 'RainClash', inLanguage: ['ru', 'en', 'zh-CN'],
-      },
-      {
-        '@type': 'SoftwareApplication', '@id': `${origin}/#app`, name: 'RainClash', description, inLanguage: language,
-        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows, macOS, Linux, Android',
-        url: canonicalUrl(origin, `/${language}`), downloadUrl: canonicalUrl(origin, `/${language}/download`),
-        image: `${origin}${ogImagePath}`, license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-        codeRepository: 'https://github.com/Hoxiee/RainClash', sameAs: ['https://github.com/Hoxiee/RainClash'],
-        featureList: ['VLESS REALITY', 'XHTTP', 'Xray JSON import', 'sing-box JSON import', 'Rule routing', 'Provider integration'],
-        softwareRequirements: 'A user-supplied proxy server or subscription',
-        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      },
-    ],
-  }
-}
-
-export function usePageMeta(page: PageKey) {
+export function usePageMeta(page: PageKey, metadata?: { title: Record<string, string>, description: Record<string, string> }) {
   const { language, t } = useText()
   const config = useRuntimeConfig()
   const title = computed(() => {
     const names = sitePages.find(item => item.key === page)!.title as Record<string, string>
     return names[language.value] ?? names.en!
   })
-  const entry = page in portedPages ? portedPages[page as keyof typeof portedPages] : undefined
+  const entry = metadata ?? (page in portedPages ? portedPages[page as keyof typeof portedPages] : undefined)
   const localized = (field: 'title' | 'description') => entry ? ((entry[field] as Record<string, string>)[language.value] ?? entry[field].en) : undefined
   const content = entry
   useSeoMeta({
@@ -44,7 +24,7 @@ export function usePageMeta(page: PageKey) {
       ogImage: () => `${config.public.siteOrigin}${ogImagePath}`,
       ogImageWidth: 1200,
       ogImageHeight: 630,
-      ogImageAlt: () => t('RainClash — панель управления подключением', 'RainClash — the connection dashboard', 'RainClash — 连接仪表盘'),
+      ogImageAlt: () => t('RainClash — mihomo для всех, совместимость с Xray', 'RainClash — mihomo for everyone, Xray compatibility', 'RainClash — 人人都能用的 mihomo，兼容 Xray'),
       ogSiteName: 'RainClash',
       ogType: 'website',
       twitterCard: 'summary_large_image',
@@ -62,7 +42,7 @@ export function usePageMeta(page: PageKey) {
       ...pageLanguages(page).map(lang => ({ rel: 'alternate' as const, type: 'text/html', hreflang: lang, href: canonicalUrl(config.public.siteOrigin, pagePath(lang, page)) })),
       { rel: 'alternate' as const, type: 'text/html', hreflang: 'x-default', href: canonicalUrl(config.public.siteOrigin, pagePath('en', page)) },
     ],
-    script: page === 'index' ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(structuredData(config.public.siteOrigin, language.value, siteSummary[language.value])) }] : [],
+    script: privatePages.includes(page) ? [] : [{ key: 'page-schema', type: 'application/ld+json', innerHTML: JSON.stringify(pageStructuredData(config.public.siteOrigin, language.value, page, localized('title') ?? title.value, localized('description') ?? title.value)).replace(/</g, '\\u003c') }],
   }))
   return { title }
 }

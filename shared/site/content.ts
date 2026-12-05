@@ -50,16 +50,16 @@ export const portedPages = {
       "zh-CN": "下载 RainClash：Android、Windows、macOS 和 Linux"
     },
     "description": {
-      "ru": "Сборки RainClash для Windows, macOS, Linux и Android: живой список файлов последнего релиза, проверка SHA256 и сборка из исходников.",
-      "en": "RainClash builds for Windows, macOS, Linux and Android: the latest release files, SHA256 verification and building from source.",
+      "ru": "Скачайте бесплатный mihomo-клиент RainClash: APK для Android, Windows x64/ARM64, macOS и Linux. Совместимость с Xray и встроенная конвертация подписок.",
+      "en": "Download the free RainClash mihomo client: Android APK, Windows x64/ARM64, macOS and Linux. Xray compatibility and built-in subscription conversion.",
       "zh-CN": "适用于 Windows、macOS、Linux 和 Android 的 RainClash 构建：最新发行版文件的实时列表、SHA256 校验，以及从源码构建。"
     }
   },
   "index": {
     "title": {
-      "ru": "RainClash — VLESS REALITY, XHTTP и ядро rain-core",
-      "en": "RainClash — VLESS REALITY, XHTTP and rain-core",
-      "zh-CN": "RainClash — VLESS REALITY、XHTTP 与 rain-core"
+      "ru": "RainClash — mihomo для всех, совместимость с Xray",
+      "en": "RainClash — mihomo for everyone, Xray compatibility",
+      "zh-CN": "RainClash — 人人都能用的 mihomo，兼容 Xray"
     },
     "description": siteSummary
   },

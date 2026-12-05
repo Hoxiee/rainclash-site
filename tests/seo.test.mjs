@@ -44,3 +44,44 @@ test('canonical origins reject accidental paths, credentials and non-web schemes
     assert.throws(() => normalizeOrigin(value))
   }
 })
+
+test('discovery pages enter the sitemap and AI source index without exceeding host header limits', async t => {
+  const { discoveryPages } = await import('../shared/site/discovery.ts')
+  const { prerenderRoutes, pageLanguages, pagePath } = await import('../shared/site/routes.ts')
+  const { neutralRedirect } = await import('../shared/site/negotiate.ts')
+  const output = await mkdtemp(join(tmpdir(), 'rainclash-discovery-'))
+  t.after(() => rm(output, { recursive: true, force: true }))
+  await writeStaticFiles(output, origin)
+  const sitemap = await readFile(join(output, 'sitemap.xml'), 'utf8')
+  const llms = await readFile(join(output, 'llms.txt'), 'utf8')
+  const headers = await readFile(join(output, '_headers'), 'utf8')
+  assert.ok(headers.split('\n').filter(line => line.startsWith('/')).length <= 100)
+  for (const page of discoveryPages) {
+    assert.deepEqual(pageLanguages(page.key), ['ru', 'en'])
+    for (const language of ['ru', 'en']) {
+      const path = pagePath(language, page.key)
+      assert.ok(prerenderRoutes.includes(path))
+      assert.ok(sitemap.includes(`<loc>${canonicalUrl(origin, path)}</loc>`))
+    }
+    assert.ok(llms.includes(canonicalUrl(origin, pagePath('en', page.key))))
+    assert.equal(neutralRedirect(new Request(`${origin}/${page.key}`, { headers: { 'Accept-Language': 'ru' } })).headers.get('Location'), `/ru/${page.key}`)
+  }
+})
+
+test('structured data connects the current page to the application and uses the configured origin', async () => {
+  const { pageStructuredData } = await import('../shared/site/schema.ts')
+  const data = pageStructuredData(origin, 'ru', 'from-happ', 'Из Happ — в RainClash', 'Перенос подписки')
+  const graph = data['@graph']
+  const webpage = graph.find(item => item['@type'] === 'WebPage')
+  assert.equal(webpage.url, `${origin}/ru/from-happ/`)
+  assert.equal(webpage.inLanguage, 'ru')
+  assert.equal(webpage.about['@id'], `${origin}/#app`)
+  const { applicationStructuredData } = await import('../shared/site/application.ts')
+  const app = applicationStructuredData(origin, 'ru')
+  assert.equal(app.name, 'RainClash')
+  assert.equal(app.offers.price, '0')
+  assert.ok(app.featureList.includes('Built-in subscription conversion'))
+  const breadcrumbs = graph.find(item => item['@type'] === 'BreadcrumbList')
+  assert.equal(breadcrumbs.itemListElement[1].item, webpage.url)
+  assert.ok(!JSON.stringify(data).includes('rainclash.app'))
+})
