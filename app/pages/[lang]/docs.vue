@@ -12,6 +12,12 @@ const t = (ru: string, en: string, zh?: string) => docText(language, ru, en, zh)
 const pageKey = (route: RouteLocationNormalizedLoaded) => `${docLanguageFromPath(route.path)}/docs/${docSlugFromPath(route.path)}`
 const navOpen = ref(false)
 const search = useTemplateRef<{ open: () => void }>('search')
+const searchRequested = ref(false)
+
+function openSearch() {
+  searchRequested.value = true
+  search.value?.open()
+}
 
 function typing(target: EventTarget | null) {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
@@ -22,7 +28,7 @@ function shortcut(event: KeyboardEvent) {
   if (combo || (event.key === '/' && !event.ctrlKey && !event.metaKey && !typing(event.target))) {
     event.preventDefault()
     navOpen.value = false
-    search.value?.open()
+    openSearch()
   } else if (event.key === 'Escape' && navOpen.value) {
     navOpen.value = false
   }
@@ -44,7 +50,7 @@ onBeforeUnmount(() => {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
         <span class="hb-bar-where"><span>{{ section?.title[language] ?? t('Документация', 'Documentation', '文档') }}</span><b>{{ page?.titles[language] }}</b></span>
       </button>
-      <button class="hb-bar-search" type="button" :aria-label="t('Поиск по документации', 'Search documentation', '搜索文档')" @click="search?.open()">
+      <button class="hb-bar-search" type="button" :aria-label="t('Поиск по документации', 'Search documentation', '搜索文档')" @click="openSearch">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
       </button>
     </div>
@@ -52,10 +58,10 @@ onBeforeUnmount(() => {
 
     <div class="hb-shell">
       <aside id="hb-side" class="hb-side" :class="{ 'is-open': navOpen }">
-        <DocsNav :language="language" :slug="slug" :open="navOpen" @search="search?.open()" @navigate="navOpen = false" />
+        <DocsNav :language="language" :slug="slug" :open="navOpen" @search="openSearch" @navigate="navOpen = false" />
       </aside>
       <NuxtPage :page-key="pageKey" />
     </div>
-    <DocsSearch ref="search" :language="language" />
+    <LazyDocsSearch v-if="searchRequested" ref="search" :language="language" />
   </div>
 </template>

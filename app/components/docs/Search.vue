@@ -39,6 +39,7 @@ function open() {
   void load()
 }
 defineExpose({ open })
+onMounted(open)
 
 const terms = computed(() => normalize(query.value.trim()).split(/\s+/).filter(Boolean))
 const results = computed(() => {
