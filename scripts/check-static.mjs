@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { normalizeOrigin, ogImagePath } from '../shared/site/seo.ts'
+import { indexNowKey } from '../shared/site/indexnow.ts'
 import { prerenderRoutes } from '../shared/site/routes.ts'
 
 const output = resolve('.output/public')
@@ -67,6 +68,7 @@ else assert.ok(!sitemap.includes('<loc>'), 'A noindex build must not advertise U
 for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) assert.ok(match[1].startsWith(origin + '/'), 'Sitemap uses another origin')
 const robots = await readFile(resolve(output, 'robots.txt'), 'utf8')
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt uses another sitemap origin')
+assert.equal((await readFile(resolve(output, `${indexNowKey}.txt`), 'utf8')).trim(), indexNowKey, 'IndexNow key file is missing or wrong')
 const llms = await readFile(resolve(output, 'llms.txt'), 'utf8')
 assert.ok(llms.includes(`[Website](${origin}/en/)`), 'llms.txt uses another origin')
 assert.ok(llms.includes('tool/rain_lab/RESULTS.md'), 'llms.txt lacks lab evidence')

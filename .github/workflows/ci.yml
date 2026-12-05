@@ -83,6 +83,9 @@ jobs:
           npx --no-install wrangler pages deploy --project-name rainclash --branch main --commit-hash "$GITHUB_SHA"
       - name: Verify production
         run: node scripts/check-deployment.mjs "$NUXT_PUBLIC_SITE_ORIGIN"
+      - name: Submit URLs to IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs "$NUXT_PUBLIC_SITE_ORIGIN"
       - name: Publish deployment summary
         run: |
           {

@@ -1,9 +1,9 @@
 export const ogImagePath = '/assets/img/og-rainclash.png'
 
 export const siteSummary = {
-  "ru": "mihomo для всех: бесплатный клиент для Android, Windows, macOS и Linux. Совместимость с Xray, VLESS REALITY, XHTTP и встроенная конвертация подписок.",
-  "en": "mihomo for everyone: a free client for Android, Windows, macOS and Linux. Xray compatibility, VLESS REALITY, XHTTP and built-in subscription conversion.",
-  "zh-CN": "人人都能用的 mihomo 客户端，支持 Android、Windows、macOS 和 Linux。免费开源，兼容 Xray、VLESS REALITY 和 XHTTP，内置订阅转换。"
+  "ru": "mihomo для всех: бесплатный прокси-клиент для Android, Windows, macOS и Linux. Совместимость с Xray, VLESS REALITY, XHTTP и встроенная конвертация подписок.",
+  "en": "mihomo for everyone: a free proxy client for Android, Windows, macOS and Linux. Xray compatibility, VLESS REALITY, XHTTP and built-in subscription conversion.",
+  "zh-CN": "人人都能用的 mihomo 代理客户端：免费开源，支持 Android、Windows、macOS 和 Linux，兼容 Xray、VLESS REALITY 和 XHTTP，内置订阅转换。"
 } as const
 
 // Cloudflare Pages answers every directory page with a 308 to its trailing-slash URL, so that URL is the canonical one.

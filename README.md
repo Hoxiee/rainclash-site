@@ -53,6 +53,8 @@ configuration support or that a core test establishes platform VPN behavior.
 The build prerenders readable HTML and emits canonical URLs, language alternates,
 software structured data, sitemap.xml, robots.txt and llms.txt. The latter is a small
 source index for agents, not a ranking guarantee. No analytics or visitor tracking is added.
+Production deploys submit the sitemap URLs to IndexNow; the key from `shared/site/indexnow.ts`
+is served at `/<key>.txt` and is public by design.
 
 Build-time settings (also listed in .env.example):
 
