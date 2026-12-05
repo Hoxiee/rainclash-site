@@ -77,12 +77,12 @@ export const discoverySections = {
     },
     {
       "title": {
-        "ru": "Чем подтверждается совместимость?",
-        "en": "What evidence supports compatibility?"
+        "ru": "Совместимость, которую можно проверить",
+        "en": "Compatibility you can verify"
       },
       "body": {
-        "ru": "Лаборатория rain-core проверяет цепочку «импорт → разбор и применение ядром → TCP и UDP» с реальными Xray и sing-box серверами. В отчёте от 1 декабря 2026 года — 26 рабочих узлов, 5 отклонённых некорректных ссылок и проверки форматов. Для зачёта нужны ожидаемый HTTP-ответ и UDP echo, а не только ответ на тест задержки. Отчёт относится к указанным версиям и конфигурациям.",
-        "en": "The rain-core lab checks import → core parse and apply → TCP and UDP against real Xray and sing-box servers. The December 1, 2026 report records 26 live nodes, five rejected adversarial links and format assertions. Passing requires the expected HTTP response body and a UDP echo, rather than only a latency response. The report applies to its named versions and configurations."
+        "ru": "Мы проверяем заявления о совместимости с обычными серверами Xray и sing-box и публикуем результаты вместе с ограничениями. Аудит лаборатории обнаружил ошибку импорта AnyTLS: TCP шёл через прокси, а UDP мог уходить напрямую. Ошибка исправлена, как и четыре строки отчёта, проверявшие другой узел. В прогоне от 5 декабря 2026 года прошли 26 рабочих сценариев и 26 отрицательных контролей: если после поломки выбранного узла TCP или UDP продолжают работать, проверка падает. Это короткий обмен через loopback; версии серверов и границы покрытия указаны в отчёте.",
+        "en": "We test compatibility claims against stock Xray and sing-box servers and publish the results and limits. Auditing the lab exposed an AnyTLS import bug: TCP used the proxy while UDP could go direct. We fixed it and corrected four report rows that had tested a different node. The December 5, 2026 run passed 26 live cases and 26 blocked-peer controls: if TCP or UDP still works after breaking the selected node, the check fails. These are short loopback exchanges; the report states peer versions and coverage limits."
       }
     }
   ],
