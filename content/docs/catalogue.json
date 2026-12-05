@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "be51f2faae41dc48152b6f7c2c8a7eba8ebdb779"
+    "commit": "88400a0ce9486b7396c678ee64f199fc47624f3a"
   },
   "languages": [
     "ru",
@@ -172,7 +172,7 @@
         "zh-CN": "RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理客户端。它搭载 rain-core，即具备客户端 Xray 兼容性和可复现互操作测试的 mihomo（Clash Meta）补丁内核。"
       },
       "minutes": {
-        "ru": 5,
+        "ru": 6,
         "en": 6,
         "zh-CN": 3
       }
