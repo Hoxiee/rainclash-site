@@ -38,5 +38,5 @@ export function glyphSvg(band: Band) {
   const colors = markColors(band)
   const stops = colors.map(([top, bottom], i) => `<linearGradient id="g${i}" gradientUnits="userSpaceOnUse" x1="0" y1="-184" x2="0" y2="184"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`)
   const paths = bars.map((d, i) => `<path d="${d}" stroke="url(#g${i})"/>`)
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-166 -166 332 332"><defs>${stops.join('')}</defs><g transform="translate(4 0) rotate(-20)" fill="none" stroke-width="62.1" stroke-linecap="round">${paths.join('')}</g></svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-166 -166 332 332"><defs><radialGradient id="tile" cx="0.9" cy="0.15" r="1"><stop offset="0" stop-color="#302243"/><stop offset="0.65" stop-color="#0c0b15"/></radialGradient>${stops.join('')}</defs><rect x="-166" y="-166" width="332" height="332" fill="url(#tile)"/><g transform="scale(0.74)"><g transform="translate(4 0) rotate(-20)" fill="none" stroke-width="62.1" stroke-linecap="round">${paths.join('')}</g></g></svg>`
 }

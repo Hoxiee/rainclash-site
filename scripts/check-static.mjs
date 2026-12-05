@@ -29,6 +29,8 @@ for (const route of routes) {
   const privateRoute = /\/(mock-subs|motion)(?:\/|$)/.test(route)
   assert.ok(robots?.includes(!indexable || privateRoute ? 'noindex' : 'index, follow'), `${route} has incorrect indexing directives`)
   assert.match(html, /<meta\b[^>]*name="description"[^>]*content="[^"]+"/, `${route} lacks a description`)
+  assert.match(html, /<link\b[^>]*rel="icon"[^>]*type="image\/svg\+xml"[^>]*href="\/favicon-tile\.svg"/, `${route} lacks the tiled svg favicon`)
+  assert.match(html, /<link\b[^>]*rel="icon"[^>]*type="image\/png"[^>]*href="\/favicon-192\.png"/, `${route} lacks a crawler-readable favicon`)
   for (const tag of html.matchAll(/<link\b[^>]*rel="alternate"[^>]*>/g)) {
     const href = /href="([^"]+)"/.exec(tag[0])?.[1]
     assert.ok(href?.startsWith(origin + '/'), `${route} has an alternate on another origin`)
@@ -51,7 +53,7 @@ for (const route of routes) {
   assert.ok(bytes <= 120 * 1024, `${route} exceeds its 120 KiB initial JavaScript budget`)
   largest = Math.max(largest, bytes)
 }
-for (const file of ['_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'llms.txt', '404.html']) {
+for (const file of ['_headers', '_redirects', 'robots.txt', 'sitemap.xml', 'llms.txt', '404.html', 'favicon-tile.svg', 'favicon-192.png', 'favicon.ico']) {
   assert.ok((await stat(resolve(output, file))).size, `Missing static host artifact: ${file}`)
 }
 const sitemap = await readFile(resolve(output, 'sitemap.xml'), 'utf8')

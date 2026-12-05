@@ -54,9 +54,9 @@ export function createTheme(scope, M) {
       localStorage.setItem(KEY + '-ui', [t.l.toFixed(4), t.c.toFixed(4), (((h % 360) + 360) % 360).toFixed(2)].join(' '));
     } catch (_) {}
     meta()?.setAttribute('content', '#' + v);
-    // the tab icon is the glyph in the same colours; the default stays the static file
+    // the tab icon is the tile in the same colours; the default stays the static tile
     const icon = document.querySelector('link[rel="icon"]');
-    if (icon) icon.setAttribute('href', v === DEFAULT ? '/favicon.svg' : 'data:image/svg+xml,' + encodeURIComponent(glyphSvg({ l: t.l, c: t.c, h: t.h })));
+    if (icon) icon.setAttribute('href', v === DEFAULT ? '/favicon-tile.svg' : 'data:image/svg+xml,' + encodeURIComponent(glyphSvg({ l: t.l, c: t.c, h: t.h })));
     window.dispatchEvent(new CustomEvent('brandchange', { detail: { hex: v } }));
     return true;
   }

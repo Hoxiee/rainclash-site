@@ -17,7 +17,8 @@
     "docs:test": "node --test tests/docs-engine.test.mjs",
     "builder:test": "node --test tests/builder.test.mjs",
     "mocks:test": "node --test tests/mocks.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "favicon": "node scripts/favicon.mjs"
   },
   "dependencies": {
     "nuxt": "4.6.2",

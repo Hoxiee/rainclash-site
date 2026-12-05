@@ -58,7 +58,11 @@ export default defineNuxtConfig({
     head: {
       title: 'RainClash',
       meta: [...verification, { name: 'theme-color', content: '#B9ACFF' }, { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      // Google paints transparent icons white and also fetches the SVG, so both links are opaque tiles.
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: '/favicon-tile.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192.png' },
+      ],
       script: [{ innerHTML: bootScript, tagPriority: 'critical' }],
     },
   },
