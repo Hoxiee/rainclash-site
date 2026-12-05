@@ -12,6 +12,7 @@ export function applicationStructuredData(origin: string, language: Language) {
     softwareHelp: { '@type': 'CreativeWork', url: canonicalUrl(origin, pagePath(language, 'start')) },
     image: `${origin}${ogImagePath}`, license: 'https://www.gnu.org/licenses/gpl-3.0.html',
     codeRepository: 'https://github.com/Hoxiee/RainClash', sameAs: ['https://github.com/Hoxiee/RainClash'],
+    isBasedOn: 'https://github.com/Hoxiee/rain-core',
     featureList: ['Simple connection dashboard', 'Built-in subscription conversion', 'VLESS REALITY', 'Vision', 'XHTTP', 'Xray JSON import', 'sing-box JSON import', 'Clash YAML import', 'Rule routing'],
     softwareRequirements: 'A user-supplied proxy server or subscription',
     isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

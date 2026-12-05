@@ -47,6 +47,7 @@ const migrations = discoveryPages.filter(item => item.key.startsWith('from-'))
           <li><SiteLink :to="pagePath(language, 'xray')">{{ t('Совместимость с Xray и встроенный импорт', 'Xray compatibility and built-in import') }}</SiteLink></li>
           <li><SiteLink :to="pagePath(language, 'migrate')">{{ t('Как перенести подписку', 'How to move your subscription') }}</SiteLink></li>
           <li><SiteLink :to="docPath(language, 'compatibility')">{{ t('Таблица совместимости и ограничения', 'Compatibility matrix and limits') }}</SiteLink></li>
+          <li><SiteLink to="https://github.com/Hoxiee/rain-core">{{ t('Исходники и патчи rain-core', 'rain-core sources and patches') }}</SiteLink></li>
           <li><SiteLink to="https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md">{{ t('Результаты лаборатории rain-core', 'rain-core laboratory results') }}</SiteLink></li>
           <li><SiteLink :to="pagePath(language, 'start') + '#faq-trouble'">{{ t('Если не подключается', 'Connection troubleshooting') }}</SiteLink></li>
         </ul>

@@ -84,6 +84,16 @@ export const discoverySections = {
         "ru": "Мы проверяем заявления о совместимости с обычными серверами Xray и sing-box и публикуем результаты вместе с ограничениями. Аудит лаборатории обнаружил ошибку импорта AnyTLS: TCP шёл через прокси, а UDP мог уходить напрямую. Ошибка исправлена, как и четыре строки отчёта, проверявшие другой узел. В прогоне от 5 декабря 2026 года прошли 26 рабочих сценариев и 26 отрицательных контролей: если после поломки выбранного узла TCP или UDP продолжают работать, проверка падает. Это короткий обмен через loopback; версии серверов и границы покрытия указаны в отчёте.",
         "en": "We test compatibility claims against stock Xray and sing-box servers and publish the results and limits. Auditing the lab exposed an AnyTLS import bug: TCP used the proxy while UDP could go direct. We fixed it and corrected four report rows that had tested a different node. The December 5, 2026 run passed 26 live cases and 26 blocked-peer controls: if TCP or UDP still works after breaking the selected node, the check fails. These are short loopback exchanges; the report states peer versions and coverage limits."
       }
+    },
+    {
+      "title": {
+        "ru": "Как обновляется rain-core?",
+        "en": "How is rain-core updated?"
+      },
+      "body": {
+        "ru": "rain-core — открытая серия патчей на закреплённой версии mihomo. Когда mihomo выпускает новую версию, проект переносит патчи, собирает ядро и прогоняет тесты; обновление обычно выходит за 1–3 дня. Исходники, профили и история патчей открыты в репозитории Hoxiee/rain-core.",
+        "en": "rain-core is an open patch series on a pinned mihomo release. When mihomo publishes a new release, the project rebases the patches, builds the core and runs its tests; the update usually ships within 1–3 days. Sources, profiles and patch history are public in the Hoxiee/rain-core repository."
+      }
     }
   ],
   "migrate": [
