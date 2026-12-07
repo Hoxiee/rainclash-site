@@ -252,41 +252,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Возьмите URL подписки из настроек источника в v2rayN либо экспортируйте поддерживаемые ссылки серверов. Если у вас Xray JSON, импортируйте его как файл. RainClash принимает поддерживаемые клиентские поля, а не базу данных v2rayN.",
-        "en": "Use the subscription URL from v2rayN’s source settings or export supported server share links. Import an Xray JSON configuration as a file. RainClash accepts supported client fields, rather than the v2rayN database."
+        "en": "Use the subscription URL from v2rayN’s source settings or export supported server share links. Import an Xray JSON configuration as a file. RainClash accepts supported client fields, rather than the v2rayN database.",
+        "zh-CN": "从 v2rayN 的来源设置中取得订阅 URL，或导出受支持的服务器分享链接。如果有 Xray JSON，请作为文件导入。RainClash 接受受支持的客户端字段，而不是 v2rayN 数据库。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "Для VLESS REALITY, Vision и XHTTP сверьте параметры со справочником совместимости. Настройки маршрутизации, DNS и TUN прежнего приложения могут потребовать повторной настройки. Отдельного профиля запроса v2rayN в RainClash нет; сначала используйте обычный импорт.",
-        "en": "For VLESS REALITY, Vision and XHTTP, check the parameters against the compatibility reference. Previous routing, DNS and TUN choices may need to be configured again. RainClash has no dedicated v2rayN request preset; start with regular import."
+        "en": "For VLESS REALITY, Vision and XHTTP, check the parameters against the compatibility reference. Previous routing, DNS and TUN choices may need to be configured again. RainClash has no dedicated v2rayN request preset; start with regular import.",
+        "zh-CN": "对于 VLESS REALITY、Vision 和 XHTTP，请对照兼容性参考检查参数。原应用的路由、DNS 和 TUN 设置可能需要重新配置。RainClash 没有专门的 v2rayN 请求预设；请先使用普通导入。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ],
@@ -394,41 +402,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Скопируйте исходный URL подписки или поддерживаемую ссылку incy://add/, incy://import/ либо incy://crypt1/. RainClash разбирает эти варианты внутри приложения. Ссылка на импорт удобнее, чем резервная копия настроек другого клиента.",
-        "en": "Copy the original subscription URL or a supported incy://add/, incy://import/ or incy://crypt1/ link. RainClash resolves these forms inside the app. An import link is more useful than another client’s settings backup."
+        "en": "Copy the original subscription URL or a supported incy://add/, incy://import/ or incy://crypt1/ link. RainClash resolves these forms inside the app. An import link is more useful than another client’s settings backup.",
+        "zh-CN": "复制原始订阅 URL，或受支持的 incy://add/、incy://import/ 或 incy://crypt1/ 链接。RainClash 会在应用内解析这些形式。导入链接比另一个客户端的设置备份更方便。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "Выберите профиль совместимости INCY, если провайдер ожидает его заголовки. После импорта проверьте список серверов, остаток подписки и отчёт о пропусках. Поддержка crypt1 не означает поддержку любых будущих вариантов шифрования.",
-        "en": "Select the INCY compatibility preset if your provider expects its headers. After import, check the server list, subscription balance and skipped-node report. Support for crypt1 does not imply support for every future encryption variant."
+        "en": "Select the INCY compatibility preset if your provider expects its headers. After import, check the server list, subscription balance and skipped-node report. Support for crypt1 does not imply support for every future encryption variant.",
+        "zh-CN": "如果服务商需要 INCY 的请求头，请选择 INCY 兼容性预设。导入后检查服务器列表、订阅余额和跳过节点报告。支持 crypt1 并不意味着支持未来的所有加密变体。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ]

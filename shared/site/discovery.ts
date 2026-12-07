@@ -97,15 +97,18 @@ export const discoveryPages = [
     "key": "from-v2rayn",
     "title": {
       "ru": "Как перейти с v2rayN на RainClash",
-      "en": "Switch from v2rayN to RainClash"
+      "en": "Switch from v2rayN to RainClash",
+      "zh-CN": "如何从 v2rayN 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с v2rayN на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from v2rayN to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from v2rayN to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 v2rayN 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из v2rayN — в RainClash.",
-      "en": "From v2rayN to RainClash."
+      "en": "From v2rayN to RainClash.",
+      "zh-CN": "从 v2rayN 到 RainClash。"
     }
   },
   {
@@ -148,15 +151,18 @@ export const discoveryPages = [
     "key": "from-incy",
     "title": {
       "ru": "Как перейти с INCY на RainClash",
-      "en": "Switch from INCY to RainClash"
+      "en": "Switch from INCY to RainClash",
+      "zh-CN": "如何从 INCY 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с INCY на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from INCY to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from INCY to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 INCY 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из INCY — в RainClash.",
-      "en": "From INCY to RainClash."
+      "en": "From INCY to RainClash.",
+      "zh-CN": "从 INCY 到 RainClash。"
     }
   }
 ] as const satisfies readonly DiscoveryPage[]
