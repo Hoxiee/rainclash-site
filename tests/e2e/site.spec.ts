@@ -131,3 +131,13 @@ test('public copy and provider tools match the current application', async ({ re
     expect(reference).not.toContain('id="h-flclashx-hex"')
   }
 })
+
+test('every FAQ item shows its expand control', async ({ page }) => {
+  await page.goto('/ru/start')
+  const buttons = page.locator('#faq .acc-btn')
+  const count = await buttons.count()
+  expect(count).toBeGreaterThan(0)
+  for (let index = 0; index < count; index += 1) {
+    await expect(buttons.nth(index).locator('.pm')).toHaveCount(1)
+  }
+})
