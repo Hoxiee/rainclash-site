@@ -202,41 +202,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Скопируйте URL подписки, который использовали в v2rayNG. Для одного сервера можно использовать его ссылку vless://, vmess://, trojan:// или ss://. Не подменяйте ссылку на подписку экспортом одного узла, если хотите получать обновления.",
-        "en": "Copy the subscription URL you used in v2rayNG. For one server, use its vless://, vmess://, trojan:// or ss:// share link. Keep the subscription URL rather than a single-node export if you want server updates."
+        "en": "Copy the subscription URL you used in v2rayNG. For one server, use its vless://, vmess://, trojan:// or ss:// share link. Keep the subscription URL rather than a single-node export if you want server updates.",
+        "zh-CN": "复制你在 v2rayNG 中使用的订阅 URL。单个服务器可以使用它的 vless://、vmess://、trojan:// 或 ss:// 分享链接。如果希望继续接收服务器更新，请保留订阅 URL，不要只导出单个节点。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "При необходимости выберите профиль совместимости v2rayNG. RainClash конвертирует поддерживаемые ссылки и Xray JSON внутри приложения. На Android остановите VPN v2rayNG перед запуском RainClash: одновременно может работать только одна VPN-служба.",
-        "en": "Select the v2rayNG compatibility preset if needed. RainClash converts supported share links and Xray JSON inside the app. On Android, stop the v2rayNG VPN before starting RainClash: only one VPN service can run at a time."
+        "en": "Select the v2rayNG compatibility preset if needed. RainClash converts supported share links and Xray JSON inside the app. On Android, stop the v2rayNG VPN before starting RainClash: only one VPN service can run at a time.",
+        "zh-CN": "如有需要，选择 v2rayNG 兼容性预设。RainClash 会在应用内转换受支持的分享链接和 Xray JSON。在 Android 上，启动 RainClash 前先停止 v2rayNG 的 VPN：同一时间只能运行一个 VPN 服务。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ],
@@ -286,41 +294,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Скопируйте исходный URL подписки из личного кабинета провайдера или сохранённого источника. RainClash может распознать список ссылок, Clash YAML и поддерживаемый sing-box JSON, поэтому сначала попробуйте ту же подписку напрямую.",
-        "en": "Copy the original subscription URL from your provider account or saved source. RainClash can recognize link lists, Clash YAML and supported sing-box JSON, so try the same subscription directly first."
+        "en": "Copy the original subscription URL from your provider account or saved source. RainClash can recognize link lists, Clash YAML and supported sing-box JSON, so try the same subscription directly first.",
+        "zh-CN": "从服务商用户中心或保存的来源复制原始订阅 URL。RainClash 可以识别链接列表、Clash YAML 和受支持的 sing-box JSON，所以先直接试用同一份订阅。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "Если нужен sing-box-ответ, попробуйте профиль совместимости sing-box. Он отправляет User-Agent Karing и не является профилем Hiddify. При жёстком ограничении сервиса на Hiddify запросите у провайдера стандартную подписку. Настройки приложения и его резервная копия не переносятся автоматически.",
-        "en": "If you need a sing-box response, try the sing-box compatibility preset. It sends a Karing User-Agent and is not a Hiddify preset. If your service restricts access to Hiddify, ask your provider for a standard subscription. App preferences and its backup do not migrate automatically."
+        "en": "If you need a sing-box response, try the sing-box compatibility preset. It sends a Karing User-Agent and is not a Hiddify preset. If your service restricts access to Hiddify, ask your provider for a standard subscription. App preferences and its backup do not migrate automatically.",
+        "zh-CN": "如果需要 sing-box 响应，请尝试 sing-box 兼容性预设。它会发送 Karing User-Agent，并不是 Hiddify 预设。如果服务商严格限制 Hiddify，请向服务商索取标准订阅。应用设置和备份不会自动迁移。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ],

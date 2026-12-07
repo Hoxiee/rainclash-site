@@ -79,15 +79,18 @@ export const discoveryPages = [
     "key": "from-v2rayng",
     "title": {
       "ru": "Как перейти с v2rayNG на RainClash",
-      "en": "Switch from v2rayNG to RainClash"
+      "en": "Switch from v2rayNG to RainClash",
+      "zh-CN": "如何从 v2rayNG 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с v2rayNG на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from v2rayNG to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from v2rayNG to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 v2rayNG 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из v2rayNG — в RainClash.",
-      "en": "From v2rayNG to RainClash."
+      "en": "From v2rayNG to RainClash.",
+      "zh-CN": "从 v2rayNG 到 RainClash。"
     }
   },
   {
@@ -109,15 +112,18 @@ export const discoveryPages = [
     "key": "from-hiddify",
     "title": {
       "ru": "Как перейти с Hiddify на RainClash",
-      "en": "Switch from Hiddify to RainClash"
+      "en": "Switch from Hiddify to RainClash",
+      "zh-CN": "如何从 Hiddify 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с Hiddify на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from Hiddify to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from Hiddify to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 Hiddify 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из Hiddify — в RainClash.",
-      "en": "From Hiddify to RainClash."
+      "en": "From Hiddify to RainClash.",
+      "zh-CN": "从 Hiddify 到 RainClash。"
     }
   },
   {

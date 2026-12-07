@@ -40,6 +40,8 @@ test('the Chinese migration guides are translated and canonicalized', async ({ r
   for (const [path, heading, section] of [
     ['/zh-CN/from-happ', '从 Happ 到 RainClash。', '1. 获取链接或配置'],
     ['/zh-CN/from-clash', '从 Clash Verge Rev / FlClash 到 RainClash。', '1. 获取链接或配置'],
+    ['/zh-CN/from-v2rayng', '从 v2rayNG 到 RainClash。', '1. 获取链接或配置'],
+    ['/zh-CN/from-hiddify', '从 Hiddify 到 RainClash。', '1. 获取链接或配置'],
   ] as const) {
     const response = await request.get(path)
     expect(response.status()).toBe(200)
@@ -65,7 +67,7 @@ test('migration links, language switching and page metadata work at desktop and 
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${origin}/en/from-happ/`)
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const route of ['/ru/mihomo', '/en/xray', '/ru/migrate', '/zh-CN/migrate', '/zh-CN/from-happ', '/zh-CN/from-clash', ...discoveryPages.filter(item => item.key.startsWith('from-')).map(item => `/ru/${item.key}`)]) {
+  for (const route of ['/ru/mihomo', '/en/xray', '/ru/migrate', '/zh-CN/migrate', '/zh-CN/from-happ', '/zh-CN/from-clash', '/zh-CN/from-v2rayng', '/zh-CN/from-hiddify', ...discoveryPages.filter(item => item.key.startsWith('from-')).map(item => `/ru/${item.key}`)]) {
     await page.goto(route)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
