@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "6aeda991a474910a7bbd58278af37def69e7ceed"
+    "commit": "b8ca917802b82ededb5b59d0997db189446996ae"
   },
   "languages": [
     "ru",
@@ -26,6 +26,27 @@
           },
           "pages": [
             "compatibility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regions",
+      "slug": "regions",
+      "title": {
+        "ru": "Регионы",
+        "en": "Regions",
+        "zh-CN": "地区设置"
+      },
+      "groups": [
+        {
+          "title": {
+            "ru": "Профили стран",
+            "en": "Country profiles",
+            "zh-CN": "国家配置"
+          },
+          "pages": [
+            "regions"
           ]
         }
       ]
@@ -175,6 +196,26 @@
         "ru": 6,
         "en": 6,
         "zh-CN": 3
+      }
+    },
+    {
+      "slug": "regions",
+      "file": "regions/README.md",
+      "section": "regions",
+      "titles": {
+        "ru": "Региональная адаптация",
+        "en": "Regional adaptation",
+        "zh-CN": "地区适配"
+      },
+      "descriptions": {
+        "ru": "Региональный профиль оставляет сайты и, на Android, приложения вашей страны вне туннеля, а остальной трафик пускает через вашу подписку. Он меняет сетевые значения, а не язык интерфейса.",
+        "en": "A region profile keeps the sites and, on Android, the apps of your country outside the tunnel while the rest of the traffic follows your subscription. It changes routing defaults, not the interface language.",
+        "zh-CN": "地区配置让本国网站以及 Android 上的本国应用不走隧道，其余流量走你的订阅。它改变的是路由默认值，而不是界面语言。"
+      },
+      "minutes": {
+        "ru": 3,
+        "en": 4,
+        "zh-CN": 1
       }
     },
     {
