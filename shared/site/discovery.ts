@@ -61,15 +61,18 @@ export const discoveryPages = [
     "key": "from-happ",
     "title": {
       "ru": "Как перейти с Happ на RainClash",
-      "en": "Switch from Happ to RainClash"
+      "en": "Switch from Happ to RainClash",
+      "zh-CN": "如何从 Happ 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с Happ на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from Happ to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from Happ to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 Happ 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из Happ — в RainClash.",
-      "en": "From Happ to RainClash."
+      "en": "From Happ to RainClash.",
+      "zh-CN": "从 Happ 到 RainClash。"
     }
   },
   {
@@ -121,15 +124,18 @@ export const discoveryPages = [
     "key": "from-clash",
     "title": {
       "ru": "Как перейти с Clash Verge Rev / FlClash на RainClash",
-      "en": "Switch from Clash Verge Rev / FlClash to RainClash"
+      "en": "Switch from Clash Verge Rev / FlClash to RainClash",
+      "zh-CN": "如何从 Clash Verge Rev / FlClash 迁移到 RainClash"
     },
     "description": {
       "ru": "Переход с Clash Verge Rev / FlClash на RainClash: ваша подписка, встроенная конвертация, совместимость с Xray и проверка настроек после импорта.",
-      "en": "Move from Clash Verge Rev / FlClash to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import."
+      "en": "Move from Clash Verge Rev / FlClash to RainClash with your existing subscription, built-in conversion, Xray compatibility and checks after import.",
+      "zh-CN": "从 Clash Verge Rev / FlClash 迁移到 RainClash：继续使用现有订阅、内置转换、兼容 Xray，并在导入后检查设置。"
     },
     "heading": {
       "ru": "Из Clash Verge Rev / FlClash — в RainClash.",
-      "en": "From Clash Verge Rev / FlClash to RainClash."
+      "en": "From Clash Verge Rev / FlClash to RainClash.",
+      "zh-CN": "从 Clash Verge Rev / FlClash 到 RainClash。"
     }
   },
   {

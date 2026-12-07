@@ -51,6 +51,8 @@ Supported imports include Clash YAML, Xray JSON, sing-box JSON and plain or Base
 - [快速开始与常见问题](${origin}/zh-CN/start/): 首次连接、TUN 与系统代理、Android 权限和常见问题。
 - [下载 RainClash](${origin}/zh-CN/download/): Android、Windows、macOS 和 Linux 构建、系统要求和校验和。
 - [从其他客户端迁移](${origin}/zh-CN/migrate/): 把现有订阅从 Happ、v2rayNG、Hiddify、Clash 等客户端带到 RainClash，内置格式转换。
+- [从 Happ 迁移](${origin}/zh-CN/from-happ/): 继续使用现有订阅，内置转换、兼容 Xray，并在导入后检查设置。
+- [从 Clash Verge Rev / FlClash 迁移](${origin}/zh-CN/from-clash/): 使用原有订阅或 Clash YAML，在同一内核家族中继续使用。
 - [文档](${origin}/zh-CN/docs/): 内核与兼容性、服务商、RCX 路由、站点锁定和参考。
 
 ## Official sources

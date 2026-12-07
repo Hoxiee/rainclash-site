@@ -152,41 +152,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Скопируйте исходную ссылку подписки из личного кабинета сервиса или поддерживаемую ссылку happ://add/. В RainClash есть обработчик таких ссылок; если кнопка в браузере всё ещё открывает Happ, скопируйте ссылку и добавьте её внутри RainClash.",
-        "en": "Copy the original subscription URL from your provider account or a supported happ://add/ link. RainClash can resolve these links; if a browser button still opens Happ, copy the link and add it inside RainClash."
+        "en": "Copy the original subscription URL from your provider account or a supported happ://add/ link. RainClash can resolve these links; if a browser button still opens Happ, copy the link and add it inside RainClash.",
+        "zh-CN": "从服务商用户中心复制原始订阅链接，或使用受支持的 happ://add/ 链接。RainClash 可以处理这类链接；如果浏览器按钮仍然打开 Happ，请复制链接并在 RainClash 内添加。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "При необходимости выберите профиль совместимости Happ. Он меняет запрос к провайдеру; встроенная конвертация обрабатывает поддерживаемый ответ. Произвольные зашифрованные форматы Happ не поддерживаются — запросите обычную ссылку подписки.",
-        "en": "Select the Happ compatibility preset if needed. It changes the request sent to your provider; built-in conversion handles supported responses. Arbitrary Happ encrypted formats are not supported: ask for a regular subscription URL."
+        "en": "Select the Happ compatibility preset if needed. It changes the request sent to your provider; built-in conversion handles supported responses. Arbitrary Happ encrypted formats are not supported: ask for a regular subscription URL.",
+        "zh-CN": "如有需要，选择 Happ 兼容性预设。它会改变发送给服务商的请求；内置转换会处理受支持的响应。不支持 Happ 的任意加密格式——请向服务商索取普通订阅链接。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ],
@@ -320,41 +328,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "1. Возьмите ссылку или конфигурацию",
-        "en": "1. Get your link or configuration"
+        "en": "1. Get your link or configuration",
+        "zh-CN": "1. 获取链接或配置"
       },
       "body": {
         "ru": "Используйте прежний URL подписки или экспортированный Clash/mihomo YAML. RainClash работает на том же семействе ядра и принимает Clash YAML без конвертации в другой формат. Эта страница подходит и для перехода с Clash Meta for Android и FlClashX.",
-        "en": "Use your existing subscription URL or exported Clash/mihomo YAML. RainClash uses the same core family and accepts Clash YAML without converting it to another format. This page also covers moving from Clash Meta for Android and FlClashX."
+        "en": "Use your existing subscription URL or exported Clash/mihomo YAML. RainClash uses the same core family and accepts Clash YAML without converting it to another format. This page also covers moving from Clash Meta for Android and FlClashX.",
+        "zh-CN": "使用原来的订阅 URL 或导出的 Clash/mihomo YAML。RainClash 使用同一内核家族，可以直接接受 Clash YAML，无需转换成其他格式。本页也适用于从 Clash Meta for Android 和 FlClashX 迁移。"
       }
     },
     {
       "title": {
         "ru": "2. Добавьте её в RainClash",
-        "en": "2. Add it to RainClash"
+        "en": "2. Add it to RainClash",
+        "zh-CN": "2. 添加到 RainClash"
       },
       "body": {
         "ru": "Установите RainClash для Android, Windows, macOS или Linux. Откройте «Профили» → добавление профиля и вставьте ссылку либо выберите импорт файла. Конвертация поддерживаемых форматов происходит на устройстве; отдельный внешний конвертер для этого не нужен. Для загрузки подписки приложение обращается к её источнику.",
-        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it."
+        "en": "Install RainClash for Android, Windows, macOS or Linux. Open Profiles, add a profile and paste the link, or choose file import. Supported formats are converted on your device, without a separate external converter. The application contacts the subscription source to download it.",
+        "zh-CN": "安装 Android、Windows、macOS 或 Linux 版 RainClash。打开「配置」→ 添加配置，粘贴链接或选择文件导入。受支持的格式会在设备上转换，不需要额外的外部转换器。下载订阅时，应用会访问订阅来源。"
       }
     },
     {
       "title": {
         "ru": "3. Проверьте совместимость",
-        "en": "3. Check compatibility"
+        "en": "3. Check compatibility",
+        "zh-CN": "3. 检查兼容性"
       },
       "body": {
         "ru": "Для ответа провайдера доступны профили Clash, Clash Meta и FlClashX. Это профили запроса, а не гарантия переноса всех функций клиента. Проверьте локальные пути к rule-providers и proxy-providers, скрипты, DNS и правила: ресурсы с прежнего устройства могут быть недоступны.",
-        "en": "Clash, Clash Meta and FlClashX request presets are available for provider responses. They are request presets, not a promise to transfer every client feature. Review local rule-provider and proxy-provider paths, scripts, DNS and rules: resources on the previous device may be unavailable."
+        "en": "Clash, Clash Meta and FlClashX request presets are available for provider responses. They are request presets, not a promise to transfer every client feature. Review local rule-provider and proxy-provider paths, scripts, DNS and rules: resources on the previous device may be unavailable.",
+        "zh-CN": "服务商响应可使用 Clash、Clash Meta 和 FlClashX 请求预设。这些是请求预设，不保证迁移客户端的全部功能。检查本地 rule-providers 和 proxy-providers 路径、脚本、DNS 和规则：旧设备上的资源可能不可用。"
       }
     },
     {
       "title": {
         "ru": "4. Подключитесь и сравните",
-        "en": "4. Connect and compare"
+        "en": "4. Connect and compare",
+        "zh-CN": "4. 连接并对比"
       },
       "body": {
         "ru": "Прочитайте отчёт импорта: неподдерживаемые узлы и потери параметров требуют внимания. Отключите соединение прежнего клиента, выберите профиль и сервер в RainClash и подключитесь. На Android подтвердите разрешение VPN; для TUN на компьютере установите системного помощника. Проверьте нужные сайты, DNS и маршрутизацию. При проблемах сохраните прежнюю конфигурацию для сравнения.",
-        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails."
+        "en": "Read the import report: unsupported nodes and parameter losses need review. Disconnect your previous client, select a profile and server in RainClash and connect. Approve VPN permission on Android; install the system helper for desktop TUN. Check the sites you use, DNS and routing. Keep your previous configuration available for comparison if anything fails.",
+        "zh-CN": "查看导入报告：不支持的节点和参数丢失需要留意。断开原客户端的连接，在 RainClash 中选择配置和服务器并连接。在 Android 上确认 VPN 权限；桌面端 TUN 需要安装系统助手。检查常用网站、DNS 和路由。如果出现问题，保留原配置以便对比。"
       }
     }
   ],
