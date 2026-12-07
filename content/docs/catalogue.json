@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "b8ca917802b82ededb5b59d0997db189446996ae"
+    "commit": "71a15c65c1076a9314dc1febd154c06aae9fcf49"
   },
   "languages": [
     "ru",
@@ -41,12 +41,13 @@
       "groups": [
         {
           "title": {
-            "ru": "Профили стран",
-            "en": "Country profiles",
-            "zh-CN": "国家配置"
+            "ru": "Профили и приложения",
+            "en": "Profiles and apps",
+            "zh-CN": "配置与应用"
           },
           "pages": [
-            "regions"
+            "regions",
+            "regions/apps"
           ]
         }
       ]
@@ -215,6 +216,26 @@
       "minutes": {
         "ru": 3,
         "en": 4,
+        "zh-CN": 1
+      }
+    },
+    {
+      "slug": "regions/apps",
+      "file": "regions/apps.md",
+      "section": "regions",
+      "titles": {
+        "ru": "Приложения вне VPN",
+        "en": "Apps outside the VPN",
+        "zh-CN": "VPN 之外的应用"
+      },
+      "descriptions": {
+        "ru": "Выведите приложение из туннеля, если через прокси оно не работает, или пустите через VPN только выбранные приложения. Выбор приложений есть только на Android; на компьютере правила сопоставляют процессы и домены.",
+        "en": "Keep an app out of the tunnel when it breaks through a proxy, or send only chosen apps through it. Per-app routing is Android-only; on a computer, rules match processes and domains.",
+        "zh-CN": "当应用通过代理无法使用，或只想让部分应用走 VPN 时，可以按应用分流。按应用路由仅支持 Android；桌面端用规则匹配进程和域名。"
+      },
+      "minutes": {
+        "ru": 2,
+        "en": 3,
         "zh-CN": 1
       }
     },
