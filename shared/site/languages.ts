@@ -9,7 +9,7 @@ export type Language = typeof languages[number]
 export const translatedPages: Record<Language, readonly string[]> = {
   ru: ['index', 'start', 'download', 'docs', 'reference', 'builder', 'mock-subs', 'motion', ...discoveryRoutes.map(page => page.key)],
   en: ['index', 'start', 'download', 'docs', 'reference', 'builder', 'mock-subs', 'motion', ...discoveryRoutes.map(page => page.key)],
-  'zh-CN': ['index', 'start', 'download', 'docs', 'migrate', 'from-v2rayng', 'from-v2rayn', 'from-hiddify', 'from-incy', 'from-happ', 'from-clash'],
+  'zh-CN': ['index', 'start', 'download', 'docs', 'migrate', 'mihomo', 'xray', 'from-v2rayng', 'from-v2rayn', 'from-hiddify', 'from-incy', 'from-happ', 'from-clash'],
 }
 
 // Tool pages (builder, reference, mock subscriptions) are not translated into Chinese yet.

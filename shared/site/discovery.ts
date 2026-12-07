@@ -13,30 +13,36 @@ export const discoveryPages = [
     "key": "mihomo",
     "title": {
       "ru": "RainClash — mihomo для всех, включая новичков",
-      "en": "RainClash — mihomo for everyone, including beginners"
+      "en": "RainClash — mihomo for everyone, including beginners",
+      "zh-CN": "RainClash — 人人都能用的 mihomo，包括新手"
     },
     "description": {
       "ru": "Простой mihomo-клиент для Android, Windows, macOS и Linux: одна кнопка, совместимость с Xray и встроенная конвертация подписок.",
-      "en": "An easy mihomo client for Android, Windows, macOS and Linux: one-button connection, Xray compatibility and built-in subscription conversion."
+      "en": "An easy mihomo client for Android, Windows, macOS and Linux: one-button connection, Xray compatibility and built-in subscription conversion.",
+      "zh-CN": "面向 Android、Windows、macOS 和 Linux 的易用 mihomo 客户端：一键连接、兼容 Xray、内置订阅转换。"
     },
     "heading": {
       "ru": "mihomo для всех. И для вас тоже.",
-      "en": "mihomo for everyone. You included."
+      "en": "mihomo for everyone. You included.",
+      "zh-CN": "mihomo 为每个人。也包括你。"
     }
   },
   {
     "key": "xray",
     "title": {
       "ru": "RainClash — совместимость с Xray, VLESS REALITY и XHTTP",
-      "en": "RainClash — Xray compatibility, VLESS REALITY and XHTTP"
+      "en": "RainClash — Xray compatibility, VLESS REALITY and XHTTP",
+      "zh-CN": "RainClash — 兼容 Xray、VLESS REALITY 和 XHTTP"
     },
     "description": {
       "ru": "Xray-совместимый клиент на mihomo: VLESS REALITY, Vision, XHTTP и импорт Xray JSON. Возможности rain-core, ограничения и проверки TCP/UDP.",
-      "en": "A mihomo-based client with Xray compatibility: VLESS REALITY, Vision, XHTTP and Xray JSON import. rain-core features, limits and TCP/UDP evidence."
+      "en": "A mihomo-based client with Xray compatibility: VLESS REALITY, Vision, XHTTP and Xray JSON import. rain-core features, limits and TCP/UDP evidence.",
+      "zh-CN": "基于 mihomo 的 Xray 兼容客户端：VLESS REALITY、Vision、XHTTP 和 Xray JSON 导入。rain-core 的能力、限制与 TCP/UDP 验证。"
     },
     "heading": {
       "ru": "Совместимость с Xray. Возможности mihomo.",
-      "en": "Xray compatibility. mihomo routing."
+      "en": "Xray compatibility. mihomo routing.",
+      "zh-CN": "兼容 Xray。mihomo 的路由。"
     }
   },
   {

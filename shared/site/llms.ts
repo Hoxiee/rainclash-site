@@ -57,6 +57,8 @@ Supported imports include Clash YAML, Xray JSON, sing-box JSON and plain or Base
 - [从 Hiddify 迁移](${origin}/zh-CN/from-hiddify/): 继续使用原订阅，识别链接列表、Clash YAML 和受支持的 sing-box JSON。
 - [从 INCY 迁移](${origin}/zh-CN/from-incy/): 使用 incy:// 链接或原订阅，并在导入后检查跳过节点。
 - [从 Clash Verge Rev / FlClash 迁移](${origin}/zh-CN/from-clash/): 使用原有订阅或 Clash YAML，在同一内核家族中继续使用。
+- [mihomo 客户端](${origin}/zh-CN/mihomo/): 免费开源的 mihomo 客户端，界面简单，普通连接无需编辑 YAML。
+- [Xray 兼容性](${origin}/zh-CN/xray/): VLESS REALITY、Vision、XHTTP、Xray JSON 导入，以及 rain-core 的能力与限制。
 - [文档](${origin}/zh-CN/docs/): 内核与兼容性、服务商、RCX 路由、站点锁定和参考。
 
 ## Official sources

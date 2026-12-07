@@ -8,41 +8,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "Что такое RainClash?",
-        "en": "What is RainClash?"
+        "en": "What is RainClash?",
+        "zh-CN": "RainClash 是什么？"
       },
       "body": {
         "ru": "RainClash — бесплатный прокси-клиент с открытым кодом на базе mihomo (Clash Meta). Он работает на Android, Windows, macOS и Linux. На простом главном экране — кнопка подключения, текущая страна и остаток подписки. Для обычного подключения не нужно писать YAML, знать правила Clash или разбираться в устройстве ядра.",
-        "en": "RainClash is a free, open-source proxy client based on mihomo (Clash Meta) for Android, Windows, macOS and Linux. The simple dashboard shows a connect button, current location and subscription balance. A regular connection needs no YAML editing, Clash rule knowledge or understanding of the core."
+        "en": "RainClash is a free, open-source proxy client based on mihomo (Clash Meta) for Android, Windows, macOS and Linux. The simple dashboard shows a connect button, current location and subscription balance. A regular connection needs no YAML editing, Clash rule knowledge or understanding of the core.",
+        "zh-CN": "RainClash 是一款免费、开源的代理客户端，基于 mihomo（Clash Meta），支持 Android、Windows、macOS 和 Linux。简洁的主界面显示连接按钮、当前地区和订阅余额。普通连接不需要编辑 YAML、了解 Clash 规则或理解内核。"
       }
     },
     {
       "title": {
         "ru": "Подписка из привычного приложения",
-        "en": "Bring the subscription you already use"
+        "en": "Bring the subscription you already use",
+        "zh-CN": "继续使用现有订阅"
       },
       "body": {
         "ru": "Добавьте ссылку или файл. Встроенный конвертер распознаёт Clash YAML, Xray JSON, sing-box JSON и списки ссылок на серверы, в том числе Base64. Подписки, которые вы использовали в Happ, v2rayNG, v2rayN, Hiddify, INCY или Clash Verge Rev, можно попробовать напрямую — без отдельного сайта-конвертера.",
-        "en": "Add a link or file. The built-in converter recognizes Clash YAML, Xray JSON, sing-box JSON and server-link lists, including Base64. Try the subscription you used in Happ, v2rayNG, v2rayN, Hiddify, INCY or Clash Verge Rev directly, without a separate converter website."
+        "en": "Add a link or file. The built-in converter recognizes Clash YAML, Xray JSON, sing-box JSON and server-link lists, including Base64. Try the subscription you used in Happ, v2rayNG, v2rayN, Hiddify, INCY or Clash Verge Rev directly, without a separate converter website.",
+        "zh-CN": "添加链接或文件。内置转换器可识别 Clash YAML、Xray JSON、sing-box JSON 和服务器链接列表（包括 Base64）。你在 Happ、v2rayNG、v2rayN、Hiddify、INCY 或 Clash Verge Rev 中使用的订阅可以尝试直接导入——无需单独的在线转换器。"
       }
     },
     {
       "title": {
         "ru": "Простое начало, подробная настройка",
-        "en": "Start simple, configure more when needed"
+        "en": "Start simple, configure more when needed",
+        "zh-CN": "简单开始，按需配置"
       },
       "body": {
         "ru": "Выберите сервер и подключитесь. Если понадобится больше контроля, доступны группы прокси, правила маршрутизации, TUN, системный прокси, редактор профилей, привязка сайтов и автомаршрутизация RCX. Панель из виджетов добавляет проверки сервисов, соединения и диагностику.",
-        "en": "Choose a server and connect. Proxy groups, routing rules, TUN, system proxy, a profile editor, site lock and RCX auto routing are available when you need more control. A widget dashboard adds service checks, connections and diagnostics."
+        "en": "Choose a server and connect. Proxy groups, routing rules, TUN, system proxy, a profile editor, site lock and RCX auto routing are available when you need more control. A widget dashboard adds service checks, connections and diagnostics.",
+        "zh-CN": "选择服务器并连接。需要更多控制时，可以使用代理组、路由规则、TUN、系统代理、配置编辑器、站点锁定和 RCX 自动路由。小组件面板提供服务检查、连接和诊断。"
       }
     },
     {
       "title": {
         "ru": "Это VPN-сервис или приложение?",
-        "en": "Is this a VPN service or an application?"
+        "en": "Is this a VPN service or an application?",
+        "zh-CN": "这是 VPN 服务还是应用？"
       },
       "body": {
         "ru": "Это приложение: сервер или подписку вы приносите свои. RainClash не продаёт доступ и не требует своего аккаунта. На Android соединение использует разрешение VPN, на компьютере можно выбрать TUN или системный прокси. Сборки для iOS нет.",
-        "en": "This is an application: bring your own server or subscription. RainClash does not sell access or require a RainClash account. Android uses VPN permission; desktops offer TUN or system proxy. There is no iOS build."
+        "en": "This is an application: bring your own server or subscription. RainClash does not sell access or require a RainClash account. Android uses VPN permission; desktops offer TUN or system proxy. There is no iOS build.",
+        "zh-CN": "这是应用：服务器或订阅由你自备。RainClash 不销售访问权限，也不要求 RainClash 账号。Android 上连接使用 VPN 权限；桌面端可选择 TUN 或系统代理。没有 iOS 版本。"
       }
     }
   ],
@@ -50,51 +58,61 @@ export const discoverySections = {
     {
       "title": {
         "ru": "Какое ядро использует RainClash?",
-        "en": "Which core does RainClash use?"
+        "en": "Which core does RainClash use?",
+        "zh-CN": "RainClash 使用哪个内核？"
       },
       "body": {
         "ru": "Внутри работает rain-core — поддерживаемое проектом ядро mihomo (Clash Meta) с патчами для совместимости с Xray. Вы получаете правила Clash, группы прокси, DNS и TUN вместе с поддерживаемыми клиентскими возможностями Xray. Полное ядро Xray не встраивается.",
-        "en": "RainClash runs rain-core, the project-maintained mihomo (Clash Meta) engine with Xray compatibility patches. It combines Clash rules, proxy groups, DNS and TUN with supported Xray client features. It does not embed the full Xray engine."
+        "en": "RainClash runs rain-core, the project-maintained mihomo (Clash Meta) engine with Xray compatibility patches. It combines Clash rules, proxy groups, DNS and TUN with supported Xray client features. It does not embed the full Xray engine.",
+        "zh-CN": "RainClash 运行 rain-core——由项目维护的 mihomo（Clash Meta）内核，带有 Xray 兼容补丁。它把 Clash 规则、代理组、DNS 和 TUN 与受支持的 Xray 客户端能力结合在一起。它不嵌入完整的 Xray 内核。"
       }
     },
     {
       "title": {
         "ru": "VLESS REALITY, Vision и XHTTP",
-        "en": "VLESS REALITY, Vision and XHTTP"
+        "en": "VLESS REALITY, Vision and XHTTP",
+        "zh-CN": "VLESS REALITY、Vision 和 XHTTP"
       },
       "body": {
         "ru": "rain-core поддерживает VLESS REALITY и Vision, XHTTP, VLESS Mux.Cool и XUDP, ECH, finalmask и фрагментацию в пределах совместимых параметров. Для REALITY есть проверка ML-DSA-65. Перед подключением проверьте транспорт и параметры вашего сервера по справочнику совместимости.",
-        "en": "rain-core supports VLESS REALITY and Vision, XHTTP, VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation within supported parameter combinations. REALITY includes ML-DSA-65 verification. Check your server transport and options against the compatibility reference before connecting."
+        "en": "rain-core supports VLESS REALITY and Vision, XHTTP, VLESS Mux.Cool and XUDP, ECH, finalmask and fragmentation within supported parameter combinations. REALITY includes ML-DSA-65 verification. Check your server transport and options against the compatibility reference before connecting.",
+        "zh-CN": "rain-core 支持 VLESS REALITY 和 Vision、XHTTP、VLESS Mux.Cool 和 XUDP、ECH、finalmask，以及在受支持参数组合内的分片。REALITY 包含 ML-DSA-65 校验。连接前，请对照兼容性参考检查服务器的传输和参数。"
       }
     },
     {
       "title": {
         "ru": "Встроенная конвертация Xray JSON",
-        "en": "Built-in Xray JSON conversion"
+        "en": "Built-in Xray JSON conversion",
+        "zh-CN": "内置 Xray JSON 转换"
       },
       "body": {
         "ru": "RainClash импортирует поддерживаемые поля Xray JSON, sing-box JSON и ссылок vless://, vmess://, trojan:// и ss:// в конфигурацию rain-core. Не нужно вручную переписывать сервер в Clash YAML. Импорт показывает пропуски и потери; произвольные настройки, серверные роли и вся модель маршрутизации Xray не переносятся целиком.",
-        "en": "RainClash imports supported fields from Xray JSON, sing-box JSON and vless://, vmess://, trojan:// and ss:// links into rain-core configuration. You do not need to rewrite a server as Clash YAML by hand. Import reports skipped nodes and losses; arbitrary settings, server roles and the entire Xray routing model do not transfer in full."
+        "en": "RainClash imports supported fields from Xray JSON, sing-box JSON and vless://, vmess://, trojan:// and ss:// links into rain-core configuration. You do not need to rewrite a server as Clash YAML by hand. Import reports skipped nodes and losses; arbitrary settings, server roles and the entire Xray routing model do not transfer in full.",
+        "zh-CN": "RainClash 会把 Xray JSON、sing-box JSON 以及 vless://、vmess://、trojan:// 和 ss:// 链接中的受支持字段导入为 rain-core 配置。无需手动把服务器改写成 Clash YAML。导入会报告跳过的节点和损失；任意设置、服务器角色和完整的 Xray 路由模型不会全部迁移。"
       }
     },
     {
       "title": {
         "ru": "Совместимость, которую можно проверить",
-        "en": "Compatibility you can verify"
+        "en": "Compatibility you can verify",
+        "zh-CN": "可验证的兼容性"
       },
       "body": {
         "ru": "Мы проверяем заявления о совместимости с обычными серверами Xray и sing-box и публикуем результаты вместе с ограничениями. Аудит лаборатории обнаружил ошибку импорта AnyTLS: TCP шёл через прокси, а UDP мог уходить напрямую. Ошибка исправлена, как и четыре строки отчёта, проверявшие другой узел. В прогоне от 5 декабря 2026 года прошли 26 рабочих сценариев и 26 отрицательных контролей: если после поломки выбранного узла TCP или UDP продолжают работать, проверка падает. Это короткий обмен через loopback; версии серверов и границы покрытия указаны в отчёте.",
-        "en": "We test compatibility claims against stock Xray and sing-box servers and publish the results and limits. Auditing the lab exposed an AnyTLS import bug: TCP used the proxy while UDP could go direct. We fixed it and corrected four report rows that had tested a different node. The December 5, 2026 run passed 26 live cases and 26 blocked-peer controls: if TCP or UDP still works after breaking the selected node, the check fails. These are short loopback exchanges; the report states peer versions and coverage limits."
+        "en": "We test compatibility claims against stock Xray and sing-box servers and publish the results and limits. Auditing the lab exposed an AnyTLS import bug: TCP used the proxy while UDP could go direct. We fixed it and corrected four report rows that had tested a different node. The December 5, 2026 run passed 26 live cases and 26 blocked-peer controls: if TCP or UDP still works after breaking the selected node, the check fails. These are short loopback exchanges; the report states peer versions and coverage limits.",
+        "zh-CN": "我们会用原版 Xray 和 sing-box 服务器验证兼容性声明，并公布结果与限制。实验室审计发现了一个 AnyTLS 导入错误：TCP 走了代理，而 UDP 可能直连。该错误已修复，同时修正了四行测试了其他节点的报告。2026 年 12 月 5 日的运行通过了 26 个实际场景和 26 个负向对照：如果在破坏所选节点后 TCP 或 UDP 仍能工作，检查就失败。这些都是短回环测试；报告会说明对端版本和覆盖范围限制。"
       }
     },
     {
       "title": {
         "ru": "Как обновляется rain-core?",
-        "en": "How is rain-core updated?"
+        "en": "How is rain-core updated?",
+        "zh-CN": "rain-core 如何更新？"
       },
       "body": {
         "ru": "rain-core — открытая серия патчей на закреплённой версии mihomo. Когда mihomo выпускает новую версию, проект переносит патчи, собирает ядро и прогоняет тесты; обновление обычно выходит за 1–3 дня. Исходники, профили и история патчей открыты в репозитории Hoxiee/rain-core.",
-        "en": "rain-core is an open patch series on a pinned mihomo release. When mihomo publishes a new release, the project rebases the patches, builds the core and runs its tests; the update usually ships within 1–3 days. Sources, profiles and patch history are public in the Hoxiee/rain-core repository."
+        "en": "rain-core is an open patch series on a pinned mihomo release. When mihomo publishes a new release, the project rebases the patches, builds the core and runs its tests; the update usually ships within 1–3 days. Sources, profiles and patch history are public in the Hoxiee/rain-core repository.",
+        "zh-CN": "rain-core 是在固定 mihomo 版本上的一组开放补丁。mihomo 发布新版本后，项目会迁移补丁、构建内核并运行测试；更新通常在 1–3 天内发布。源码、配置文件和补丁历史在 Hoxiee/rain-core 仓库公开。"
       }
     }
   ],
