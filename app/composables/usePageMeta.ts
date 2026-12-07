@@ -3,7 +3,7 @@ import { canonicalUrl, ogImagePath, robotsDirective } from '~~/shared/site/seo'
 import { pageStructuredData } from '~~/shared/site/schema'
 import { portedPages } from '~~/shared/site/content'
 
-export function usePageMeta(page: PageKey, metadata?: { title: Record<string, string>, description: Record<string, string> }) {
+export function usePageMeta(page: PageKey, metadata?: { title: Record<string, string | undefined>, description: Record<string, string | undefined> }) {
   const { language, t } = useText()
   const config = useRuntimeConfig()
   const title = computed(() => {

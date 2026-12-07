@@ -1,6 +1,6 @@
 import type { ToolLanguage } from './languages.ts'
 
-type Text = Record<ToolLanguage, string>
+type Text = Record<ToolLanguage, string> & { 'zh-CN'?: string }
 export interface DiscoveryPage {
   key: string
   title: Text
@@ -43,15 +43,18 @@ export const discoveryPages = [
     "key": "migrate",
     "title": {
       "ru": "Переход на RainClash: Happ, v2rayNG, Hiddify и Clash",
-      "en": "Switch to RainClash from Happ, v2rayNG, Hiddify or Clash"
+      "en": "Switch to RainClash from Happ, v2rayNG, Hiddify or Clash",
+      "zh-CN": "切换到 RainClash：从 Happ、v2rayNG、Hiddify 或 Clash 迁移"
     },
     "description": {
       "ru": "Перенесите свою подписку в RainClash. Встроенный импорт Xray, sing-box и Clash, профили совместимости и инструкции для популярных клиентов.",
-      "en": "Bring your existing subscription to RainClash. Built-in Xray, sing-box and Clash import, compatibility presets and guides for popular proxy clients."
+      "en": "Bring your existing subscription to RainClash. Built-in Xray, sing-box and Clash import, compatibility presets and guides for popular proxy clients.",
+      "zh-CN": "把现有订阅带到 RainClash。内置 Xray、sing-box 和 Clash 导入、兼容性预设，以及常用客户端的迁移说明。"
     },
     "heading": {
       "ru": "Любимая подписка. Новый клиент.",
-      "en": "Your subscription. A new client."
+      "en": "Your subscription. A new client.",
+      "zh-CN": "熟悉的订阅。新的客户端。"
     }
   },
   {

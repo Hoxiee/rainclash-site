@@ -45,6 +45,14 @@ Supported imports include Clash YAML, Xray JSON, sing-box JSON and plain or Base
 - [Документация](${origin}/ru/docs/): Провайдеры, RCX, site lock и справочник заголовков.
 - [Совместимость и лаборатория](${origin}/ru/docs/compatibility/): Методика, результаты и ограничения проверок.
 
+## 中文页面
+
+- [RainClash — 人人都能用的 mihomo](${origin}/zh-CN/): 免费开源的 mihomo 客户端，支持 Android、Windows、macOS 和 Linux：一键连接、兼容 Xray、内置订阅转换。
+- [快速开始与常见问题](${origin}/zh-CN/start/): 首次连接、TUN 与系统代理、Android 权限和常见问题。
+- [下载 RainClash](${origin}/zh-CN/download/): Android、Windows、macOS 和 Linux 构建、系统要求和校验和。
+- [从其他客户端迁移](${origin}/zh-CN/migrate/): 把现有订阅从 Happ、v2rayNG、Hiddify、Clash 等客户端带到 RainClash，内置格式转换。
+- [文档](${origin}/zh-CN/docs/): 内核与兼容性、服务商、RCX 路由、站点锁定和参考。
+
 ## Official sources
 
 - [Website](${origin}/en/)

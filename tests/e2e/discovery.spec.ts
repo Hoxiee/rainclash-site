@@ -26,6 +26,16 @@ test('switching and product pages expose unique, localized content and metadata 
   }
 })
 
+test('the Chinese migration page is translated and canonicalized', async ({ request }) => {
+  const response = await request.get('/zh-CN/migrate')
+  expect(response.status()).toBe(200)
+  const html = await response.text()
+  expect(html).toContain('熟悉的订阅。新的客户端。')
+  expect(html).toContain('需要更换订阅吗？')
+  expect(html).toContain(`href="${canonicalUrl(origin, '/zh-CN/migrate')}"`)
+  expect(html).toContain('hreflang="zh-CN"')
+})
+
 test('migration links, language switching and page metadata work at desktop and phone widths', async ({ page }) => {
   const errors: string[] = []
   const external: string[] = []
@@ -40,7 +50,7 @@ test('migration links, language switching and page metadata work at desktop and 
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${origin}/en/from-happ/`)
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const route of ['/ru/mihomo', '/en/xray', '/ru/migrate', ...discoveryPages.filter(item => item.key.startsWith('from-')).map(item => `/ru/${item.key}`)]) {
+  for (const route of ['/ru/mihomo', '/en/xray', '/ru/migrate', '/zh-CN/migrate', ...discoveryPages.filter(item => item.key.startsWith('from-')).map(item => `/ru/${item.key}`)]) {
     await page.goto(route)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

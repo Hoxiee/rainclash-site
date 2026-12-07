@@ -1,6 +1,8 @@
 import type { ToolLanguage } from './languages.ts'
 import type { DiscoveryKey } from './discovery.ts'
 
+type Text = Record<ToolLanguage, string> & { 'zh-CN'?: string }
+
 export const discoverySections = {
   "mihomo": [
     {
@@ -100,41 +102,49 @@ export const discoverySections = {
     {
       "title": {
         "ru": "Нужно ли менять подписку?",
-        "en": "Do I need a new subscription?"
+        "en": "Do I need a new subscription?",
+        "zh-CN": "需要更换订阅吗？"
       },
       "body": {
         "ru": "Часто достаточно прежней ссылки от провайдера. RainClash распознаёт поддерживаемые форматы и конвертирует их внутри приложения. Если сервис выдаёт разные ответы разным клиентам, выберите соответствующий профиль совместимости при импорте. Доступность зависит от формата, возможностей сервера и ограничений провайдера.",
-        "en": "Often you can keep the same provider subscription URL. RainClash recognizes supported formats and converts them inside the app. If a service returns different content to different clients, select the matching compatibility preset during import. Availability depends on the format, server features and provider restrictions."
+        "en": "Often you can keep the same provider subscription URL. RainClash recognizes supported formats and converts them inside the app. If a service returns different content to different clients, select the matching compatibility preset during import. Availability depends on the format, server features and provider restrictions.",
+        "zh-CN": "通常可以继续使用服务商原来的订阅链接。RainClash 能识别受支持的格式并在应用内转换。如果服务商对不同客户端返回不同内容，导入时选择匹配的兼容性预设。可用性取决于格式、服务器能力和服务商限制。"
       }
     },
     {
       "title": {
         "ru": "Ссылка, файл или резервная копия?",
-        "en": "A link, a file or a backup?"
+        "en": "A link, a file or a backup?",
+        "zh-CN": "链接、文件还是备份？"
       },
       "body": {
         "ru": "Подписка по URL сохраняет связь с источником для обновления серверов. Отдельные ссылки и экспортированный файл подходят для разового переноса; они не заменяют обновляемую подписку. Резервные копии других приложений не равны Xray JSON, sing-box JSON или Clash YAML и не обещают прямого восстановления в RainClash.",
-        "en": "A subscription URL keeps the source available for server updates. Individual share links and exported files work for a one-time transfer; they do not replace an updating subscription. Other applications’ backups are not the same as Xray JSON, sing-box JSON or Clash YAML and are not promised to restore directly in RainClash."
+        "en": "A subscription URL keeps the source available for server updates. Individual share links and exported files work for a one-time transfer; they do not replace an updating subscription. Other applications’ backups are not the same as Xray JSON, sing-box JSON or Clash YAML and are not promised to restore directly in RainClash.",
+        "zh-CN": "订阅 URL 会保留与来源的连接，便于更新服务器。单独的分享链接和导出的文件适合一次性迁移，不能替代可更新的订阅。其他应用的备份不是 Xray JSON、sing-box JSON 或 Clash YAML，不保证能直接在 RainClash 中恢复。"
       }
     },
     {
       "title": {
         "ru": "Что нужно проверить после перехода?",
-        "en": "What should I check after switching?"
+        "en": "What should I check after switching?",
+        "zh-CN": "迁移后要检查什么？"
       },
       "body": {
         "ru": "Просмотрите отчёт импорта, выберите сервер и проверьте подключение. Правила, DNS, исключения приложений и маршрутизация могут отличаться от прежнего клиента. Сначала отключите его VPN или системный прокси: одновременно работающие клиенты мешают проверить результат.",
-        "en": "Review the import report, choose a server and test the connection. Rules, DNS, app exclusions and routing can differ from your previous client. Disconnect its VPN or system proxy first: running clients together makes the result harder to verify."
+        "en": "Review the import report, choose a server and test the connection. Rules, DNS, app exclusions and routing can differ from your previous client. Disconnect its VPN or system proxy first: running clients together makes the result harder to verify.",
+        "zh-CN": "查看导入报告，选择服务器并测试连接。规则、DNS、应用排除和路由可能与原客户端不同。先断开原客户端的 VPN 或系统代理：同时运行两个客户端会让结果难以验证。"
       }
     },
     {
       "title": {
         "ru": "А если я использовал ReClash?",
-        "en": "What if I used ReClash?"
+        "en": "What if I used ReClash?",
+        "zh-CN": "如果我以前用 ReClash？"
       },
       "body": {
         "ru": "RainClash — нынешнее название проекта. RainClash 0.1.0 получил новую identity приложения. Создайте резервную копию в ReClash, установите RainClash отдельно и восстановите её. Старая установка не обновится в RainClash автоматически.",
-        "en": "RainClash is the current project name. RainClash 0.1.0 introduced a new application identity. Create a backup in ReClash, install RainClash separately and restore it. The old installation does not automatically update to RainClash."
+        "en": "RainClash is the current project name. RainClash 0.1.0 introduced a new application identity. Create a backup in ReClash, install RainClash separately and restore it. The old installation does not automatically update to RainClash.",
+        "zh-CN": "RainClash 是项目现在的名称。RainClash 0.1.0 采用了新的应用标识。先在 ReClash 中创建备份，单独安装 RainClash，然后恢复备份。旧安装不会自动更新为 RainClash。"
       }
     }
   ],
@@ -390,4 +400,4 @@ export const discoverySections = {
       }
     }
   ]
-} as const satisfies Record<DiscoveryKey, ReadonlyArray<{ title: Record<ToolLanguage, string>, body: Record<ToolLanguage, string> }>>
+} as const satisfies Record<DiscoveryKey, ReadonlyArray<{ title: Text, body: Text }>>

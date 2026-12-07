@@ -57,8 +57,9 @@ test('discovery pages enter the sitemap and AI source index without exceeding ho
   const headers = await readFile(join(output, '_headers'), 'utf8')
   assert.ok(headers.split('\n').filter(line => line.startsWith('/')).length <= 100)
   for (const page of discoveryPages) {
-    assert.deepEqual(pageLanguages(page.key), ['ru', 'en'])
-    for (const language of ['ru', 'en']) {
+    const languages = page.key === 'migrate' ? ['ru', 'en', 'zh-CN'] : ['ru', 'en']
+    assert.deepEqual(pageLanguages(page.key), languages)
+    for (const language of languages) {
       const path = pagePath(language, page.key)
       assert.ok(prerenderRoutes.includes(path))
       assert.ok(sitemap.includes(`<loc>${canonicalUrl(origin, path)}</loc>`))
