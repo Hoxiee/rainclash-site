@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "b6a3b0e50a5a420fdfabdfe804de0005b9088820"
+    "commit": "437c14768ac625618774a7d7532ce6fd9958dce1"
   },
   "languages": [
     "ru",
@@ -152,7 +152,8 @@
           },
           "pages": [
             "site-lock",
-            "site-lock/kill-switch"
+            "site-lock/kill-switch",
+            "site-lock/work"
           ]
         }
       ]
@@ -596,6 +597,26 @@
       "minutes": {
         "ru": 2,
         "en": 3,
+        "zh-CN": 1
+      }
+    },
+    {
+      "slug": "site-lock/work",
+      "file": "site-lock/work.md",
+      "section": "site-lock",
+      "titles": {
+        "ru": "Рабочие сети",
+        "en": "Work networks",
+        "zh-CN": "工作网络"
+      },
+      "descriptions": {
+        "ru": "Рабочая сеть получает свои назначения до личной маршрутизации и пользовательских привязок сайтов. Они используют её отдельный выход WireGuard; недоступный peer возвращает ошибку, а защита продолжает действовать.",
+        "en": "A work network owns its destinations before personal routing or site locks. Those destinations use its private WireGuard exit; an unavailable peer produces an error while protection remains in force.",
+        "zh-CN": "工作网络在个人路由和站点锁定之前匹配其目标。工作目标仅使用专用 WireGuard 出口；节点不可用时返回错误，保护仍然生效。"
+      },
+      "minutes": {
+        "ru": 4,
+        "en": 4,
         "zh-CN": 1
       }
     }
