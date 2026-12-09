@@ -1,4 +1,5 @@
-import { isTranslated, languages, prerenderRoutes, sitePages } from './shared/site/routes'
+import { isTranslated, languages, sitePages } from './shared/site/routes'
+import { prerenderRoutes } from './shared/site/prerender'
 import { discoveryRoutes } from './shared/site/discovery-routes'
 import { normalizeOrigin } from './shared/site/seo'
 import { writeStaticFiles } from './scripts/static'

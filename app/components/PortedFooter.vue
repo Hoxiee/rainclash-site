@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { pagePath } from '~~/shared/site/routes'
-import { docPath } from '~~/shared/docs/catalogue'
 const { language, t } = useText()
+const rcxDocs = computed(() => `/${language.value}/docs/rcx`)
 </script>
 
 <template>
@@ -23,7 +23,7 @@ const { language, t } = useText()
         <li><SiteLink :to="pagePath(language, 'mihomo')">{{ t('mihomo для всех', 'mihomo for everyone', '人人都能用的 mihomo') }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'xray')">{{ t('Совместимость с Xray', 'Xray compatibility', 'Xray 兼容性') }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'migrate')">{{ t('Переход с других клиентов', 'Switch from other clients', '从其他客户端迁移') }}</SiteLink></li>
-        <li><SiteLink :to="docPath(language, 'rcx')">{{ t("Автомаршрутизация RCX", "RCX auto routing", "RCX 自动路由") }}</SiteLink></li>
+        <li><SiteLink :to="rcxDocs">{{ t("Автомаршрутизация RCX", "RCX auto routing", "RCX 自动路由") }}</SiteLink></li>
         <li><SiteLink :to="pagePath(language, 'reference')">{{ t("Справочник по заголовкам", "Header reference", "标头参考") }}</SiteLink></li><li><SiteLink :to="pagePath(language, 'builder')">{{ t("Конструктор манифеста", "Manifest builder", "清单构建器") }}</SiteLink></li>
       </ul></div>
       <div><h4>{{ t("Исходники", "Source", "源码") }}</h4><ul>

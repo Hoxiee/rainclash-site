@@ -1,5 +1,4 @@
 import { discoveryRoutes } from './discovery-routes.ts'
-import { docLanguageFromPath, docRoutes } from '../docs/catalogue.ts'
 import { isTranslated, languages, type Language, type ToolLanguage } from './languages.ts'
 
 export { isTranslated, languages, translatedPages, type Language, type ToolLanguage } from './languages.ts'
@@ -44,13 +43,11 @@ export function pageFromPath(path: string): PageKey {
 
 export function pageKeyFromPath(path: string): string {
   const page = pageFromPath(path)
-  return page === 'docs'
-    ? `${docLanguageFromPath(path)}/docs`
-    : `${languageFromPath(path)}/${page}`
+  if (page !== 'docs') return `${languageFromPath(path)}/${page}`
+  const language = path.split('/')[1]
+  return `${language === 'ru' || language === 'zh-CN' ? language : 'en'}/docs`
 }
 
 export function switchLanguage(fullPath: string, language: Language): string {
   return fullPath.replace(/^\/(?:ru|en|zh-CN)(?=\/|\?|#|$)/, `/${language}`)
 }
-
-export const prerenderRoutes = [...new Set(['/', ...languages.flatMap(language => sitePages.filter(page => isTranslated(language, page.key)).map(page => pagePath(language, page.key))), ...docRoutes])]

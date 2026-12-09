@@ -47,7 +47,8 @@ test('canonical origins reject accidental paths, credentials and non-web schemes
 
 test('discovery pages enter the sitemap and AI source index without exceeding host header limits', async t => {
   const { discoveryPages } = await import('../shared/site/discovery.ts')
-  const { prerenderRoutes, pageLanguages, pagePath } = await import('../shared/site/routes.ts')
+  const { prerenderRoutes } = await import('../shared/site/prerender.ts')
+  const { pageLanguages, pagePath } = await import('../shared/site/routes.ts')
   const { neutralRedirect } = await import('../shared/site/negotiate.ts')
   const output = await mkdtemp(join(tmpdir(), 'rainclash-discovery-'))
   t.after(() => rm(output, { recursive: true, force: true }))

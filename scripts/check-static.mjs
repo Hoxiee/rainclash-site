@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { normalizeOrigin, ogImagePath } from '../shared/site/seo.ts'
 import { indexNowKey } from '../shared/site/indexnow.ts'
-import { prerenderRoutes } from '../shared/site/routes.ts'
+import { prerenderRoutes } from '../shared/site/prerender.ts'
 
 const output = resolve('.output/public')
 const origin = normalizeOrigin(process.env.NUXT_PUBLIC_SITE_ORIGIN)
