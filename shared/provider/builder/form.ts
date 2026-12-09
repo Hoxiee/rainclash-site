@@ -101,6 +101,8 @@ export const formSections: FormSection[] = [
   { key: 'power-button', title: { ru: 'Кнопка питания', en: 'Power button' }, summary: { ru: 'Форма и заливка', en: 'Shape and fill' }, entries: [
     e('power-button.shape', 'Форма', 'Shape', ['Несколько форм — пул: одна выбирается на сессию. random — все формы, только целиком.', 'Several shapes form a pool: one is picked per session. random means every shape, only as the whole value.'], { exclusive: ['random'] }),
     e('power-button.type', 'Заливка', 'Fill'),
+    e('power-button.logo', 'Логотип', 'Logo', ['Знак на плашке кнопки. Без него берётся логотип провайдера.', 'The mark on the button plate. Falls back to the provider logo.'], { placeholder: 'https://' }),
+    e('power-button.logo-dark', 'Логотип для тёмной темы', 'Dark theme logo', ['Без него берётся power-button.logo.', 'Falls back to power-button.logo.'], { placeholder: 'https://' }),
   ] },
   { key: 'wallpaper', title: { ru: 'Обои', en: 'Wallpaper' }, summary: { ru: 'Фоновое изображение', en: 'Background image' }, entries: [
     e('wallpaper.url', 'Изображение', 'Image', ['https, PNG, JPEG или WebP.', 'https, PNG, JPEG or WebP.'], { placeholder: 'https://' }),

@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "39798884a5a86fc1a1116923a3ee9fca0f8a6b85"
+    "commit": "b6a3b0e50a5a420fdfabdfe804de0005b9088820"
   },
   "languages": [
     "ru",
@@ -195,8 +195,8 @@
       },
       "minutes": {
         "ru": 6,
-        "en": 6,
-        "zh-CN": 3
+        "en": 7,
+        "zh-CN": 4
       }
     },
     {
@@ -295,8 +295,8 @@
       },
       "minutes": {
         "ru": 27,
-        "en": 30,
-        "zh-CN": 15
+        "en": 31,
+        "zh-CN": 16
       }
     },
     {
