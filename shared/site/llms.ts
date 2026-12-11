@@ -80,6 +80,7 @@ The recorded Linux lab requires both an expected HTTP response body and a UDP ec
 - [RainClash documentation](${origin}/en/docs/)
 - [Xray compatibility and the rain-core laboratory](${origin}/en/docs/compatibility/)
 - [Provider integration](${origin}/en/docs/providers/)
+- [Install RainClash provider Agent Skills](${origin}/provider-skills/install.md)
 - [Delivery and debugging](${origin}/en/docs/providers/rollout/)
 - [Provider manifest](${origin}/en/docs/providers/manifest/)
 - [Response headers](${origin}/en/docs/providers/headers/)

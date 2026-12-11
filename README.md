@@ -5,7 +5,7 @@ served at https://rainclash.app. The repository lives at `Hoxiee/rainclash-site`
 
 ## Development
 
-Node.js from `.node-version`.
+Node.js from `.node-version`. Static builds require `zip`; tests also use `unzip`.
 
 ```sh
 npm ci
@@ -26,6 +26,8 @@ repositories are committed and deployed independently.
 - `shared/provider/mocks.json`: the seven mock subscriptions behind `/mock-subs`,
   `/mock/<key>` and `/mock-config/<key>.yaml`. Nodes are loopback, links are examples.
   `npm run mocks:test` checks every manifest against the schema and the app's parser.
+- `provider-skills/`: installable Agent Skills, offline fixtures and the version stamp. Static builds
+  emit a versioned ZIP, a latest download and an install guide with SHA-256 under `/provider-skills/`.
 - `app/motion/`, `shared/motion/`: spring motion, the loader and route transitions.
 
 ## Verify

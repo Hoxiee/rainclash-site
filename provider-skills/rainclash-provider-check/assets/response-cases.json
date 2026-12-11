@@ -1,0 +1,59 @@
+[
+  {
+    "id": "valid-mihomo-with-manifest",
+    "status": 200,
+    "headers": [["content-type", "text/yaml"], ["rainclash-config", "https://example.org/rainclash.yaml"]],
+    "body": "proxies: [{name: Plus, type: socks5, server: example.org, port: 1080}]\nproxy-groups: [{name: Select, type: select, proxies: [Plus]}]\nrules: ['MATCH,Select']\n",
+    "manifest": "version: 1\nprovider: {name: Example Plus}\n",
+    "expected": "Valid mihomo and manifest; verify applied provider name in the client."
+  },
+  {
+    "id": "base64-fallback",
+    "status": 200,
+    "headers": [["content-type", "text/plain"]],
+    "body": "c3M6Ly9ZV1Z6TFRFeU9DMW5ZMjA2WlhoaGJYQnNaUUBleGFtcGxlLm9yZzo0NDMjRXhhbXBsZQ==",
+    "expected": "Expected mihomo, got Base64 server links; check preset, base URL and rule order."
+  },
+  {
+    "id": "missing-manifest-header",
+    "status": 200,
+    "headers": [["profile-title", "Example Plus"]],
+    "expected": "Expected manifest header is missing; check squad scope, rule match and CDN."
+  },
+  {
+    "id": "duplicate-manifest-header",
+    "status": 200,
+    "headers": [["rainclash-config", "https://example.org/plus.yaml"], ["RainClash-Config", "https://example.org/default.yaml"]],
+    "expected": "Duplicate manifest header (case-insensitive); send one value in the intended scope."
+  },
+  {
+    "id": "invalid-manifest",
+    "status": 200,
+    "headers": [["rainclash-config", "https://example.org/rainclash.yaml"]],
+    "manifest": "version: 1\nprovider: []\n",
+    "expected": "Manifest schema rejects provider as an array."
+  },
+  {
+    "id": "hwid-required",
+    "status": 200,
+    "headers": [["x-hwid-not-supported", "true"]],
+    "body": "App not supported",
+    "expected": "No usable response; confirm HWID requirement and test preset, not the advisory alone."
+  },
+  {
+    "id": "device-limit",
+    "status": 200,
+    "headers": [["x-hwid-max-devices-reached", "true"]],
+    "body": "proxies: [{name: Device limit, type: socks5, server: 0.0.0.0, port: 1080}]\n",
+    "expected": "Device limit despite HTTP 200; review the test account's device slots."
+  },
+  {
+    "id": "global-unintended-node",
+    "status": 200,
+    "headers": [["rainclash-config", "https://example.org/rainclash.yaml"]],
+    "body": "proxies: [{name: Plus, type: socks5, server: example.org, port: 1080}, {name: Basic, type: socks5, server: example.org, port: 1081}]\nproxy-groups: [{name: GLOBAL, type: select, proxies: [Tier]}, {name: Tier, type: select, proxies: [Plus, Basic]}]\nrules: ['MATCH,GLOBAL']\n",
+    "manifest": "version: 1\npolicy: {global: listed}\n",
+    "expectedGlobal": ["Plus"],
+    "expected": "GLOBAL also reaches Basic through Tier; inspect Remnawave group injection."
+  }
+]

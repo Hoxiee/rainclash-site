@@ -1,0 +1,4 @@
+version: 1
+provider:
+  name: Example Provider Plus
+  support-url: https://example.org/plus/support

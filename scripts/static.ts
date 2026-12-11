@@ -1,3 +1,4 @@
+import { writeProviderSkills } from './provider-skills.ts'
 import { discoveryPages } from '../shared/site/discovery.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -76,6 +77,7 @@ export async function writeStaticFiles(output: string, origin: string, indexable
   for (const path of docRoutes) entries.add(canonicalUrl(origin, path))
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${(indexable ? [...entries] : []).map(url => `  <url><loc>${url}</loc></url>`).join('\n')}\n</urlset>\n`
   await Promise.all([
+    writeProviderSkills(output),
     writeFile(join(output, '_headers'), `${headers.join('\n')}\n`),
     writeFile(join(output, '_redirects'), `${redirects.join('\n')}\n`),
     writeFile(join(output, 'sitemap.xml'), sitemap),

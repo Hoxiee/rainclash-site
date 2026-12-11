@@ -1,0 +1,11 @@
+proxies:
+  - name: Example node
+    type: socks5
+    server: example.org
+    port: 1080
+proxy-groups:
+  - name: Select
+    type: select
+    proxies: [Example node]
+rules:
+  - MATCH,Select

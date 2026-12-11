@@ -10,6 +10,10 @@ usePageMeta('reference')
 const { language, t } = useToolText()
 const route = useRoute()
 const motion = usePageMotion()
+const skillsPrompt = computed(() => t(
+  'Установи RainClash Provider Skills для текущего проекта. Прочитай https://rainclash.app/provider-skills/install.md, проверь SHA-256 и содержимое архива. Покажи, какие папки будут добавлены в .claude/skills/, и попроси подтверждение перед копированием. Не перезаписывай существующие навыки, не запускай скачанный код и не обращайся к подпискам.',
+  'Install RainClash Provider Skills for this project. Read https://rainclash.app/provider-skills/install.md, verify the SHA-256 and inspect the ZIP contents. Show what will be added to .claude/skills/ and ask before copying. Do not overwrite existing skills, run downloaded code, or contact any subscriptions.',
+))
 
 type Filter = 'all' | HeaderCategory
 const query = ref('')
@@ -238,8 +242,25 @@ onBeforeUnmount(() => {
         <span class="tag">{{ t(`${countOf('common')} общих`, `${countOf('common')} common`) }}</span>
         <span class="tag">{{ t(`${countOf('alias')} алиасов`, `${countOf('alias')} aliases`) }}</span>
         <span class="tag">HWID</span>
+        <a class="tag" href="#provider-skills">{{ t('Навыки для Claude Code', 'Skills for Claude Code') }}</a>
       </template>
     </PageHero>
+
+    <section id="provider-skills" class="sub-sec" aria-labelledby="provider-skills-title">
+      <div class="wrap">
+        <h2 id="provider-skills-title">RainClash Provider Skills</h2>
+        <p>{{ t('Предварительная версия: настройка подписки, интеграция с Remnawave и проверка ответа. Вставьте промпт в Claude Code, открытый в нужном проекте.', 'Preview: subscription setup, Remnawave integration, and response validation. Paste the prompt into Claude Code in the project where you want the skills.') }}</p>
+        <CodeBlock
+          :code="skillsPrompt" label="Claude Code"
+          :copy-labels="{ idle: t('Скопировать промпт', 'Copy prompt'), done: t('Скопировано', 'Copied'), failed: t('Не удалось скопировать', 'Could not copy') }"
+        />
+        <p>
+          <a class="tlink" href="/provider-skills/latest.zip" download>{{ t('Скачать ZIP', 'Download ZIP') }}</a>
+          <span aria-hidden="true"> · </span>
+          <a class="tlink" href="/provider-skills/install.md">{{ t('Установка вручную и SHA-256', 'Manual installation and SHA-256') }}</a>
+        </p>
+      </div>
+    </section>
 
     <section class="sub-sec ref-sec" :data-ready="ready || undefined">
       <div class="wrap ref-layout">

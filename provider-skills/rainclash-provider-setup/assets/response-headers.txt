@@ -1,0 +1,4 @@
+HTTP/2 200
+content-type: text/yaml; charset=utf-8
+profile-title: Example Provider
+support-url: https://example.org/support

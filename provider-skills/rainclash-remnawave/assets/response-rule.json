@@ -1,0 +1,10 @@
+{
+  "name": "RainClash mihomo",
+  "description": "Serve mihomo for the default RainClash preset; tariff manifest headers belong to External Squads",
+  "enabled": true,
+  "operator": "AND",
+  "conditions": [
+    { "headerName": "user-agent", "operator": "STARTS_WITH", "value": "rainclash", "caseSensitive": false }
+  ],
+  "responseType": "MIHOMO"
+}
