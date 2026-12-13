@@ -16,6 +16,7 @@ const manifestPath = await Promise.any(manifests.map(async path => { await stat(
 const { default: manifest } = await import(pathToFileURL(resolve(manifestPath)).href)
 const byFile = new Map(Object.entries(manifest).map(([key, chunk]) => [chunk.file, key]))
 let largest = 0
+let assetPrefix = ''
 
 for (const route of routes) {
   const file = route === '/' ? 'index.html' : `${route.slice(1)}/index.html`
@@ -45,12 +46,16 @@ for (const route of routes) {
   }
   for (const tag of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
     const match = /(?:src|href)="\/?_nuxt\/([^"?#]+\.js)"/.exec(tag[0])
-    if (match) follow(byFile.get(match[1]))
+    if (match) {
+      const slash = match[1].lastIndexOf('/')
+      if (slash !== -1 && !assetPrefix) assetPrefix = match[1].slice(0, slash + 1)
+      follow(byFile.get(match[1]) ?? byFile.get(match[1].slice(assetPrefix.length)))
+    }
     assert.ok(!tag[0].includes('rel="prefetch"'), `${route} has eager prefetching`)
   }
   assert.ok(files.size, `${route} has no initial JavaScript`)
   let bytes = 0
-  for (const file of files) bytes += gzipSync(await readFile(resolve(output, '_nuxt', file))).length
+  for (const file of files) bytes += gzipSync(await readFile(resolve(output, '_nuxt', assetPrefix + file))).length
   assert.ok(bytes <= 120 * 1024, `${route} exceeds its 120 KiB initial JavaScript budget`)
   largest = Math.max(largest, bytes)
 }

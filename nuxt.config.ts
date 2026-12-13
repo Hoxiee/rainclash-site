@@ -8,6 +8,7 @@ import { documentation } from './scripts/docs/vite'
 import { docLanguages } from './shared/docs/catalogue'
 
 const siteOrigin = normalizeOrigin(process.env.NUXT_PUBLIC_SITE_ORIGIN)
+const buildId = (process.env.GITHUB_SHA || 'local').slice(0, 12)
 const indexing = process.env.NUXT_PUBLIC_SITE_INDEXABLE ?? 'true'
 if (!['true', 'false'].includes(indexing)) throw new Error('NUXT_PUBLIC_SITE_INDEXABLE must be true or false')
 const siteIndexable = indexing === 'true'
@@ -56,6 +57,7 @@ export default defineNuxtConfig({
   },
   typescript: { strict: true },
   app: {
+    buildAssetsDir: `/_nuxt/${buildId}/`,
     head: {
       title: 'RainClash',
       meta: [...verification, { name: 'theme-color', content: '#B9ACFF' }, { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }],
