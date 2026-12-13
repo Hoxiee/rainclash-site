@@ -24,11 +24,11 @@ function openDetails(hash: string) {
 onMounted(() => openDetails(route.hash))
 watch(() => route.hash, openDetails)
 
-const manifesto = computed(() => t(
-  'Один клиент для четырёх платформ.',
-  'One client for four platforms.',
-  '一个客户端，支持四个平台。',
-).split(' '))
+const manifesto = computed(() => [
+  t('Ваша подписка и серверы —', 'Your subscription and servers,', '你的订阅与服务器，'),
+  t('в одном приложении.', 'in one app.', '集中在一个应用中。'),
+  t('Бесплатно, открыто, без рекламы.', 'Free, open, ad-free.', '免费、开源、无广告。'),
+].join(' ').split(' '))
 </script>
 
 <template>
@@ -65,13 +65,13 @@ const manifesto = computed(() => t(
           <span class="tag">Windows · macOS · Linux · Android</span>
         </div>
         <h1 class="hero-h1" id="hero-title">
-          <span class="sr-only">{{ t("RainClash — mihomo для всех, совместимость с Xray.", "RainClash — mihomo for everyone, with Xray compatibility.", "RainClash — 人人都能用的 mihomo，兼容 Xray。") }}</span>
+          <span class="sr-only">{{ t("RainClash — Mihomo для всех, совместимость с Xray.", "RainClash — Mihomo for everyone, with Xray compatibility.", "RainClash — 人人都能用的 Mihomo，兼容 Xray。") }}</span>
           <span aria-hidden="true">
             <span class="hl"><span class="t">RainClash</span></span>
             <span class="hl"><span class="slot" :data-words="t('на связи|под рукой', 'in touch|at hand', '保持连接|随手可用')"><span class="slot-in">{{ t("на связи", "in touch", "保持连接") }}</span></span><span class="hero-dot">.</span></span>
           </span>
         </h1>
-        <p class="hero-sub">{{ t("Клиент на базе mihomo для ваших подписок и серверов. Добавьте ссылку и подключитесь без ручной настройки YAML.", "A mihomo client for your subscriptions and servers. Add a link and connect without editing YAML.", "基于 mihomo 的客户端，管理你的订阅和服务器。添加链接即可连接，无需手动编辑 YAML。") }}</p>
+        <p class="hero-sub">{{ t("Mihomo для всех — даже если вы не знаете, что такое YAML. Добавьте подписку из привычного приложения: RainClash сам конвертирует поддерживаемые форматы. Совместимость с Xray, VLESS REALITY и XHTTP — на Android, Windows, macOS и Linux. Бесплатно, без рекламы и регистрации.", "Mihomo for everyone, even if you have never edited YAML. Bring a subscription from your usual app: RainClash converts supported formats for you. Xray compatibility, VLESS REALITY and XHTTP on Android, Windows, macOS and Linux. Free, ad-free, no registration.", "人人都能用的 Mihomo，无需编辑 YAML。添加常用应用中的订阅，RainClash 自动转换受支持的格式。兼容 Xray、VLESS REALITY 和 XHTTP，支持 Android、Windows、macOS 和 Linux。免费、无广告，无需注册。") }}</p>
         <div class="hero-cta">
           <SiteLink class="btn btn-primary" :to="pagePath(language, 'download')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
