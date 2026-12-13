@@ -370,11 +370,18 @@ const manifesto = computed(() => [
           <div class="swatches" role="group" aria-labelledby="sw-lbl" data-group data-sticky data-items=".sw" data-cpull="0">
             <button class="sw" type="button" data-mg data-hex="B9ACFF" style="--c:#B9ACFF" :aria-label="t('Лавандовый, цвет RainClash', 'Lavender, the RainClash color', '薰衣草色，RainClash 的颜色')"><i></i></button>
             <button class="sw" type="button" data-mg data-hex="7C5CFF" style="--c:#7C5CFF" :aria-label="t('Фиолетовый', 'Purple', '紫色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="4D8DFF" style="--c:#4D8DFF" :aria-label="t('Синий', 'Blue', '蓝色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="0EA5E9" style="--c:#0EA5E9" :aria-label="t('Небесно-голубой', 'Sky blue', '天蓝色')"><i></i></button>
             <button class="sw" type="button" data-mg data-hex="3EE8FF" style="--c:#3EE8FF" :aria-label="t('Бирюзовый', 'Cyan', '青色')"><i></i></button>
-            <button class="sw" type="button" data-mg data-hex="C8FF3D" style="--c:#C8FF3D" :aria-label="t('Лаймовый', 'Lime', '酸橙色')"><i></i></button>
-            <button class="sw" type="button" data-mg data-hex="FF3D7F" style="--c:#FF3D7F" :aria-label="t('Малиновый', 'Pink', '粉红色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="00B8A9" style="--c:#00B8A9" :aria-label="t('Бирюзово-зелёный', 'Teal', '青绿色')"><i></i></button>
             <button class="sw" type="button" data-mg data-hex="2FD08A" style="--c:#2FD08A" :aria-label="t('Зелёный', 'Green', '绿色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="C8FF3D" style="--c:#C8FF3D" :aria-label="t('Лаймовый', 'Lime', '酸橙色')"><i></i></button>
             <button class="sw" type="button" data-mg data-hex="FFC53D" style="--c:#FFC53D" :aria-label="t('Жёлтый', 'Yellow', '黄色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="FF9F1C" style="--c:#FF9F1C" :aria-label="t('Оранжевый', 'Orange', '橙色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="FF6B4A" style="--c:#FF6B4A" :aria-label="t('Коралловый', 'Coral', '珊瑚色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="FF4D4D" style="--c:#FF4D4D" :aria-label="t('Красный', 'Red', '红色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="FF3D7F" style="--c:#FF3D7F" :aria-label="t('Малиновый', 'Pink', '粉红色')"><i></i></button>
+            <button class="sw" type="button" data-mg data-hex="D946EF" style="--c:#D946EF" :aria-label="t('Пурпурный', 'Magenta', '洋红色')"><i></i></button>
             <button class="sw" type="button" data-mg data-hex="9AA0B4" style="--c:#9AA0B4" :aria-label="t('Нейтральный серый', 'Neutral gray', '中性灰')"><i></i></button>
             <label class="sw sw-custom" data-mg :aria-label="t('Свой цвет', 'Custom color', '自定义颜色')"><i></i><input type="color" value="#B9ACFF"></label>
           </div>
