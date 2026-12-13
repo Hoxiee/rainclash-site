@@ -6,7 +6,7 @@ RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理
 
 应用在固定版本的 mihomo 上应用编号补丁，构建 [rain-core](https://github.com/Hoxiee/rain-core)。内核保留 Clash 规则、代理组、DNS 与 TUN，同时增加 Xray 客户端功能。支持的 Xray JSON 和 sing-box JSON 字段会转换为内核配置；应用不运行这两个引擎，也不保证支持其完整配置语言。
 
-服务器或订阅由你自行提供。RainClash 是客户端，不是订阅服务。[下载应用](https://rainclash.app/zh-CN/download/)后可阅读网站的快速开始。
+服务器或订阅由你自行提供。RainClash 是客户端，不是订阅服务。[下载应用](https://rainclash.pages.dev/zh-CN/download/)后可阅读网站的快速开始。
 
 ## 按功能划分的兼容范围
 
@@ -29,13 +29,7 @@ RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理
 1. TCP 返回 HTTP 200 和预期的 RAIN-ORIGIN-OK 响应体。
 2. UDP 返回预期的 UDP-ECHO 数据报内容。
 
-每个在线节点还有负向对照：仅将所选节点的服务器改为关闭的本地端口后，TCP 和 UDP 都必须失败。运行器要求精确的响应内容、成功的测试退出状态和最新的导入结果。
-
-我们使用原版服务器验证兼容性声明，并公开结果与限制。对实验室本身的审计发现了应用中的真实错误：从 sing-box JSON 导入的 AnyTLS 可能让 UDP 直连，而 TCP 使用代理。导入器现已保留 UDP 支持。
-
-[2026 年 12 月 5 日的记录](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)中的 26 个在线用例、26 个阻断对照、五项链接拒绝断言和三项导入节点数量检查全部通过。审计还更正了 12 月 1 日报告中的四个多节点测试项：旧程序实际测试的是首个节点，而非指定节点。
-
-矩阵仅验证本地回环上的短数据交换，不证明 TUN、DNS、证书验证（大多数 TLS 场景允许自签名证书）、持续吞吐量或实际发送 ECH。外部服务器审计属于历史观察，其临时配置不包含在自动化套件中。
+这验证的是握手后的数据传输，而不仅是延迟探测。[已记录结果](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md)来自 2026 年 12 月 1 日的 Linux 测试：使用原版 Xray 26.11.9 和 sing-box 1.13，覆盖 26 个在线节点、五条被拒绝的恶意链接及格式断言。报告单独标明其他服务器审计，包括 Xray 24.12.31。历史结果仅针对这些版本和配置，不代表未来每个版本或网络。
 
 ## TLS 指纹与版本
 
@@ -82,5 +76,3 @@ XRAY_BIN=/path/to/xray SINGBOX_BIN=/path/to/sing-box python3 tool/rain_lab/run.p
 ```
 
 命令创建本地测试监听器，并在结束后停止其服务器。实验室 README 提供逐步操作和清理命令。验证范围与补丁来源见[导入审计](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/IMPORT_AUDIT.md)、[服务器审计](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/PEER_AUDIT.md)和 [rain-core 致谢](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md)。
-
-自定义 XHTTP `session-table` 字母表只能包含不重复的 ASCII 字符。字符必须适合所选位置：路径段不允许分隔符和点段，标头不允许空白或控制字符，Cookie 还不允许引号、逗号、分号和反斜杠。无效的字母表或会话长度会导致配置错误。XHTTP deadline 可以清除并继续通信；上传失败或关闭时无法完成已接收数据的发送，会返回传输错误。

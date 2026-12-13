@@ -1,7 +1,7 @@
 {
   "source": {
     "repository": "https://github.com/Hoxiee/RainClash",
-    "commit": "437c14768ac625618774a7d7532ce6fd9958dce1"
+    "commit": "5318fc308cfdd3cdf9e32819ceb544ef084ea196"
   },
   "languages": [
     "ru",
@@ -26,28 +26,6 @@
           },
           "pages": [
             "compatibility"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "regions",
-      "slug": "regions",
-      "title": {
-        "ru": "Регионы",
-        "en": "Regions",
-        "zh-CN": "地区设置"
-      },
-      "groups": [
-        {
-          "title": {
-            "ru": "Профили и приложения",
-            "en": "Profiles and apps",
-            "zh-CN": "配置与应用"
-          },
-          "pages": [
-            "regions",
-            "regions/apps"
           ]
         }
       ]
@@ -152,8 +130,7 @@
           },
           "pages": [
             "site-lock",
-            "site-lock/kill-switch",
-            "site-lock/work"
+            "site-lock/kill-switch"
           ]
         }
       ]
@@ -195,49 +172,9 @@
         "zh-CN": "RainClash 是适用于 Android、Windows、macOS 和 Linux 的免费开源代理客户端。它搭载 rain-core，即具备客户端 Xray 兼容性和可复现互操作测试的 mihomo（Clash Meta）补丁内核。"
       },
       "minutes": {
-        "ru": 6,
-        "en": 7,
-        "zh-CN": 4
-      }
-    },
-    {
-      "slug": "regions",
-      "file": "regions/README.md",
-      "section": "regions",
-      "titles": {
-        "ru": "Региональная адаптация",
-        "en": "Regional adaptation",
-        "zh-CN": "地区适配"
-      },
-      "descriptions": {
-        "ru": "Региональный профиль оставляет сайты и, на Android, приложения вашей страны вне туннеля, а остальной трафик пускает через вашу подписку. Он меняет сетевые значения, а не язык интерфейса.",
-        "en": "A region profile keeps the sites and, on Android, the apps of your country outside the tunnel while the rest of the traffic follows your subscription. It changes routing defaults, not the interface language.",
-        "zh-CN": "地区配置让本国网站以及 Android 上的本国应用不走隧道，其余流量走你的订阅。它改变的是路由默认值，而不是界面语言。"
-      },
-      "minutes": {
-        "ru": 3,
-        "en": 4,
-        "zh-CN": 1
-      }
-    },
-    {
-      "slug": "regions/apps",
-      "file": "regions/apps.md",
-      "section": "regions",
-      "titles": {
-        "ru": "Приложения вне VPN",
-        "en": "Apps outside the VPN",
-        "zh-CN": "VPN 之外的应用"
-      },
-      "descriptions": {
-        "ru": "Выведите приложение из туннеля, если через прокси оно не работает, или пустите через VPN только выбранные приложения. Выбор приложений есть только на Android; на компьютере правила сопоставляют процессы и домены.",
-        "en": "Keep an app out of the tunnel when it breaks through a proxy, or send only chosen apps through it. Per-app routing is Android-only; on a computer, rules match processes and domains.",
-        "zh-CN": "当应用通过代理无法使用，或只想让部分应用走 VPN 时，可以按应用分流。按应用路由仅支持 Android；桌面端用规则匹配进程和域名。"
-      },
-      "minutes": {
-        "ru": 2,
-        "en": 3,
-        "zh-CN": 1
+        "ru": 5,
+        "en": 6,
+        "zh-CN": 3
       }
     },
     {
@@ -296,8 +233,8 @@
       },
       "minutes": {
         "ru": 27,
-        "en": 31,
-        "zh-CN": 16
+        "en": 30,
+        "zh-CN": 15
       }
     },
     {
@@ -597,26 +534,6 @@
       "minutes": {
         "ru": 2,
         "en": 3,
-        "zh-CN": 1
-      }
-    },
-    {
-      "slug": "site-lock/work",
-      "file": "site-lock/work.md",
-      "section": "site-lock",
-      "titles": {
-        "ru": "Рабочие сети",
-        "en": "Work networks",
-        "zh-CN": "工作网络"
-      },
-      "descriptions": {
-        "ru": "Рабочая сеть получает свои назначения до личной маршрутизации и пользовательских привязок сайтов. Они используют её отдельный выход WireGuard; недоступный peer возвращает ошибку, а защита продолжает действовать.",
-        "en": "A work network owns its destinations before personal routing or site locks. Those destinations use its private WireGuard exit; an unavailable peer produces an error while protection remains in force.",
-        "zh-CN": "工作网络在个人路由和站点锁定之前匹配其目标。工作目标仅使用专用 WireGuard 出口；节点不可用时返回错误，保护仍然生效。"
-      },
-      "minutes": {
-        "ru": 4,
-        "en": 4,
         "zh-CN": 1
       }
     }

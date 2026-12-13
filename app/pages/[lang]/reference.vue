@@ -230,10 +230,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div>
+  <div class="reference-page">
     <PageHero
       :title="t('Справочник по заголовкам', 'The header reference')"
-      :lede="t('Каждый заголовок ответа, который читает RainClash: имя, формат, что делает и пример. Ищите по имени или описанию, фильтруйте по категории.', 'Every response header RainClash reads: name, format, aliases, what it does and an example. Search by name or description, filter by category.')"
+      :lede="t('Найдите заголовок по имени или назначению. В каждой карточке есть формат значения и пример ответа.', 'Find a header by name or purpose. Each entry includes the value format and a sample response.')"
       glyph="M168 160v80M232 160v80M168 200h64"
     >
       <template #eyebrow>{{ t('Для провайдеров', 'For providers') }}</template>
@@ -242,27 +242,13 @@ onBeforeUnmount(() => {
         <span class="tag">{{ t(`${countOf('common')} общих`, `${countOf('common')} common`) }}</span>
         <span class="tag">{{ t(`${countOf('alias')} алиасов`, `${countOf('alias')} aliases`) }}</span>
         <span class="tag">HWID</span>
-        <a class="tag" href="#provider-skills">{{ t('Навыки для Claude Code', 'Skills for Claude Code') }}</a>
+        <a class="tag skills-jump" href="#provider-skills">{{ t('Навыки для Claude Code', 'Skills for Claude Code') }}
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg>
+        </a>
       </template>
     </PageHero>
 
-    <section id="provider-skills" class="sub-sec" aria-labelledby="provider-skills-title">
-      <div class="wrap">
-        <h2 id="provider-skills-title">RainClash Provider Skills</h2>
-        <p>{{ t('Предварительная версия: настройка подписки, интеграция с Remnawave и проверка ответа. Вставьте промпт в Claude Code, открытый в нужном проекте.', 'Preview: subscription setup, Remnawave integration, and response validation. Paste the prompt into Claude Code in the project where you want the skills.') }}</p>
-        <CodeBlock
-          :code="skillsPrompt" label="Claude Code"
-          :copy-labels="{ idle: t('Скопировать промпт', 'Copy prompt'), done: t('Скопировано', 'Copied'), failed: t('Не удалось скопировать', 'Could not copy') }"
-        />
-        <p>
-          <a class="tlink" href="/provider-skills/latest.zip" download>{{ t('Скачать ZIP', 'Download ZIP') }}</a>
-          <span aria-hidden="true"> · </span>
-          <a class="tlink" href="/provider-skills/install.md">{{ t('Установка вручную и SHA-256', 'Manual installation and SHA-256') }}</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="sub-sec ref-sec" :data-ready="ready || undefined">
+    <section id="headers" class="sub-sec ref-sec" :data-ready="ready || undefined">
       <div class="wrap ref-layout">
         <aside class="ref-side" :aria-label="t('Поиск и фильтр', 'Search and filter')">
           <div class="ref-search">
@@ -322,6 +308,31 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="wrap skills" id="provider-skills" aria-labelledby="provider-skills-title">
+      <div class="skills-panel">
+        <div class="skills-info">
+          <span class="skills-status">{{ t('Предварительная версия', 'Preview') }}</span>
+          <h2 id="provider-skills-title">RainClash Provider Skills</h2>
+          <p>{{ t('Три навыка для Claude Code помогут настроить подписку, подключить Remnawave и проверить ответ сервера.', 'Three Claude Code skills help you configure subscriptions, integrate Remnawave and check server responses.') }}</p>
+        </div>
+        <div class="skills-install">
+          <p>{{ t('Откройте проект в Claude Code и вставьте промпт.', 'Open your project in Claude Code and paste the prompt.') }}</p>
+          <CodeBlock
+            :code="skillsPrompt" label="Claude Code"
+            :copy-labels="{ idle: t('Скопировать промпт', 'Copy prompt'), done: t('Скопировано', 'Copied'), failed: t('Не удалось скопировать', 'Could not copy') }"
+          />
+        </div>
+        <div class="skills-manual">
+          <a class="btn btn-ghost btn-s" href="/provider-skills/latest.zip" download>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 17h14"/></svg>
+            {{ t('Скачать ZIP', 'Download ZIP') }}
+          </a>
+          <a class="tlink" href="/provider-skills/install.md">{{ t('Установка вручную и SHA-256', 'Manual install and SHA-256') }}</a>
+        </div>
+      </div>
+      <a class="skills-back tlink" href="#headers">{{ t('К поиску заголовков', 'Back to header search') }}</a>
     </section>
   </div>
 </template>

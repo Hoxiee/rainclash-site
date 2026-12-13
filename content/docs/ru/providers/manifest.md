@@ -73,8 +73,6 @@ view:
     type: list
     sort: delay
 power-button:
-  logo: https://cdn.example.net/power-logo.svg
-  logo-dark: https://cdn.example.net/power-logo-dark.svg
   shape: [puffy, clover8Leaf]
   type: outline
 wallpaper:
@@ -165,14 +163,14 @@ chains:
 Схема публикуется вместе с документацией. Поставьте этот комментарий первой строкой, и редакторы с языковым сервером YAML будут проверять файл и подсказывать ключи:
 
 ```yaml
-# yaml-language-server: $schema=https://rainclash.app/schemas/provider-config.schema.json
+# yaml-language-server: $schema=https://rainclash.pages.dev/schemas/provider-config.schema.json
 version: 1
 ```
 
 В CI:
 
 ```sh
-uvx check-jsonschema --schemafile https://rainclash.app/schemas/provider-config.schema.json rainclash.yaml
+uvx check-jsonschema --schemafile https://rainclash.pages.dev/schemas/provider-config.schema.json rainclash.yaml
 ```
 
 Схема строже приложения: приложение игнорирует неизвестный ключ с предупреждением, схема его отклоняет. Исходник — [`provider-config.schema.json`](../../../provider-config.schema.json).
@@ -235,7 +233,7 @@ cards:
 | Ключ | Тип | Где показывается |
 | --- | --- | --- |
 | `name` | text, 160 | Имя сервиса на карточке дашборда и в окне импорта. |
-| `logo` | url | Логотип на карточке профиля и в диалоге импорта; на него же откатывается кнопка питания. |
+| `logo` | url | Логотип на простом дашборде и на карточке профиля. |
 | `logo-dark` | url | Логотип в тёмной теме. Если не задан, берётся `logo`. |
 | `support-url` | url | Действие «Поддержка». Принимает также `https://t.me/…`, `https://telegram.me/…` и ссылки `tg://`, например `tg://resolve?domain=…`. |
 | `web-url` | url | Действие «Сайт». |
@@ -432,20 +430,15 @@ view:
 | --- | --- | --- |
 | `shape` | Одно имя формы, список имён или `random` | `cookie` |
 | `type` | `solid`, `tonal`, `outline` | `solid` |
-| `logo` | URL изображения по `https` для плашки | Логотип провайдера |
-| `logo-dark` | То же для тёмной темы | `logo` |
 
 Формы: `cookie`, `circle`, `scallop`, `sunny`, `flower`, `clover`, `burst`, `puffy`, `puffyDiamond`, `clover8Leaf`, `cookie4Sided`, `cookie6Sided`, `verySunny`, `square`, `diamond`, `pentagon`, `gem`, `pixelCircle`, `softBoom`, `boom`, `sharpBurst`.
 
 - Имена не зависят от регистра. Неизвестные формы игнорируются, дубликаты не повышают шанс формы. Если нет ни одной известной формы, кнопка — `cookie`.
 - `random` означает все формы и действует, только если это всё значение.
 - Список — это пул: форма выбирается равновероятно и держится до конца сессии приложения, пока не поменяется профиль или набор допустимых форм.
-- `logo` и `logo-dark` заменяют логотип провайдера только на кнопке питания. Здесь нужен прозрачный знак: на плашке нет места для надписи и собственного фона. Без них кнопка берёт логотип провайдера.
 
 ```yaml
 power-button:
-  logo: https://cdn.example.net/power-logo.svg
-  logo-dark: https://cdn.example.net/power-logo-dark.svg
   shape: [puffy, clover8Leaf]
   type: outline
 ```
@@ -810,7 +803,6 @@ chains:
 - Логотип — только `https`, не больше 512 КиБ, в формате, который декодирует платформа, или SVG. Иконки сайта и Telegram меньше 48 px пропускаются.
 - Иконки сайта берутся только с сайта самой страницы, сторонние сервисы иконок не опрашиваются. Изображения Telegram — только с хостов Telegram.
 - Логотип и его основной цвет хранятся вместе с профилем. Обновления не открывают страницы провайдера заново и скачивают `logo` и `logo-dark` повторно, только когда меняются их ссылки, поэтому сменить логотип провайдер может через манифест. Цвет подкрашивает фон карточки, текст остаётся нейтральным. Локальные и свои профили остаются нейтральными.
-- `power-button.logo` и `logo-dark` дашборд загружает через кеш изображений; логотип на карточке профиля они не заменяют.
 - Эти запросы не несут ID устройства и `Authorization`. Единственный cookie — собственная сессия панели, которую клиент возвращает той же панели, чтобы прочитать её брендинг.
 
 ## Границы

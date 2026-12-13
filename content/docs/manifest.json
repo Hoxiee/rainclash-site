@@ -36,29 +36,6 @@
       ]
     },
     {
-      "id": "regions",
-      "dir": "regions",
-      "slug": "regions",
-      "title": {
-        "ru": "Регионы",
-        "en": "Regions",
-        "zh-CN": "地区设置"
-      },
-      "groups": [
-        {
-          "title": {
-            "ru": "Профили и приложения",
-            "en": "Profiles and apps",
-            "zh-CN": "配置与应用"
-          },
-          "pages": [
-            "README.md",
-            "apps.md"
-          ]
-        }
-      ]
-    },
-    {
       "id": "providers",
       "dir": "providers",
       "slug": "providers",
@@ -161,8 +138,7 @@
           },
           "pages": [
             "README.md",
-            "kill-switch.md",
-            "work.md"
+            "kill-switch.md"
           ]
         }
       ]

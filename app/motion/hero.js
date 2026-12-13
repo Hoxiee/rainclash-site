@@ -5,7 +5,7 @@
  * 96 radial vertices, each a damped spring coupled to its neighbours (so a poke travels
  * around the ring as a wave). The pointer attracts the surface; a click sends a wobble.
  *
- * Scroll (pinned stage, ~170vh of travel), progress p is a near-critical spring of
+ * Scroll (pinned stage, ~75vh of travel), progress p is a near-critical spring of
  * the raw scroll position — it can lag a little, it can never wobble:
  *   0.00–0.32  headline lines part ways, ring glides to centre and calms into a circle
  *   0.30–0.55  ring thins into an orbit, the four platforms land on it
@@ -103,7 +103,7 @@ export function initHero(scope, M, Theme, t, helpers) {
   let lastT = performance.now();
   function rawProgress() {
     const r = hero.getBoundingClientRect();
-    const travel = r.height - innerHeight;
+    const travel = r.height - H;
     return travel > 0 ? M.clamp(-r.top / travel, 0, 1) : 0;
   }
 
@@ -283,7 +283,12 @@ export function initHero(scope, M, Theme, t, helpers) {
     skew._t = scope.timeout(() => skew.to(0), 90);
     P.to(rawProgress());
   });
-  scope.listen(window, 'resize', () => { measure(); if (M.reduced) render(0); });
+  scope.listen(window, 'resize', () => {
+    measure();
+    if (slot && verbs.length) setVerb(verbs[verbIdx], false);
+    P.set(M.reduced ? 0 : rawProgress());
+    if (M.reduced) render(0);
+  });
 
   scope.listen(stage, 'pointermove', (e) => {
     if (e.pointerType === 'touch') return;

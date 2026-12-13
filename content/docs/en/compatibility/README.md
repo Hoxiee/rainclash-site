@@ -6,7 +6,7 @@ RainClash is a free, open-source proxy client for Android, Windows, macOS and Li
 
 The application builds [rain-core](https://github.com/Hoxiee/rain-core) from a numbered patch series on a pinned mihomo base. The core keeps Clash rules, proxy groups, DNS and TUN while adding Xray-compatible client features. RainClash imports supported Xray JSON and sing-box JSON fields into the core's configuration; it does not run those engines or promise their complete configuration languages.
 
-You supply a server or subscription. RainClash is the client, not a subscription service. [Download the application](https://rainclash.app/en/download/) and follow the quick start on the website.
+You supply a server or subscription. RainClash is the client, not a subscription service. [Download the application](https://rainclash.pages.dev/en/download/) and follow the quick start on the website.
 
 ## Compatibility by feature
 
@@ -29,13 +29,7 @@ A live case passes only when both checks succeed:
 1. TCP returns HTTP 200 with the expected RAIN-ORIGIN-OK response body.
 2. UDP returns the expected UDP-ECHO datagram payload.
 
-Each live row also has a negative control: changing only the selected node’s peer to a closed loopback port must break both TCP and UDP. The runner requires exact response bodies, a successful harness exit and freshly converted inputs.
-
-We test compatibility claims against stock servers and publish the results and their limits. Auditing the laboratory itself exposed a real application bug: AnyTLS imported from sing-box JSON could send UDP directly while TCP used the proxy. The importer now keeps UDP enabled.
-
-The [December 5, 2026 run](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) passed 26 live cases and 26 blocked-peer controls, five rejected-link assertions and three import-format counts. The audit also corrected four multi-node rows in the December 1 report: the old harness had tested the first node instead of the named one.
-
-The matrix checks short loopback exchanges. It does not establish TUN, DNS, certificate validation (most TLS cases allow self-signed certificates), sustained throughput or ECH negotiation. External peer audits remain historical observations whose temporary fixtures are not part of the automated suite.
+This checks data transfer beyond a successful handshake or header-only latency probe. The [recorded results](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/RESULTS.md) are dated December 1, 2026 on Linux: 26 live nodes against stock Xray 26.11.9 and sing-box 1.13, five rejected adversarial links and format assertions. Additional peer audits are identified separately in the report, including checks against Xray 24.12.31. Historical results describe those versions and configurations, not every future release or network.
 
 ## TLS fingerprints and versions
 
@@ -82,5 +76,3 @@ XRAY_BIN=/path/to/xray SINGBOX_BIN=/path/to/sing-box python3 tool/rain_lab/run.p
 ```
 
 The command creates local test listeners and stops its peers after the run. The lab README documents the individual steps and cleanup command. Review the [import audit](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/IMPORT_AUDIT.md), [peer audit](https://github.com/Hoxiee/RainClash/blob/dev/tool/rain_lab/PEER_AUDIT.md) and [rain-core provenance](https://github.com/Hoxiee/rain-core/blob/main/CREDITS.md) for the boundaries and patch credits.
-
-Custom XHTTP `session-table` alphabets must contain unique ASCII characters. Characters must be safe for the selected placement: path segments exclude separators and dot segments; headers exclude whitespace and control characters; cookies also exclude quotes, commas, semicolons and backslashes. Invalid tables or session lengths are configuration errors. XHTTP deadlines can be cleared and reused; a failed upload or a close that cannot drain accepted data is reported as a transport error.
